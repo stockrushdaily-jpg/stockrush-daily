@@ -112,6 +112,10 @@ def main():
         "caption": caption,
         "share_to_feed": "true",
         **({"cover_url": a.cover_url} if a.cover_url else {}),
+        # Trial Reels (shown to non-followers first) need a professional account with enough followers;
+        # set IG_TRIAL_STRATEGY=SS_PERFORMANCE (auto-share if it does well) or MANUAL to turn on.
+        **({"trial_params": json.dumps({"graduation_strategy": os.environ["IG_TRIAL_STRATEGY"]})}
+           if os.environ.get("IG_TRIAL_STRATEGY") else {}),
     })
     cid = c["id"]
     print(f"Container {cid} created; waiting for Instagram to process the video")
