@@ -198,8 +198,39 @@ def s_table(cx, img, d, t, sc):
     e = sc.get("emoji")
     if e and n < 3: pe(img, e, W / 2, 470 + n * 270 + 110 + bob(t, 10, 2), 150 * eb(pr(t, 0.3, 0.3)))
 
-SCENES = {"hook": s_hook, "timer": s_timer, "streak": s_streak, "indices": s_indices, "mover": s_mover, "cta": s_cta, "card": s_card, "table": s_table}
-DEFAULT_BG = {"hook": "gold", "timer": "blue", "streak": "green", "indices": "green", "cta": "blue", "mover": "green", "card": "blue", "table": "blue"}
+def s_list(cx, img, d, t, sc):
+    """Teaser list: a red banner headline in white caps, then numbered rows that start as '1) ........'
+    and reveal one by one (ticker + short green label) as each spoken phrase starts.
+    rows: [[ticker, label], ...] (up to 6); phrase 0 is the headline, phrase k reveals row k."""
+    q0 = eb(pr(t, 0.0, 0.3)); RED_B = (214, 30, 48)
+    if q0 > 0:
+        d.rounded_rectangle((60, 240, 1020, 240 + 320 * q0), radius=28, fill=RED_B)
+        if q0 > 0.9:
+            for i, ln in enumerate(sc.get("title", ["THE LIST"])[:2]):
+                tc(d, ln, W / 2, 300 + i * 125, fit(d, ln, BLK, 108, 900), WHITE, 3)
+    if sc.get("sub"):
+        tc(d, sc["sub"], W / 2, 590, fit(d, sc["sub"], XB, 46, 960), GOLD, 3)
+    ph = cx["tm"]["scenes"][cx["cur"]]["phrases"]; base = cx["tm"]["scenes"][cx["cur"]]["start"]
+    rows = sc["rows"][:6]
+    for i, (tk, label) in enumerate(rows):
+        q = eo(pr(t, 0.3 + i * 0.08, 0.25))
+        if q <= 0: continue
+        y = 680 + i * 175; x0 = 60 - (1 - q) * 900
+        appear = ph[min(i + 1, len(ph) - 1)]["start"] - base - 0.05
+        shown = t >= appear
+        d.rounded_rectangle((x0, y, x0 + 960, y + 150), radius=75, fill=RED_B if not shown else PANEL,
+                            outline=GREEN if shown else RED_B, width=5)
+        d.text((x0 + 40, y + 38), f"{i + 1})", font=font(BLK, 70), fill=WHITE)
+        if not shown:
+            d.text((x0 + 170, y + 30), "." * 12, font=font(BLK, 70), fill=(255, 210, 215))
+            continue
+        k = eb(pr(t, appear, 0.25))
+        d.text((x0 + 170, y + 38), tk, font=fit(d, tk, BLK, int(70 * max(k, 0.3)), 270), fill=WHITE)
+        n = int(len(label) * clamp((t - appear - 0.15) / 0.45))
+        if n > 0: d.text((x0 + 460, y + 50), label[:n], font=fit(d, label, XB, 52, 470), fill=GREEN)
+
+SCENES = {"list": s_list, "hook": s_hook, "timer": s_timer, "streak": s_streak, "indices": s_indices, "mover": s_mover, "cta": s_cta, "card": s_card, "table": s_table}
+DEFAULT_BG = {"list": "blue", "hook": "gold", "timer": "blue", "streak": "green", "indices": "green", "cta": "blue", "mover": "green", "card": "blue", "table": "blue"}
 
 def _tape(ticker):
     f = font(BOLD, 40); parts = []

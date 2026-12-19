@@ -8,6 +8,9 @@ on:
       lists:
         description: "Which rankings (space separated: ai mag7)"
         default: "ai mag7"
+      teasers:
+        description: "Teaser lists (space separated: ai5 chain5)"
+        default: "ai5 chain5"
 
 permissions:
   contents: write
@@ -32,6 +35,13 @@ jobs:
             python3 pipeline/make_video.py "$D/episode.json" "$D/build"
             mv "$D/build/video.mp4" "$D/video.mp4"; rm -rf "$D/build"
             ffmpeg -y -loglevel error -ss 1.2 -i "$D/video.mp4" -frames:v 1 -q:v 2 "$D/cover.jpg"
+          done
+          for L in ${{ inputs.teasers }}; do
+            D="drafts/list-$L-$(date -u +%Y-%m-%d)"
+            python3 ranking/make_list.py "$L" "$D"
+            python3 pipeline/make_video.py "$D/episode.json" "$D/build"
+            mv "$D/build/video.mp4" "$D/video.mp4"; rm -rf "$D/build"
+            ffmpeg -y -loglevel error -ss 1.4 -i "$D/video.mp4" -frames:v 1 -q:v 2 "$D/cover.jpg"
           done
       - name: Save to the drafts branch
         run: |
