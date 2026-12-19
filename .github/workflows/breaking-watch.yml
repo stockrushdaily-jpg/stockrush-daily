@@ -120,5 +120,11 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         run: python3 post_reel.py --video-url "$VIDEO_URL" --caption-file out/caption.txt --poll-seconds 20 --max-wait 600
+      - name: Also post to Facebook
+        continue-on-error: true
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python3 post_facebook.py --video-url "$VIDEO_URL" --caption-file "out/caption.txt"
       - name: Remember it so it isn't posted twice
         run: bash scripts/save_state.sh python3 watcher/record.py out/post.json state/state.json "${{ steps.post.outputs.media_id }}"

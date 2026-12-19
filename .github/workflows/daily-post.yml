@@ -116,6 +116,12 @@ jobs:
           ARGS="--video-url $VIDEO_URL --caption-file out/caption.txt"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           python3 post_reel.py $ARGS
+      - name: Also post to Facebook
+        continue-on-error: true
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python3 post_facebook.py --video-url "$VIDEO_URL" --caption-file "out/caption.txt"
       - name: Record the post for tuning
         if: steps.post.outputs.media_id != ''
         run: bash scripts/save_state.sh python3 scripts/slot.py done news state/state.json "${{ steps.post.outputs.media_id }}" out/meta.json

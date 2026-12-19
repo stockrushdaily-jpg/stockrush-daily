@@ -91,6 +91,12 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         run: python3 post_reel.py --video-url "$VIDEO_URL" --caption-file "${{ needs.pick.outputs.folder }}/caption.txt"
+      - name: Also post to Facebook
+        continue-on-error: true
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python3 post_facebook.py --video-url "$VIDEO_URL" --caption-file "${{ needs.pick.outputs.folder }}/caption.txt"
       - name: Record the lesson and the time
         run: |
           N="$(basename '${{ needs.pick.outputs.folder }}')"
