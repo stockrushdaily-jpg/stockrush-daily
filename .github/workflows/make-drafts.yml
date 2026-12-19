@@ -1,0 +1,41 @@
+name: Make ranking drafts
+
+# Makes "ranked" Reel drafts (video, cover, caption) and saves them on the drafts branch.
+# Posts nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      lists:
+        description: "Which rankings (space separated: ai mag7)"
+        default: "ai mag7"
+
+permissions:
+  contents: write
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache the voice model
+        uses: actions/cache@v4
+        with:
+          path: pipeline/models
+          key: kokoro-v1.0
+      - name: Make the drafts
+        run: |
+          source pipeline/setup.sh
+          mkdir -p drafts
+          for L in ${{ inputs.lists }}; do
+            D="drafts/ranking-$L-$(date -u +%Y-%m-%d)"
+            python3 ranking/make_ranking.py "$L" "$D" || { echo "skip $L"; continue; }
+            python3 pipeline/make_video.py "$D/episode.json" "$D/build"
+            mv "$D/build/video.mp4" "$D/video.mp4"; rm -rf "$D/build"
+            ffmpeg -y -loglevel error -ss 1.2 -i "$D/video.mp4" -frames:v 1 -q:v 2 "$D/cover.jpg"
+          done
+      - name: Save to the drafts branch
+        run: |
+          cd drafts
+          git init -q -b drafts && git add -A
+          git -c user.name=stockrush-bot -c user.email=actions@users.noreply.github.com commit -qm "Ranking drafts $(date -u +%F)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" drafts
