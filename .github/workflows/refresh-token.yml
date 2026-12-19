@@ -1,13 +1,11 @@
 name: Refresh Instagram key
 
-# The key from Meta lasts 60 days. This renews it on the 1st and 15th of each month
-# and saves the new one straight back into the IG_ACCESS_TOKEN secret (never printed).
+# The current key comes from Meta's "API setup with Unified login" and never expires, so this
+# no longer runs on a schedule. It is kept for a 60-day Instagram-login key, run by hand.
 # Needs a second secret, GH_SECRETS_TOKEN: a GitHub fine-grained token for this repo
 # with "Secrets: Read and write". Without it, this job only reminds you to renew by hand.
 
 on:
-  schedule:
-    - cron: "0 3 1,15 * *"
   workflow_dispatch:
 
 permissions:

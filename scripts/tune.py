@@ -12,7 +12,7 @@ Usage: IG_ACCESS_TOKEN=... tune.py STATE [--dry-run]
 """
 import datetime as dt, json, os, statistics, sys, urllib.error, urllib.parse, urllib.request
 
-BASE = os.environ.get("IG_GRAPH_BASE", "https://graph.instagram.com").rstrip("/")
+BASE = os.environ.get("IG_GRAPH_BASE", "https://graph.facebook.com").rstrip("/")
 MIN_POSTS, MIN_AGE_DAYS, LIFT = 4, 3, 1.15
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLOTS = json.load(open(os.path.join(HERE, "..", "schedule", "slots.json")))

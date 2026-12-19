@@ -13,7 +13,7 @@ Metrics come from the post's stored "metrics"; missing ones are read from the In
 """
 import datetime as dt, json, os, statistics, sys, urllib.error, urllib.parse, urllib.request
 
-BASE = os.environ.get("IG_GRAPH_BASE", "https://graph.instagram.com").rstrip("/")
+BASE = os.environ.get("IG_GRAPH_BASE", "https://graph.facebook.com").rstrip("/")
 MIN_POSTS, MIN_AGE_DAYS, WIN_SHARE = 3, 3, 0.6
 STYLES = {"daily": ["number", "question", "owned"], "lesson": ["claim", "question", "mistake"], "breaking": ["number", "question", "owned"]}
 
