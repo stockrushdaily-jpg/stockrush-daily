@@ -1,0 +1,131 @@
+{
+ "header": "INVESTING FOR BEGINNERS",
+ "header_right": "LESSON #7",
+ "voice": "am_puck",
+ "loop": true,
+ "ticker": [
+  "STOCKS 101",
+  "BULL VS BEAR MARKET EXPLAINED",
+  "NEW LESSON EVERY NIGHT",
+  "NOT FINANCIAL ADVICE"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "top": "MOST BEGINNERS GET THIS WRONG",
+   "big": "BULL VS BEAR",
+   "accent": "gold",
+   "pill": "STOCKS 101",
+   "pill_up": true,
+   "emoji": [
+    "🐂",
+    "🚀",
+    "🐻"
+   ],
+   "lines": [
+    [
+     "Most beginners get a bear market wrong. Here's the fix.",
+     "Most beginners get this wrong",
+     1.05
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "tag": "BULL VS BEAR",
+   "big": [
+    "BULL = UP",
+    "BEAR = DOWN"
+   ],
+   "sub": "Bulls charge up, bears swipe down",
+   "accent": "gold",
+   "emoji": [
+    "🐂",
+    "🐻",
+    "⚔️"
+   ],
+   "lines": [
+    [
+     "A bull market goes up. A bear market goes down. Bulls charge up, bears swipe down.",
+     "Bull = up, bear = down",
+     1.05
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "title": "THE RULE OF THUMB",
+   "rows": [
+    [
+     "Drop of 10% from the high",
+     "CORRECTION"
+    ],
+    [
+     "Drop of 20% from the high",
+     "BEAR MARKET"
+    ]
+   ],
+   "emoji": "🐻",
+   "lines": [
+    [
+     "A ten percent drop from the high is a correction.",
+     "-10% = correction",
+     1.08
+    ],
+    [
+     "Twenty percent is a bear market.",
+     "-20% = bear market",
+     1.08
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "tag": "THE TAKEAWAY",
+   "big": [
+    "BOTH ARE",
+    "NORMAL"
+   ],
+   "sub": "Markets have always had both",
+   "accent": "green",
+   "emoji": [
+    "💡",
+    "✅",
+    "🧠"
+   ],
+   "lines": [
+    [
+     "Both are normal. Markets have always had both.",
+     "Both are normal",
+     1.05
+    ]
+   ]
+  },
+  {
+   "type": "cta",
+   "q": [
+    "ARE YOU A",
+    "BULL OR",
+    "A BEAR?"
+   ],
+   "emoji": [
+    "🤔",
+    "💬",
+    "👇"
+   ],
+   "follow": "FOLLOW FOR MORE",
+   "lines": [
+    [
+     "Are you a bull or a bear right now? Comment below.",
+     "Bull or bear right now?",
+     1.12
+    ],
+    [
+     "Follow for a new lesson every night.",
+     "Follow for a new lesson every night",
+     1.2
+    ]
+   ]
+  }
+ ]
+}

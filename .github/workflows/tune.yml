@@ -1,0 +1,29 @@
+name: Tune posting times
+
+# Every Monday, read the account's own Reel Insights and move each slot toward the time that performs
+# best (see scripts/tune.py), then review which hook styles work best (pipeline/ab_review.py). Needs the instagram_business_manage_insights permission on the key.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tune:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.IG_ACCESS_TOKEN != '' && 'yes' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tune and save
+        if: env.HAS_KEY != ''
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: bash scripts/save_state.sh python3 scripts/tune.py state/state.json
+      - name: Hook A/B review
+        if: env.HAS_KEY != ''
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: bash scripts/save_state.sh python3 pipeline/ab_review.py state/state.json

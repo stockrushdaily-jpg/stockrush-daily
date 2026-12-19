@@ -1,0 +1,98 @@
+name: Launch batch
+
+# Posts the ready-made launch Reels in launch/queue, oldest first, one every 90 minutes between
+# 8 AM and 10 PM New York time, until all are up. Then it does nothing.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only show which launch Reel would go out"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: instagram-post
+  cancel-in-progress: false
+
+env:
+  LAUNCH_GAP_MIN: "90"
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    outputs:
+      folder: ${{ steps.next.outputs.folder }}
+      run: ${{ steps.next.outputs.run }}
+      cover: ${{ steps.next.outputs.cover }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick the next launch Reel
+        id: next
+        env:
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          HAS_KEY: ${{ secrets.IG_ACCESS_TOKEN != '' && 'yes' || '' }}
+        run: |
+          if [ -z "$HAS_KEY" ]; then echo "IG_ACCESS_TOKEN secret not added yet; nothing to do." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          bash scripts/load_state.sh
+          F=$(python3 launch/next.py state/state.json)
+          echo "folder=$F" >> "$GITHUB_OUTPUT"
+          [ -z "$F" ] && exit 0
+          echo "Launch Reel: $F" >> "$GITHUB_STEP_SUMMARY"
+          echo "run=${GITHUB_RUN_ID}" >> "$GITHUB_OUTPUT"
+          V="$F/video.mp4"; [ -f "$F/video_path.txt" ] && V="$(cat "$F/video_path.txt")"
+          mkdir -p site && cp "$V" "site/launch-${GITHUB_RUN_ID}.mp4"
+          if [ -f "$F/cover.jpg" ]; then cp "$F/cover.jpg" "site/cover-${GITHUB_RUN_ID}.jpg"; echo "cover=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.next.outputs.folder != '' && !inputs.dry_run
+        with:
+          path: site
+
+  publish-video:
+    needs: pick
+    if: needs.pick.outputs.folder != '' && !inputs.dry_run
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  post:
+    needs: [pick, publish-video]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the video link to work
+        run: |
+          BASE="${{ needs.publish-video.outputs.page_url }}"
+          URL="${BASE}launch-${{ needs.pick.outputs.run }}.mp4"
+          echo "VIDEO_URL=$URL" >> "$GITHUB_ENV"
+          if [ "${{ needs.pick.outputs.cover }}" = "yes" ]; then echo "COVER_URL=${BASE}cover-${{ needs.pick.outputs.run }}.jpg" >> "$GITHUB_ENV"; fi
+          for i in $(seq 1 30); do
+            [ "$(curl -s -o /dev/null -w '%{http_code}' -I "$URL")" = "200" ] && exit 0
+            sleep 10
+          done
+          echo "Video link never came up: $URL"; exit 1
+      - name: Post to Instagram
+        id: post
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          ARGS=(--video-url "$VIDEO_URL" --caption-file "${{ needs.pick.outputs.folder }}/caption.txt")
+          [ -n "${COVER_URL:-}" ] && ARGS+=(--cover-url "$COVER_URL")
+          python3 post_reel.py "${ARGS[@]}"
+      - name: Mark it as posted
+        run: |
+          F='${{ needs.pick.outputs.folder }}'
+          META="$F/meta.json"; [ -f "$F/video_path.txt" ] && META="$(dirname "$(cat "$F/video_path.txt")")/meta.json"
+          bash scripts/save_state.sh sh -c "python3 launch/record.py $(basename "$F") state/state.json && python3 scripts/slot.py done launch state/state.json '${{ steps.post.outputs.media_id }}' '$META'"

@@ -1,0 +1,121 @@
+name: Morning news post
+
+# Weekday morning news recap. The posting time comes from schedule/slots.json ("news", default 8:30 AM
+# New York) and is moved by the weekly tuning job toward what performs best. This job wakes every 15
+# minutes in the morning and posts once, inside that day's 30-minute window.
+on:
+  schedule:
+    - cron: "*/15 11-17 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      video_folder:
+        description: "Post a video already in this repo, e.g. videos/2026-12-18 (leave empty to make today's)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Only check the key and account, post nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: instagram-post
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      has_video: ${{ steps.pick.outputs.has_video }}
+      file: ${{ steps.pick.outputs.file }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make or pick the video
+        id: pick
+        env:
+          VIDEO_FOLDER: ${{ inputs.video_folder }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          HAS_KEY: ${{ secrets.IG_ACCESS_TOKEN != '' && 'yes' || '' }}
+        run: |
+          mkdir -p site out
+          if [ -z "$HAS_KEY" ]; then echo "IG_ACCESS_TOKEN secret not added yet; nothing to do." >> "$GITHUB_STEP_SUMMARY"; echo "has_video=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          bash scripts/load_state.sh
+          export RECAP_STATE="$PWD/state/state.json"   # hook A/B weights for the video maker
+          if ! python3 scripts/slot.py due news state/state.json; then
+            echo "has_video=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ -n "$VIDEO_FOLDER" ]; then
+            cp "$VIDEO_FOLDER/video.mp4" out/video.mp4
+            cp "$VIDEO_FOLDER/caption.txt" out/caption.txt
+            [ -f "$VIDEO_FOLDER/meta.json" ] && cp "$VIDEO_FOLDER/meta.json" out/meta.json
+          else
+            bash ./make_daily.sh out
+          fi
+          if [ -f out/video.mp4 ]; then
+            FILE="reel-${GITHUB_RUN_ID}.mp4"
+            cp out/video.mp4 "site/$FILE"
+            echo "has_video=true" >> "$GITHUB_OUTPUT"
+            echo "file=$FILE" >> "$GITHUB_OUTPUT"
+          else
+            echo "No video today, nothing to post." >> "$GITHUB_STEP_SUMMARY"
+            echo "has_video=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: steps.pick.outputs.has_video == 'true'
+        with:
+          name: caption
+          path: |
+            out/caption.txt
+            out/meta.json
+          if-no-files-found: ignore
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.pick.outputs.has_video == 'true'
+        with:
+          path: site
+
+  publish-video:
+    needs: build
+    if: needs.build.outputs.has_video == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  post:
+    needs: [build, publish-video]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: caption
+          path: out
+      - name: Wait for the video link to work
+        run: |
+          URL="${{ needs.publish-video.outputs.page_url }}${{ needs.build.outputs.file }}"
+          echo "VIDEO_URL=$URL" >> "$GITHUB_ENV"
+          for i in $(seq 1 30); do
+            [ "$(curl -s -o /dev/null -w '%{http_code}' -I "$URL")" = "200" ] && exit 0
+            sleep 10
+          done
+          echo "Video link never came up: $URL"; exit 1
+      - name: Post to Instagram
+        id: post
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          ARGS="--video-url $VIDEO_URL --caption-file out/caption.txt"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          python3 post_reel.py $ARGS
+      - name: Record the post for tuning
+        if: steps.post.outputs.media_id != ''
+        run: bash scripts/save_state.sh python3 scripts/slot.py done news state/state.json "${{ steps.post.outputs.media_id }}" out/meta.json

@@ -1,0 +1,140 @@
+{
+ "header": "INVESTING FOR BEGINNERS",
+ "header_right": "LESSON #1",
+ "voice": "am_puck",
+ "loop": true,
+ "ticker": [
+  "STOCKS 101",
+  "WHAT IS A STOCK?",
+  "NEW LESSON EVERY NIGHT",
+  "NOT FINANCIAL ADVICE"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "top": "MOST BEGINNERS GET THIS WRONG",
+   "big": "WHAT IS A STOCK?",
+   "accent": "gold",
+   "pill": "STOCKS 101",
+   "pill_up": true,
+   "emoji": [
+    "🏢",
+    "🚀",
+    "🍕"
+   ],
+   "lines": [
+    [
+     "Most beginners get a stock wrong. Here's the fix.",
+     "Most beginners get this wrong",
+     1.05
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "tag": "WHAT IS A STOCK?",
+   "big": [
+    "A TINY SLICE",
+    "OF A COMPANY"
+   ],
+   "sub": "Shares split ownership into equal pieces",
+   "accent": "gold",
+   "emoji": [
+    "🏢",
+    "🍕",
+    "🤝"
+   ],
+   "lines": [
+    [
+     "A stock is a tiny slice of a company. The company is split into lots of equal shares.",
+     "A stock = a tiny slice of a company",
+     1.05
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "title": "PIZZA MATH",
+   "rows": [
+    [
+     "Company split into",
+     "1,000 SHARES"
+    ],
+    [
+     "You buy",
+     "10 SHARES"
+    ],
+    [
+     "You own",
+     "1%"
+    ]
+   ],
+   "emoji": null,
+   "lines": [
+    [
+     "Say a company is split into a thousand shares,",
+     "Company = 1,000 shares",
+     1.08
+    ],
+    [
+     "and you buy ten.",
+     "You buy 10",
+     1.08
+    ],
+    [
+     "You own one percent of it.",
+     "You own 1%",
+     1.08
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "tag": "THE TAKEAWAY",
+   "big": [
+    "COMPANY GROWS,",
+    "YOUR SLICE GROWS"
+   ],
+   "sub": "And if it shrinks, so does your slice",
+   "accent": "green",
+   "emoji": [
+    "💡",
+    "✅",
+    "🧠"
+   ],
+   "lines": [
+    [
+     "If the company grows, your slice is worth more. If it shrinks, so does your slice.",
+     "Company grows, your slice grows",
+     1.05
+    ]
+   ]
+  },
+  {
+   "type": "cta",
+   "q": [
+    "WHAT'S THE",
+    "FIRST STOCK",
+    "YOU'D BUY?"
+   ],
+   "emoji": [
+    "🤔",
+    "💬",
+    "👇"
+   ],
+   "follow": "FOLLOW FOR MORE",
+   "lines": [
+    [
+     "What's the first stock you'd buy? Tell me below.",
+     "What's the first stock you'd buy?",
+     1.12
+    ],
+    [
+     "Follow for a new lesson every night.",
+     "Follow for a new lesson every night",
+     1.2
+    ]
+   ]
+  }
+ ]
+}

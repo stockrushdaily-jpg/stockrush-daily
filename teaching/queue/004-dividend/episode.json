@@ -1,0 +1,139 @@
+{
+ "header": "INVESTING FOR BEGINNERS",
+ "header_right": "LESSON #4",
+ "voice": "am_puck",
+ "loop": true,
+ "ticker": [
+  "STOCKS 101",
+  "HOW DIVIDENDS WORK",
+  "NEW LESSON EVERY NIGHT",
+  "NOT FINANCIAL ADVICE"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "top": "DO YOU ACTUALLY UNDERSTAND",
+   "big": "DIVIDENDS?",
+   "accent": "gold",
+   "pill": "STOCKS 101",
+   "pill_up": true,
+   "emoji": [
+    "💸",
+    "🚀",
+    "📬"
+   ],
+   "lines": [
+    [
+     "Do you actually understand dividends? Give me twenty seconds.",
+     "Do you actually understand this?",
+     1.05
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "tag": "DIVIDENDS",
+   "big": [
+    "A SLICE",
+    "OF PROFIT"
+   ],
+   "sub": "Paid to shareholders, often every quarter",
+   "accent": "gold",
+   "emoji": [
+    "💸",
+    "📬",
+    "😎"
+   ],
+   "lines": [
+    [
+     "That's a dividend. A slice of the company's profit, usually paid every quarter.",
+     "Dividend = a slice of profit, often quarterly",
+     1.05
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "title": "QUICK EXAMPLE",
+   "rows": [
+    [
+     "You own",
+     "100 SHARES"
+    ],
+    [
+     "Dividend per share",
+     "$0.50"
+    ],
+    [
+     "Cash per year",
+     "$200"
+    ]
+   ],
+   "emoji": null,
+   "lines": [
+    [
+     "Say you own a hundred shares,",
+     "You own 100 shares",
+     1.08
+    ],
+    [
+     "and it pays fifty cents a share each quarter.",
+     "50¢ a share each quarter",
+     1.08
+    ],
+    [
+     "That's two hundred dollars a year.",
+     "$200 a year",
+     1.08
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "tag": "THE TAKEAWAY",
+   "big": [
+    "NOT GUARANTEED"
+   ],
+   "sub": "Companies can cut or stop dividends",
+   "accent": "green",
+   "emoji": [
+    "💡",
+    "✅",
+    "🧠"
+   ],
+   "lines": [
+    [
+     "But dividends aren't guaranteed. Companies can cut them anytime.",
+     "Dividends aren't guaranteed",
+     1.05
+    ]
+   ]
+  },
+  {
+   "type": "cta",
+   "q": [
+    "DIVIDENDS OR",
+    "GROWTH?",
+    "PICK ONE"
+   ],
+   "emoji": [
+    "🤔",
+    "💬",
+    "👇"
+   ],
+   "follow": "FOLLOW FOR MORE",
+   "lines": [
+    [
+     "Dividends or growth? Pick one in the comments.",
+     "Dividends or growth?",
+     1.12
+    ],
+    [
+     "Follow for a new lesson every night.",
+     "Follow for a new lesson every night",
+     1.2
+    ]
+   ]
+  }
+ ]
+}

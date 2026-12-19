@@ -1,0 +1,2018 @@
+[
+ {
+  "id": "what-is-a-stock",
+  "tag": "WHAT IS A STOCK?",
+  "emoji": [
+   "🏢",
+   "🍕",
+   "🤝"
+  ],
+  "hook": {
+   "top": "OWNING ONE SHARE MEANS",
+   "big": "YOU OWN A PIECE",
+   "say": "Buy one share and you literally own a piece of a company.",
+   "cap": "Buy one share, own a piece of a company"
+  },
+  "define": {
+   "big": [
+    "A TINY SLICE",
+    "OF A COMPANY"
+   ],
+   "sub": "Shares split ownership into equal pieces",
+   "say": "A stock is a tiny slice of a company. The company is split into lots of equal shares.",
+   "cap": "A stock = a tiny slice of a company"
+  },
+  "example": {
+   "title": "PIZZA MATH",
+   "rows": [
+    [
+     "Company split into",
+     "1,000 SHARES",
+     "Say a company is split into a thousand shares,",
+     "Company = 1,000 shares"
+    ],
+    [
+     "You buy",
+     "10 SHARES",
+     "and you buy ten.",
+     "You buy 10"
+    ],
+    [
+     "You own",
+     "1%",
+     "You own one percent of it.",
+     "You own 1%"
+    ]
+   ]
+  },
+  "takeaway": {
+   "big": [
+    "COMPANY GROWS,",
+    "YOUR SLICE GROWS"
+   ],
+   "sub": "And if it shrinks, so does your slice",
+   "say": "If the company grows, your slice is worth more. If it shrinks, so does your slice.",
+   "cap": "Company grows, your slice grows"
+  },
+  "ask": {
+   "q": [
+    "WHAT'S THE",
+    "FIRST STOCK",
+    "YOU'D BUY?"
+   ],
+   "say": "What's the first stock you'd buy? Tell me below.",
+   "cap": "What's the first stock you'd buy?"
+  },
+  "say_name": "a stock",
+  "search": "What is a stock?",
+  "hashtag": "#stockmarketforbeginners"
+ },
+ {
+  "id": "pe-ratio",
+  "tag": "P/E RATIO",
+  "emoji": [
+   "🏷️",
+   "💵",
+   "🤔"
+  ],
+  "hook": {
+   "top": "THIS ONE NUMBER TELLS YOU",
+   "big": "IF IT'S PRICEY",
+   "say": "This one number tells you if a stock is expensive.",
+   "cap": "This one number tells you if a stock is expensive"
+  },
+  "define": {
+   "big": [
+    "PRICE",
+    "÷ EARNINGS"
+   ],
+   "sub": "Price per share divided by profit per share",
+   "say": "It's the P E ratio. Share price, divided by earnings per share.",
+   "cap": "P/E = price ÷ earnings per share"
+  },
+  "example": {
+   "title": "QUICK EXAMPLE",
+   "rows": [
+    [
+     "Share price",
+     "$100",
+     "Say a stock costs a hundred dollars,",
+     "Stock costs $100"
+    ],
+    [
+     "Earnings per share",
+     "$5",
+     "and earns five dollars a share.",
+     "earns $5 a share"
+    ],
+    [
+     "P/E ratio",
+     "20",
+     "That's a P E of twenty.",
+     "P/E = 20"
+    ]
+   ]
+  },
+  "takeaway": {
+   "big": [
+    "YOU PAY $20",
+    "FOR $1 OF PROFIT"
+   ],
+   "sub": "Higher P/E = investors expect more growth",
+   "say": "You're paying twenty dollars for every dollar of profit. A higher number means people expect more growth.",
+   "cap": "You pay $20 for every $1 of profit"
+  },
+  "ask": {
+   "q": [
+    "WOULD YOU PAY",
+    "50X EARNINGS",
+    "FOR GROWTH?"
+   ],
+   "say": "Would you pay fifty times earnings for growth? Tell me below.",
+   "cap": "Would you pay 50x earnings?"
+  },
+  "say_name": "the P E ratio",
+  "search": "P/E ratio explained",
+  "hashtag": "#peratio"
+ },
+ {
+  "id": "market-cap",
+  "tag": "MARKET CAP",
+  "emoji": [
+   "🏢",
+   "💰",
+   "📏"
+  ],
+  "hook": {
+   "top": "A $10 STOCK CAN BE",
+   "big": "BIGGER THAN A $500 ONE",
+   "say": "A ten dollar stock can be worth more than a five hundred dollar one.",
+   "cap": "A $10 stock can be bigger than a $500 one"
+  },
+  "define": {
+   "big": [
+    "PRICE",
+    "× SHARES"
+   ],
+   "sub": "What the whole company is worth on the market",
+   "say": "Because size is market cap. Share price times the number of shares.",
+   "cap": "Market cap = price × shares"
+  },
+  "example": {
+   "title": "SAME PRICE TAG?",
+   "rows": [
+    [
+     "$10 × 1 billion shares",
+     "$10 BILLION",
+     "Ten dollars times a billion shares is ten billion.",
+     "$10 × 1B shares = $10B"
+    ],
+    [
+     "$500 × 10 million shares",
+     "$5 BILLION",
+     "Five hundred dollars times ten million shares is just five billion.",
+     "$500 × 10M shares = $5B"
+    ]
+   ],
+   "emoji": "⚖️"
+  },
+  "takeaway": {
+   "big": [
+    "SHARE PRICE ALONE",
+    "MEANS NOTHING"
+   ],
+   "sub": "Compare companies by market cap",
+   "say": "So the share price alone tells you nothing. Compare market caps.",
+   "cap": "Share price alone tells you nothing"
+  },
+  "ask": {
+   "q": [
+    "DID YOU THINK",
+    "CHEAP STOCK",
+    "MEANT SMALL?"
+   ],
+   "say": "Did you think a cheap stock meant a small company? Be honest below.",
+   "cap": "Did you think cheap meant small?"
+  },
+  "say_name": "market cap",
+  "search": "Market cap explained",
+  "hashtag": "#marketcap"
+ },
+ {
+  "id": "dividend",
+  "tag": "DIVIDENDS",
+  "emoji": [
+   "💸",
+   "📬",
+   "😎"
+  ],
+  "hook": {
+   "top": "SOME STOCKS",
+   "big": "PAY YOU CASH",
+   "say": "Some stocks literally pay you cash just for holding them.",
+   "cap": "Some stocks pay you cash just for holding them"
+  },
+  "define": {
+   "big": [
+    "A SLICE",
+    "OF PROFIT"
+   ],
+   "sub": "Paid to shareholders, often every quarter",
+   "say": "That's a dividend. A slice of the company's profit, usually paid every quarter.",
+   "cap": "Dividend = a slice of profit, often quarterly"
+  },
+  "example": {
+   "title": "QUICK EXAMPLE",
+   "rows": [
+    [
+     "You own",
+     "100 SHARES",
+     "Say you own a hundred shares,",
+     "You own 100 shares"
+    ],
+    [
+     "Dividend per share",
+     "$0.50",
+     "and it pays fifty cents a share each quarter.",
+     "50¢ a share each quarter"
+    ],
+    [
+     "Cash per year",
+     "$200",
+     "That's two hundred dollars a year.",
+     "$200 a year"
+    ]
+   ]
+  },
+  "takeaway": {
+   "big": [
+    "NOT GUARANTEED"
+   ],
+   "sub": "Companies can cut or stop dividends",
+   "say": "But dividends aren't guaranteed. Companies can cut them anytime.",
+   "cap": "Dividends aren't guaranteed"
+  },
+  "ask": {
+   "q": [
+    "DIVIDENDS OR",
+    "GROWTH?",
+    "PICK ONE"
+   ],
+   "say": "Dividends or growth? Pick one in the comments.",
+   "cap": "Dividends or growth?"
+  },
+  "say_name": "dividends",
+  "search": "How dividends work",
+  "hashtag": "#dividends"
+ },
+ {
+  "id": "etf",
+  "tag": "ETFs",
+  "emoji": [
+   "🧺",
+   "📊",
+   "🛒"
+  ],
+  "hook": {
+   "top": "BUY 500 COMPANIES",
+   "big": "IN ONE CLICK",
+   "say": "You can buy five hundred companies in one click.",
+   "cap": "Buy 500 companies in one click"
+  },
+  "define": {
+   "big": [
+    "A BASKET",
+    "OF STOCKS"
+   ],
+   "sub": "Trades like a single stock",
+   "say": "It's called an E T F. A basket of stocks that trades like a single stock.",
+   "cap": "ETF = a basket of stocks"
+  },
+  "example": {
+   "title": "HOW IT WORKS",
+   "rows": [
+    [
+     "One S&P 500 ETF share",
+     "500 COMPANIES",
+     "One share of an S and P five hundred fund holds about five hundred companies.",
+     "1 share = ~500 companies"
+    ],
+    [
+     "If one company crashes",
+     "SMALL HIT",
+     "If one of them crashes, it's a small hit.",
+     "One crash = small hit"
+    ]
+   ],
+   "emoji": "🛡️"
+  },
+  "takeaway": {
+   "big": [
+    "CHECK THE",
+    "EXPENSE RATIO"
+   ],
+   "sub": "The yearly fee the fund charges",
+   "say": "Just check the expense ratio. That's the yearly fee.",
+   "cap": "Check the expense ratio"
+  },
+  "ask": {
+   "q": [
+    "DO YOU OWN",
+    "AN ETF",
+    "YET?"
+   ],
+   "say": "Do you own an E T F yet? Yes or no below.",
+   "cap": "Do you own an ETF yet?"
+  },
+  "say_name": "an E T F",
+  "search": "What is an ETF?",
+  "hashtag": "#etf"
+ },
+ {
+  "id": "compounding",
+  "tag": "COMPOUNDING",
+  "emoji": [
+   "❄️",
+   "⛄",
+   "📈"
+  ],
+  "hook": {
+   "top": "YOUR MONEY CAN",
+   "big": "MAKE MONEY",
+   "say": "Your money can make money, and then that money makes money.",
+   "cap": "Your money can make money"
+  },
+  "define": {
+   "big": [
+    "GROWTH",
+    "ON GROWTH"
+   ],
+   "sub": "Returns get added and start earning too",
+   "say": "That's compounding. Your gains get added in, and start earning too.",
+   "cap": "Compounding = growth on growth"
+  },
+  "example": {
+   "title": "$1,000 AT 10% A YEAR",
+   "rows": [
+    [
+     "After 1 year",
+     "$1,100",
+     "A thousand dollars growing ten percent a year is eleven hundred after one year,",
+     "1 year: $1,100"
+    ],
+    [
+     "After 10 years",
+     "$2,594",
+     "about twenty six hundred after ten,",
+     "10 years: ~$2,594"
+    ],
+    [
+     "After 30 years",
+     "$17,449",
+     "and over seventeen thousand after thirty.",
+     "30 years: ~$17,449"
+    ]
+   ]
+  },
+  "takeaway": {
+   "big": [
+    "TIME IS THE",
+    "SECRET"
+   ],
+   "sub": "Returns aren't guaranteed; 10% is just an example",
+   "say": "Time is the secret. And ten percent is just an example, not a promise.",
+   "cap": "Time is the secret"
+  },
+  "ask": {
+   "q": [
+    "HOW OLD WERE",
+    "YOU WHEN",
+    "YOU STARTED?"
+   ],
+   "say": "How old were you when you started investing? Tell me below.",
+   "cap": "How old were you when you started?"
+  },
+  "say_name": "compounding",
+  "search": "Compound interest explained",
+  "hashtag": "#compoundinterest"
+ },
+ {
+  "id": "bull-bear",
+  "tag": "BULL VS BEAR",
+  "emoji": [
+   "🐂",
+   "🐻",
+   "⚔️"
+  ],
+  "hook": {
+   "top": "WALL STREET'S",
+   "big": "TWO ANIMALS",
+   "say": "Wall Street only has two animals. Here's what they mean.",
+   "cap": "Wall Street's two animals, explained"
+  },
+  "define": {
+   "big": [
+    "BULL = UP",
+    "BEAR = DOWN"
+   ],
+   "sub": "Bulls charge up, bears swipe down",
+   "say": "A bull market goes up. A bear market goes down. Bulls charge up, bears swipe down.",
+   "cap": "Bull = up, bear = down"
+  },
+  "example": {
+   "title": "THE RULE OF THUMB",
+   "rows": [
+    [
+     "Drop of 10% from the high",
+     "CORRECTION",
+     "A ten percent drop from the high is a correction.",
+     "-10% = correction"
+    ],
+    [
+     "Drop of 20% from the high",
+     "BEAR MARKET",
+     "Twenty percent is a bear market.",
+     "-20% = bear market"
+    ]
+   ],
+   "emoji": "🐻"
+  },
+  "takeaway": {
+   "big": [
+    "BOTH ARE",
+    "NORMAL"
+   ],
+   "sub": "Markets have always had both",
+   "say": "Both are normal. Markets have always had both.",
+   "cap": "Both are normal"
+  },
+  "ask": {
+   "q": [
+    "ARE YOU A",
+    "BULL OR",
+    "A BEAR?"
+   ],
+   "say": "Are you a bull or a bear right now? Comment below.",
+   "cap": "Bull or bear right now?"
+  },
+  "say_name": "a bear market",
+  "search": "Bull vs bear market explained",
+  "hashtag": "#bearmarket"
+ },
+ {
+  "id": "stock-split",
+  "tag": "STOCK SPLITS",
+  "emoji": [
+   "🍕",
+   "✂️",
+   "🤝"
+  ],
+  "hook": {
+   "top": "A STOCK SPLIT",
+   "big": "DOESN'T MAKE YOU RICHER",
+   "say": "A stock split doesn't make you any richer. Here's why.",
+   "cap": "A stock split doesn't make you richer"
+  },
+  "define": {
+   "big": [
+    "MORE SLICES",
+    "SAME PIZZA"
+   ],
+   "sub": "More shares, lower price, same total value",
+   "say": "It's more slices of the same pizza. More shares, lower price, same value.",
+   "cap": "More slices, same pizza"
+  },
+  "example": {
+   "title": "A 2-FOR-1 SPLIT",
+   "rows": [
+    [
+     "Before",
+     "1 × $200",
+     "One share at two hundred dollars",
+     "Before: 1 share × $200"
+    ],
+    [
+     "After",
+     "2 × $100",
+     "becomes two shares at a hundred.",
+     "After: 2 shares × $100"
+    ],
+    [
+     "Your total",
+     "$200",
+     "Still two hundred dollars.",
+     "Still $200"
+    ]
+   ]
+  },
+  "takeaway": {
+   "big": [
+    "CHEAPER SHARES",
+    "SAME COMPANY"
+   ],
+   "sub": "It can make shares easier to buy",
+   "say": "It just makes each share cheaper to buy. Same company.",
+   "cap": "Cheaper shares, same company"
+  },
+  "ask": {
+   "q": [
+    "WHICH STOCK",
+    "SHOULD SPLIT",
+    "NEXT?"
+   ],
+   "say": "Which stock should split next? Tell me below.",
+   "cap": "Which stock should split next?"
+  },
+  "say_name": "a stock split",
+  "search": "Stock split explained",
+  "hashtag": "#stocksplit"
+ },
+ {
+  "id": "eps",
+  "tag": "EPS",
+  "emoji": [
+   "🧮",
+   "💵",
+   "📋"
+  ],
+  "hook": {
+   "top": "THE NUMBER WALL STREET",
+   "big": "WATCHES MOST",
+   "say": "This is the number Wall Street watches every earnings day.",
+   "cap": "The number Wall Street watches on earnings day"
+  },
+  "define": {
+   "big": [
+    "PROFIT",
+    "÷ SHARES"
+   ],
+   "sub": "Earnings per share",
+   "say": "It's E P S. Earnings per share. Total profit divided by the number of shares.",
+   "cap": "EPS = profit ÷ shares"
+  },
+  "example": {
+   "title": "QUICK EXAMPLE",
+   "rows": [
+    [
+     "Profit",
+     "$1 BILLION",
+     "A company makes one billion dollars in profit",
+     "$1B profit"
+    ],
+    [
+     "Shares",
+     "500 MILLION",
+     "and has five hundred million shares.",
+     "500M shares"
+    ],
+    [
+     "EPS",
+     "$2.00",
+     "E P S is two dollars.",
+     "EPS = $2"
+    ]
+   ]
+  },
+  "takeaway": {
+   "big": [
+    "BEAT OR MISS",
+    "MOVES THE STOCK"
+   ],
+   "sub": "Compared with what analysts expected",
+   "say": "Beating or missing the expected E P S is what moves the stock.",
+   "cap": "Beat or miss moves the stock"
+  },
+  "ask": {
+   "q": [
+    "DO YOU CHECK",
+    "EARNINGS",
+    "BEFORE BUYING?"
+   ],
+   "say": "Do you check earnings before you buy? Tell me below.",
+   "cap": "Do you check earnings first?"
+  },
+  "say_name": "E P S",
+  "search": "EPS (earnings per share) explained",
+  "hashtag": "#earnings"
+ },
+ {
+  "id": "dca",
+  "tag": "DOLLAR-COST AVERAGING",
+  "emoji": [
+   "📅",
+   "💵",
+   "🧘"
+  ],
+  "hook": {
+   "top": "STOP TRYING TO",
+   "big": "TIME THE MARKET",
+   "say": "Stop trying to time the market. Try this instead.",
+   "cap": "Stop trying to time the market"
+  },
+  "define": {
+   "big": [
+    "SAME AMOUNT",
+    "EVERY MONTH"
+   ],
+   "sub": "Dollar-cost averaging",
+   "say": "It's dollar cost averaging. Invest the same amount on a schedule, no matter the price.",
+   "cap": "Same amount, on a schedule"
+  },
+  "example": {
+   "title": "$100 A MONTH",
+   "rows": [
+    [
+     "Price $20",
+     "5 SHARES",
+     "At twenty dollars, a hundred buys five shares.",
+     "$20 price = 5 shares"
+    ],
+    [
+     "Price $10",
+     "10 SHARES",
+     "At ten dollars, it buys ten.",
+     "$10 price = 10 shares"
+    ],
+    [
+     "Average cost",
+     "$13.33",
+     "Your average cost is about thirteen thirty three.",
+     "Avg cost ≈ $13.33"
+    ]
+   ]
+  },
+  "takeaway": {
+   "big": [
+    "DIPS BUY",
+    "MORE SHARES"
+   ],
+   "sub": "It doesn't prevent losses",
+   "say": "Dips automatically buy you more shares. It doesn't stop losses, but it beats guessing.",
+   "cap": "Dips buy more shares"
+  },
+  "ask": {
+   "q": [
+    "DO YOU",
+    "INVEST",
+    "MONTHLY?"
+   ],
+   "say": "Do you invest every month? Yes or no below.",
+   "cap": "Do you invest monthly?"
+  },
+  "say_name": "dollar cost averaging",
+  "search": "Dollar-cost averaging explained",
+  "hashtag": "#dollarcostaveraging"
+ },
+ {
+  "id": "diversification",
+  "tag": "DIVERSIFICATION",
+  "emoji": [
+   "🥚",
+   "🧺",
+   "🛡️"
+  ],
+  "hook": {
+   "top": "THE OLDEST RULE",
+   "big": "IN INVESTING",
+   "say": "Here's the oldest rule in investing.",
+   "cap": "The oldest rule in investing"
+  },
+  "define": {
+   "big": [
+    "DON'T PUT ALL",
+    "YOUR EGGS"
+   ],
+   "sub": "In one basket",
+   "say": "Don't put all your eggs in one basket. Spread money across many companies.",
+   "cap": "Don't put all your eggs in one basket"
+  },
+  "example": {
+   "title": "IF ONE STOCK FALLS 50%",
+   "rows": [
+    [
+     "All in 1 stock",
+     "-50%",
+     "If you're all in one stock and it falls half, you lose half.",
+     "All in 1 stock: -50%"
+    ],
+    [
+     "Spread over 20 stocks",
+     "-2.5%",
+     "Spread over twenty, that same drop costs you two and a half percent.",
+     "Spread over 20: -2.5%"
+    ]
+   ],
+   "emoji": "🧺"
+  },
+  "takeaway": {
+   "big": [
+    "ONE BAD PICK",
+    "WON'T SINK YOU"
+   ],
+   "sub": "It lowers risk, it doesn't remove it",
+   "say": "One bad pick won't sink you. It lowers risk, it doesn't remove it.",
+   "cap": "One bad pick won't sink you"
+  },
+  "ask": {
+   "q": [
+    "HOW MANY",
+    "STOCKS DO",
+    "YOU OWN?"
+   ],
+   "say": "How many stocks do you own? Drop the number below.",
+   "cap": "How many stocks do you own?"
+  },
+  "say_name": "diversification",
+  "search": "Diversification explained",
+  "hashtag": "#diversification"
+ },
+ {
+  "id": "limit-order",
+  "tag": "MARKET VS LIMIT",
+  "emoji": [
+   "🎯",
+   "⚡",
+   "🛒"
+  ],
+  "hook": {
+   "top": "THIS BUTTON COULD",
+   "big": "COST YOU MONEY",
+   "say": "This one button could cost you money when you buy a stock.",
+   "cap": "This button could cost you money"
+  },
+  "define": {
+   "big": [
+    "MARKET = NOW",
+    "LIMIT = YOUR PRICE"
+   ],
+   "sub": "Two ways to place an order",
+   "say": "A market order buys right now at any price. A limit order only buys at your price or better.",
+   "cap": "Market = now, limit = your price"
+  },
+  "example": {
+   "title": "STOCK AT $50",
+   "rows": [
+    [
+     "Market order",
+     "FILLS NOW",
+     "With a market order, you buy right away, even if the price jumps.",
+     "Market: buys right away"
+    ],
+    [
+     "Limit order at $49",
+     "ONLY ≤ $49",
+     "With a limit at forty nine, it only buys at forty nine or less.",
+     "Limit $49: only at $49 or less"
+    ]
+   ],
+   "emoji": "🎯"
+  },
+  "takeaway": {
+   "big": [
+    "LIMIT ORDERS",
+    "PROTECT YOU"
+   ],
+   "sub": "But they might not fill",
+   "say": "Limit orders protect your price, but they might not fill.",
+   "cap": "Limit orders protect your price"
+  },
+  "ask": {
+   "q": [
+    "MARKET OR",
+    "LIMIT?",
+    "WHAT DO YOU USE?"
+   ],
+   "say": "Market or limit? What do you use? Tell me below.",
+   "cap": "Market or limit?"
+  },
+  "say_name": "a limit order",
+  "search": "Market order vs limit order",
+  "hashtag": "#daytrading"
+ },
+ {
+  "id": "short-selling",
+  "tag": "SHORT SELLING",
+  "emoji": [
+   "🔻",
+   "🎰",
+   "⚠️"
+  ],
+  "hook": {
+   "top": "YOU CAN MAKE MONEY",
+   "big": "WHEN STOCKS FALL",
+   "say": "You can make money when a stock falls. Here's how.",
+   "cap": "You can make money when stocks fall"
+  },
+  "define": {
+   "big": [
+    "BORROW, SELL,",
+    "BUY BACK"
+   ],
+   "sub": "That's shorting",
+   "say": "It's called shorting. Borrow shares, sell them, then buy them back later.",
+   "cap": "Borrow, sell, buy back later"
+  },
+  "example": {
+   "title": "SHORT AT $100",
+   "rows": [
+    [
+     "Stock falls to $70",
+     "+$30",
+     "Short at a hundred, it falls to seventy, you make thirty.",
+     "Falls to $70: +$30"
+    ],
+    [
+     "Stock rises to $160",
+     "-$60",
+     "But if it climbs to one sixty, you lose sixty.",
+     "Rises to $160: -$60"
+    ]
+   ],
+   "emoji": "⚠️"
+  },
+  "takeaway": {
+   "big": [
+    "LOSSES CAN BE",
+    "UNLIMITED"
+   ],
+   "sub": "A stock can keep rising",
+   "say": "Your losses can be unlimited, because a stock can keep rising.",
+   "cap": "Losses can be unlimited"
+  },
+  "ask": {
+   "q": [
+    "WOULD YOU",
+    "EVER SHORT",
+    "A STOCK?"
+   ],
+   "say": "Would you ever short a stock? Tell me below.",
+   "cap": "Would you ever short a stock?"
+  },
+  "say_name": "short selling",
+  "search": "Short selling explained",
+  "hashtag": "#shortselling"
+ },
+ {
+  "id": "dividend-yield",
+  "tag": "DIVIDEND YIELD",
+  "emoji": [
+   "💧",
+   "💸",
+   "🔍"
+  ],
+  "hook": {
+   "top": "A HUGE DIVIDEND CAN BE",
+   "big": "A WARNING SIGN",
+   "say": "A huge dividend can actually be a warning sign.",
+   "cap": "A huge dividend can be a warning sign"
+  },
+  "define": {
+   "big": [
+    "DIVIDEND",
+    "÷ PRICE"
+   ],
+   "sub": "Yearly dividend divided by share price",
+   "say": "Dividend yield is the yearly dividend divided by the share price.",
+   "cap": "Yield = yearly dividend ÷ price"
+  },
+  "example": {
+   "title": "$2 A YEAR DIVIDEND",
+   "rows": [
+    [
+     "Price $50",
+     "4% YIELD",
+     "Two dollars on a fifty dollar stock is a four percent yield.",
+     "$50 price = 4%"
+    ],
+    [
+     "Price crashes to $20",
+     "10% YIELD",
+     "If the price crashes to twenty, the yield jumps to ten percent.",
+     "$20 price = 10%"
+    ]
+   ],
+   "emoji": "🚩"
+  },
+  "takeaway": {
+   "big": [
+    "HIGH YIELD CAN",
+    "MEAN TROUBLE"
+   ],
+   "sub": "The price may have fallen for a reason",
+   "say": "So a sky high yield can mean the price fell for a reason.",
+   "cap": "High yield can mean trouble"
+  },
+  "ask": {
+   "q": [
+    "WHAT YIELD",
+    "IS TOO GOOD",
+    "TO BE TRUE?"
+   ],
+   "say": "What yield is too good to be true? Tell me below.",
+   "cap": "What yield is too good to be true?"
+  },
+  "say_name": "dividend yield",
+  "search": "Dividend yield explained",
+  "hashtag": "#dividendinvesting"
+ },
+ {
+  "id": "expense-ratio",
+  "tag": "EXPENSE RATIO",
+  "emoji": [
+   "🧾",
+   "🕳️",
+   "💵"
+  ],
+  "hook": {
+   "top": "A TINY FEE CAN",
+   "big": "EAT THOUSANDS",
+   "say": "A tiny fee can quietly eat thousands of dollars.",
+   "cap": "A tiny fee can eat thousands"
+  },
+  "define": {
+   "big": [
+    "THE FUND'S",
+    "YEARLY FEE"
+   ],
+   "sub": "A percent of what you have invested",
+   "say": "It's the expense ratio. A fund's yearly fee, as a percent of your money.",
+   "cap": "Expense ratio = yearly fund fee"
+  },
+  "example": {
+   "title": "ON $10,000",
+   "rows": [
+    [
+     "0.05% fee",
+     "$5 / YEAR",
+     "Point zero five percent on ten thousand dollars is five dollars a year.",
+     "0.05% = $5 a year"
+    ],
+    [
+     "1% fee",
+     "$100 / YEAR",
+     "One percent is a hundred dollars a year, every year.",
+     "1% = $100 a year"
+    ]
+   ],
+   "emoji": "🕳️"
+  },
+  "takeaway": {
+   "big": [
+    "LOW FEES",
+    "ADD UP"
+   ],
+   "sub": "Fees compound too",
+   "say": "Low fees add up, because fees compound too.",
+   "cap": "Low fees add up"
+  },
+  "ask": {
+   "q": [
+    "DO YOU KNOW",
+    "YOUR FUND'S",
+    "FEE?"
+   ],
+   "say": "Do you know your fund's fee? Check and tell me below.",
+   "cap": "Do you know your fund's fee?"
+  },
+  "say_name": "an expense ratio",
+  "search": "Expense ratio explained",
+  "hashtag": "#indexfunds"
+ },
+ {
+  "id": "buyback",
+  "tag": "STOCK BUYBACKS",
+  "emoji": [
+   "🔁",
+   "🏢",
+   "🍰"
+  ],
+  "hook": {
+   "top": "WHY COMPANIES",
+   "big": "BUY THEIR OWN STOCK",
+   "say": "Why do companies buy back their own stock?",
+   "cap": "Why companies buy their own stock"
+  },
+  "define": {
+   "big": [
+    "FEWER SHARES",
+    "BIGGER SLICES"
+   ],
+   "sub": "The company buys shares and retires them",
+   "say": "A buyback removes shares. Fewer shares means each one owns a bigger slice.",
+   "cap": "Fewer shares, bigger slices"
+  },
+  "example": {
+   "title": "SAME $1B PROFIT",
+   "rows": [
+    [
+     "1 billion shares",
+     "EPS $1.00",
+     "One billion profit over a billion shares is a dollar a share.",
+     "1B shares: $1 EPS"
+    ],
+    [
+     "Buy back 100 million",
+     "EPS $1.11",
+     "Buy back a hundred million, and it's about a dollar eleven.",
+     "900M shares: ~$1.11 EPS"
+    ]
+   ],
+   "emoji": "🍰"
+  },
+  "takeaway": {
+   "big": [
+    "MORE PROFIT",
+    "PER SHARE"
+   ],
+   "sub": "Without the business growing",
+   "say": "More profit per share, without the business growing at all.",
+   "cap": "More profit per share"
+  },
+  "ask": {
+   "q": [
+    "BUYBACKS OR",
+    "DIVIDENDS?",
+    "WHICH IS BETTER?"
+   ],
+   "say": "Buybacks or dividends, which is better? Tell me below.",
+   "cap": "Buybacks or dividends?"
+  },
+  "say_name": "a stock buyback",
+  "search": "Stock buybacks explained",
+  "hashtag": "#buybacks"
+ },
+ {
+  "id": "ipo",
+  "tag": "IPOs",
+  "emoji": [
+   "🔔",
+   "🎉",
+   "🏛️"
+  ],
+  "hook": {
+   "top": "HOW A COMPANY",
+   "big": "GOES PUBLIC",
+   "say": "Here's how a private company goes public.",
+   "cap": "How a company goes public"
+  },
+  "define": {
+   "big": [
+    "INITIAL PUBLIC",
+    "OFFERING"
+   ],
+   "sub": "The first time shares are sold to the public",
+   "say": "It's an I P O. The first time a company sells shares to the public.",
+   "cap": "IPO = first public sale of shares"
+  },
+  "example": {
+   "title": "HOW IT GOES",
+   "rows": [
+    [
+     "Step 1",
+     "SET A PRICE",
+     "Banks help set an I P O price,",
+     "Banks set a price"
+    ],
+    [
+     "Step 2",
+     "FIRST TRADE",
+     "then the stock starts trading on an exchange,",
+     "Stock starts trading"
+    ],
+    [
+     "Day one",
+     "ANYTHING GOES",
+     "and day one can swing wildly.",
+     "Day one can swing wildly"
+    ]
+   ]
+  },
+  "takeaway": {
+   "big": [
+    "HYPE ≠",
+    "A GOOD DEAL"
+   ],
+   "sub": "Do your homework before buying the hype",
+   "say": "Hype doesn't always mean a good deal.",
+   "cap": "Hype doesn't mean a good deal"
+  },
+  "ask": {
+   "q": [
+    "WHICH COMPANY",
+    "SHOULD IPO",
+    "NEXT?"
+   ],
+   "say": "Which company should go public next? Tell me below.",
+   "cap": "Which company should IPO next?"
+  },
+  "say_name": "an I P O",
+  "search": "What is an IPO?",
+  "hashtag": "#ipo"
+ },
+ {
+  "id": "after-hours",
+  "tag": "AFTER-HOURS",
+  "emoji": [
+   "🌙",
+   "⏰",
+   "📉"
+  ],
+  "hook": {
+   "top": "THE STOCK MARKET",
+   "big": "NEVER FULLY SLEEPS",
+   "say": "The stock market closes at four, but trading doesn't stop.",
+   "cap": "The market closes at 4, trading doesn't stop"
+  },
+  "define": {
+   "big": [
+    "9:30 TO 4",
+    "EASTERN"
+   ],
+   "sub": "Regular US hours; before and after is extended trading",
+   "say": "Regular hours are nine thirty to four Eastern. Before and after that is extended trading.",
+   "cap": "Regular hours: 9:30 to 4 ET"
+  },
+  "example": {
+   "title": "WHY IT MATTERS",
+   "rows": [
+    [
+     "Earnings drop",
+     "AFTER 4 PM",
+     "Lots of companies report earnings right after the close,",
+     "Earnings often drop after 4"
+    ],
+    [
+     "Stock moves",
+     "AFTER-HOURS",
+     "so the big move happens after hours.",
+     "Big moves happen after hours"
+    ]
+   ],
+   "emoji": "🌙"
+  },
+  "takeaway": {
+   "big": [
+    "FEWER TRADERS,",
+    "BIGGER SWINGS"
+   ],
+   "sub": "Prices can jump more and spreads are wider",
+   "say": "Fewer traders means bigger swings and wider spreads.",
+   "cap": "Fewer traders, bigger swings"
+  },
+  "ask": {
+   "q": [
+    "DO YOU TRADE",
+    "AFTER",
+    "HOURS?"
+   ],
+   "say": "Do you ever trade after hours? Tell me below.",
+   "cap": "Do you trade after hours?"
+  },
+  "say_name": "after hours trading",
+  "search": "After-hours trading explained",
+  "hashtag": "#afterhours"
+ },
+ {
+  "id": "sp500",
+  "tag": "THE S&P 500",
+  "emoji": [
+   "🇺🇸",
+   "📊",
+   "🏆"
+  ],
+  "hook": {
+   "top": "WHEN PEOPLE SAY",
+   "big": "\"THE MARKET\"",
+   "say": "When people say the market, this is usually what they mean.",
+   "cap": "When people say \"the market\"..."
+  },
+  "define": {
+   "big": [
+    "500 BIG US",
+    "COMPANIES"
+   ],
+   "sub": "Weighted by company size",
+   "say": "The S and P five hundred. About five hundred big US companies, weighted by size.",
+   "cap": "S&P 500 = ~500 big US companies"
+  },
+  "example": {
+   "title": "WEIGHTED BY SIZE",
+   "rows": [
+    [
+     "Giant company moves 5%",
+     "BIG IMPACT",
+     "If a giant company moves five percent, the index feels it a lot,",
+     "Giant company moves: big impact"
+    ],
+    [
+     "Small member moves 5%",
+     "TINY IMPACT",
+     "while a small member barely moves it.",
+     "Small company moves: tiny impact"
+    ]
+   ],
+   "emoji": "⚖️"
+  },
+  "takeaway": {
+   "big": [
+    "THE BIGGEST",
+    "STEER IT"
+   ],
+   "sub": "A handful of giants can drive the whole index",
+   "say": "So a handful of giants can steer the whole index.",
+   "cap": "The biggest companies steer it"
+  },
+  "ask": {
+   "q": [
+    "DO YOU OWN",
+    "THE S&P",
+    "500?"
+   ],
+   "say": "Do you own the S and P five hundred? Yes or no below.",
+   "cap": "Do you own the S&P 500?"
+  },
+  "say_name": "the S and P five hundred",
+  "search": "What is the S&P 500?",
+  "hashtag": "#sp500"
+ },
+ {
+  "id": "revenue-profit",
+  "tag": "REVENUE VS PROFIT",
+  "emoji": [
+   "🧾",
+   "💰",
+   "🔥"
+  ],
+  "hook": {
+   "top": "A COMPANY CAN SELL BILLIONS",
+   "big": "AND STILL LOSE",
+   "say": "A company can sell billions of dollars of stuff and still lose money.",
+   "cap": "Sell billions and still lose money"
+  },
+  "define": {
+   "big": [
+    "REVENUE = SALES",
+    "PROFIT = WHAT'S LEFT"
+   ],
+   "sub": "After all the costs",
+   "say": "Revenue is sales. Profit is what's left after all the costs.",
+   "cap": "Revenue = sales, profit = what's left"
+  },
+  "example": {
+   "title": "QUICK EXAMPLE",
+   "rows": [
+    [
+     "Revenue",
+     "$10 BILLION",
+     "Ten billion dollars in sales,",
+     "$10B revenue"
+    ],
+    [
+     "Costs",
+     "$11 BILLION",
+     "eleven billion in costs,",
+     "$11B costs"
+    ],
+    [
+     "Profit",
+     "-$1 BILLION",
+     "that's a one billion dollar loss.",
+     "-$1B loss"
+    ]
+   ]
+  },
+  "takeaway": {
+   "big": [
+    "CHECK BOTH",
+    "NUMBERS"
+   ],
+   "sub": "Growth matters, so does profit",
+   "say": "Always check both numbers.",
+   "cap": "Always check both"
+  },
+  "ask": {
+   "q": [
+    "GROWTH OR",
+    "PROFIT?",
+    "WHAT MATTERS MORE?"
+   ],
+   "say": "Growth or profit, what matters more? Tell me below.",
+   "cap": "Growth or profit?"
+  },
+  "say_name": "revenue versus profit",
+  "search": "Revenue vs profit explained",
+  "hashtag": "#financialliteracy"
+ },
+ {
+  "id": "rule-of-72",
+  "tag": "RULE OF 72",
+  "emoji": [
+   "✌️",
+   "🧠",
+   "📈"
+  ],
+  "hook": {
+   "top": "HOW FAST WILL",
+   "big": "YOUR MONEY DOUBLE?",
+   "say": "How fast will your money double? Here's a mental math trick.",
+   "cap": "How fast will your money double?"
+  },
+  "define": {
+   "big": [
+    "72",
+    "÷ RETURN"
+   ],
+   "sub": "Years to double, roughly",
+   "say": "The rule of seventy two. Divide seventy two by your yearly return.",
+   "cap": "72 ÷ yearly return = years to double"
+  },
+  "example": {
+   "title": "EXAMPLES",
+   "rows": [
+    [
+     "At 8% a year",
+     "~9 YEARS",
+     "At eight percent, about nine years.",
+     "8% = ~9 years"
+    ],
+    [
+     "At 6% a year",
+     "~12 YEARS",
+     "At six percent, about twelve.",
+     "6% = ~12 years"
+    ],
+    [
+     "At 12% a year",
+     "~6 YEARS",
+     "At twelve percent, about six.",
+     "12% = ~6 years"
+    ]
+   ]
+  },
+  "takeaway": {
+   "big": [
+    "IT'S AN",
+    "ESTIMATE"
+   ],
+   "sub": "Real returns change every year",
+   "say": "It's an estimate. Real returns change every year.",
+   "cap": "It's an estimate"
+  },
+  "ask": {
+   "q": [
+    "DID YOU KNOW",
+    "THIS TRICK",
+    "ALREADY?"
+   ],
+   "say": "Did you know this trick already? Tell me below.",
+   "cap": "Did you know this trick?"
+  },
+  "say_name": "the rule of seventy two",
+  "search": "Rule of 72 explained",
+  "hashtag": "#ruleof72"
+ },
+ {
+  "id": "stop-loss",
+  "tag": "STOP-LOSS ORDERS",
+  "emoji": [
+   "🛑",
+   "📉",
+   "🪂"
+  ],
+  "hook": {
+   "top": "A SAFETY NET",
+   "big": "FOR YOUR TRADES",
+   "say": "Here's a safety net for your trades.",
+   "cap": "A safety net for your trades"
+  },
+  "define": {
+   "big": [
+    "AUTO-SELL",
+    "AT A PRICE"
+   ],
+   "sub": "Triggers when the stock falls to your level",
+   "say": "A stop loss order sells automatically if the stock falls to your price.",
+   "cap": "Stop-loss = auto-sell at your price"
+  },
+  "example": {
+   "title": "BOUGHT AT $100",
+   "rows": [
+    [
+     "Stop-loss set",
+     "$90",
+     "Bought at a hundred, set a stop at ninety.",
+     "Stop at $90"
+    ],
+    [
+     "Stock falls to $90",
+     "SELLS",
+     "If it drops to ninety, it sells.",
+     "Hits $90: sells"
+    ]
+   ],
+   "emoji": "🪂"
+  },
+  "takeaway": {
+   "big": [
+    "GAPS CAN",
+    "SKIP IT"
+   ],
+   "sub": "It may sell below your price after a big overnight drop",
+   "say": "Careful, an overnight gap can make it sell below your price.",
+   "cap": "Gaps can sell below your price"
+  },
+  "ask": {
+   "q": [
+    "DO YOU USE",
+    "STOP-LOSS",
+    "ORDERS?"
+   ],
+   "say": "Do you use stop losses? Tell me below.",
+   "cap": "Do you use stop-losses?"
+  },
+  "say_name": "a stop loss",
+  "search": "Stop-loss order explained",
+  "hashtag": "#stoploss"
+ },
+ {
+  "id": "blue-chip",
+  "tag": "BLUE-CHIP STOCKS",
+  "emoji": [
+   "🔵",
+   "🏛️",
+   "🧱"
+  ],
+  "hook": {
+   "top": "WHY THEY'RE CALLED",
+   "big": "BLUE CHIPS",
+   "say": "Why are big safe stocks called blue chips?",
+   "cap": "Why they're called blue chips"
+  },
+  "define": {
+   "big": [
+    "POKER'S",
+    "TOP CHIP"
+   ],
+   "sub": "Blue was the highest-value chip",
+   "say": "In poker, blue chips were worth the most. So the name stuck for big, established companies.",
+   "cap": "Blue was poker's top chip"
+  },
+  "example": {
+   "title": "TYPICAL TRAITS",
+   "rows": [
+    [
+     "Size",
+     "HUGE",
+     "They're huge,",
+     "Huge"
+    ],
+    [
+     "History",
+     "DECADES",
+     "been around for decades,",
+     "Decades old"
+    ],
+    [
+     "Earnings",
+     "STEADY",
+     "and usually have steady earnings.",
+     "Steady earnings"
+    ]
+   ]
+  },
+  "takeaway": {
+   "big": [
+    "STEADIER,",
+    "NOT RISK-FREE"
+   ],
+   "sub": "Big companies can still fall",
+   "say": "Steadier, but never risk free.",
+   "cap": "Steadier, not risk-free"
+  },
+  "ask": {
+   "q": [
+    "NAME YOUR",
+    "FAVORITE",
+    "BLUE CHIP"
+   ],
+   "say": "Name your favorite blue chip below.",
+   "cap": "Name your favorite blue chip"
+  },
+  "say_name": "a blue chip stock",
+  "search": "Blue-chip stocks explained",
+  "hashtag": "#bluechipstocks"
+ },
+ {
+  "id": "growth-value",
+  "tag": "GROWTH VS VALUE",
+  "emoji": [
+   "🌱",
+   "💎",
+   "⚖️"
+  ],
+  "hook": {
+   "top": "TWO WAYS TO",
+   "big": "PICK STOCKS",
+   "say": "There are two big ways people pick stocks.",
+   "cap": "Two big ways to pick stocks"
+  },
+  "define": {
+   "big": [
+    "GROWTH = FAST",
+    "VALUE = CHEAP"
+   ],
+   "sub": "Fast-growing vs priced low",
+   "say": "Growth investors buy fast growers. Value investors buy companies that look cheap.",
+   "cap": "Growth = fast, value = cheap"
+  },
+  "example": {
+   "title": "TYPICAL LOOK",
+   "rows": [
+    [
+     "Growth stock",
+     "HIGH P/E",
+     "Growth stocks often have high P E ratios,",
+     "Growth: high P/E"
+    ],
+    [
+     "Value stock",
+     "LOW P/E",
+     "value stocks usually have low ones.",
+     "Value: low P/E"
+    ]
+   ],
+   "emoji": "⚖️"
+  },
+  "takeaway": {
+   "big": [
+    "EACH WINS",
+    "AT DIFFERENT TIMES"
+   ],
+   "sub": "Many investors own both",
+   "say": "Each one wins at different times. Lots of people own both.",
+   "cap": "Each wins at different times"
+  },
+  "ask": {
+   "q": [
+    "TEAM GROWTH",
+    "OR",
+    "TEAM VALUE?"
+   ],
+   "say": "Team growth or team value? Comment below.",
+   "cap": "Team growth or team value?"
+  },
+  "say_name": "growth versus value",
+  "search": "Growth vs value stocks",
+  "hashtag": "#valueinvesting"
+ },
+ {
+  "id": "volatility",
+  "tag": "THE VIX",
+  "emoji": [
+   "😨",
+   "🌪️",
+   "📊"
+  ],
+  "hook": {
+   "top": "WALL STREET HAS A",
+   "big": "FEAR GAUGE",
+   "say": "Wall Street has an actual fear gauge.",
+   "cap": "Wall Street has a fear gauge"
+  },
+  "define": {
+   "big": [
+    "THE VIX"
+   ],
+   "sub": "Expected S&P 500 swings over the next 30 days",
+   "say": "It's the VIX. It measures how much traders expect the S and P to swing over the next month.",
+   "cap": "VIX = expected swings, next 30 days"
+  },
+  "example": {
+   "title": "ROUGH GUIDE",
+   "rows": [
+    [
+     "Below 20",
+     "CALM",
+     "Under twenty usually means calm,",
+     "Under 20: calm"
+    ],
+    [
+     "Above 30",
+     "FEAR",
+     "above thirty means fear.",
+     "Over 30: fear"
+    ]
+   ],
+   "emoji": "🌪️"
+  },
+  "takeaway": {
+   "big": [
+    "HIGH VIX =",
+    "WILD SWINGS"
+   ],
+   "sub": "It's about expected movement, not direction",
+   "say": "A high VIX means big swings expected, up or down.",
+   "cap": "High VIX = wild swings"
+  },
+  "ask": {
+   "q": [
+    "DOES MARKET",
+    "FEAR MAKE",
+    "YOU BUY?"
+   ],
+   "say": "Does fear make you buy or sell? Tell me below.",
+   "cap": "Does fear make you buy or sell?"
+  },
+  "say_name": "the VIX",
+  "search": "What is the VIX?",
+  "hashtag": "#vix"
+ },
+ {
+  "id": "bid-ask",
+  "tag": "BID-ASK SPREAD",
+  "emoji": [
+   "↔️",
+   "🏪",
+   "🪙"
+  ],
+  "hook": {
+   "top": "YOU LOSE A LITTLE",
+   "big": "EVERY TRADE",
+   "say": "You lose a little bit on every trade. Here's why.",
+   "cap": "You lose a little on every trade"
+  },
+  "define": {
+   "big": [
+    "BID = BUYERS",
+    "ASK = SELLERS"
+   ],
+   "sub": "The gap between them is the spread",
+   "say": "The bid is what buyers pay, the ask is what sellers want. The gap is the spread.",
+   "cap": "The gap is the spread"
+  },
+  "example": {
+   "title": "QUICK EXAMPLE",
+   "rows": [
+    [
+     "Bid",
+     "$49.95",
+     "Bid forty nine ninety five,",
+     "Bid $49.95"
+    ],
+    [
+     "Ask",
+     "$50.05",
+     "ask fifty oh five,",
+     "Ask $50.05"
+    ],
+    [
+     "Spread",
+     "$0.10",
+     "that's a ten cent spread.",
+     "10¢ spread"
+    ]
+   ]
+  },
+  "takeaway": {
+   "big": [
+    "SMALL STOCKS,",
+    "WIDER SPREADS"
+   ],
+   "sub": "Less trading = bigger gap",
+   "say": "Thinly traded stocks have wider spreads. Watch for it.",
+   "cap": "Small stocks, wider spreads"
+  },
+  "ask": {
+   "q": [
+    "DID YOU KNOW",
+    "ABOUT THE",
+    "SPREAD?"
+   ],
+   "say": "Did you know about the spread? Tell me below.",
+   "cap": "Did you know about the spread?"
+  },
+  "say_name": "the bid ask spread",
+  "search": "Bid-ask spread explained",
+  "hashtag": "#daytrading"
+ },
+ {
+  "id": "ex-dividend",
+  "tag": "EX-DIVIDEND DATE",
+  "emoji": [
+   "📅",
+   "💸",
+   "⏳"
+  ],
+  "hook": {
+   "top": "BUY ONE DAY LATE",
+   "big": "MISS THE DIVIDEND",
+   "say": "Buy a stock one day too late and you miss the dividend.",
+   "cap": "Buy one day late, miss the dividend"
+  },
+  "define": {
+   "big": [
+    "THE CUTOFF",
+    "DATE"
+   ],
+   "sub": "Own it before the ex-dividend date",
+   "say": "To get the dividend, you need to own the stock before the ex dividend date.",
+   "cap": "Own it before the ex-dividend date"
+  },
+  "example": {
+   "title": "EX-DATE: THURSDAY",
+   "rows": [
+    [
+     "Buy Wednesday",
+     "YOU GET IT",
+     "Buy Wednesday, you get it.",
+     "Buy Wednesday: you get it"
+    ],
+    [
+     "Buy Thursday",
+     "YOU DON'T",
+     "Buy Thursday, you don't.",
+     "Buy Thursday: you don't"
+    ]
+   ],
+   "emoji": "⏳"
+  },
+  "takeaway": {
+   "big": [
+    "NO FREE",
+    "MONEY"
+   ],
+   "sub": "The price usually drops by about the dividend",
+   "say": "And it's not free money. The price usually drops by about the dividend.",
+   "cap": "Not free money"
+  },
+  "ask": {
+   "q": [
+    "HAVE YOU EVER",
+    "CHASED A",
+    "DIVIDEND?"
+   ],
+   "say": "Have you ever chased a dividend? Tell me below.",
+   "cap": "Ever chased a dividend?"
+  },
+  "say_name": "the ex dividend date",
+  "search": "Ex-dividend date explained",
+  "hashtag": "#dividends"
+ },
+ {
+  "id": "fractional-shares",
+  "tag": "FRACTIONAL SHARES",
+  "emoji": [
+   "🍰",
+   "💵",
+   "🙌"
+  ],
+  "hook": {
+   "top": "YOU DON'T NEED $500",
+   "big": "FOR A $500 STOCK",
+   "say": "You don't need five hundred dollars to own a five hundred dollar stock.",
+   "cap": "You don't need $500 for a $500 stock"
+  },
+  "define": {
+   "big": [
+    "BUY A SLICE",
+    "OF A SHARE"
+   ],
+   "sub": "Offered by many brokers",
+   "say": "Many brokers let you buy a fraction of a share.",
+   "cap": "Buy a slice of a share"
+  },
+  "example": {
+   "title": "STOCK AT $500",
+   "rows": [
+    [
+     "You invest",
+     "$50",
+     "Put in fifty dollars,",
+     "Invest $50"
+    ],
+    [
+     "You own",
+     "0.1 SHARE",
+     "and you own a tenth of a share.",
+     "You own 0.1 share"
+    ]
+   ],
+   "emoji": "🍰"
+  },
+  "takeaway": {
+   "big": [
+    "SAME % GAINS",
+    "AND LOSSES"
+   ],
+   "sub": "Your slice moves with the stock",
+   "say": "Your slice goes up and down by the same percent.",
+   "cap": "Same % gains and losses"
+  },
+  "ask": {
+   "q": [
+    "WHAT'S THE",
+    "FIRST STOCK",
+    "YOU BOUGHT?"
+   ],
+   "say": "What's the first stock you ever bought? Tell me below.",
+   "cap": "What was your first stock?"
+  },
+  "say_name": "fractional shares",
+  "search": "Fractional shares explained",
+  "hashtag": "#fractionalshares"
+ },
+ {
+  "id": "margin",
+  "tag": "BUYING ON MARGIN",
+  "emoji": [
+   "🏦",
+   "🎢",
+   "⚠️"
+  ],
+  "hook": {
+   "top": "BORROWING TO INVEST",
+   "big": "CUTS BOTH WAYS",
+   "say": "Borrowing money to buy stocks cuts both ways.",
+   "cap": "Borrowing to invest cuts both ways"
+  },
+  "define": {
+   "big": [
+    "BORROWED",
+    "MONEY"
+   ],
+   "sub": "A loan from your broker",
+   "say": "It's called margin. A loan from your broker to buy more stock.",
+   "cap": "Margin = a loan from your broker"
+  },
+  "example": {
+   "title": "$1,000 + $1,000 LOAN",
+   "rows": [
+    [
+     "Stock +20%",
+     "+40%",
+     "Stock goes up twenty percent, you're up forty.",
+     "Stock +20%: you +40%"
+    ],
+    [
+     "Stock -20%",
+     "-40%",
+     "Stock drops twenty, you're down forty, plus interest.",
+     "Stock -20%: you -40%"
+    ]
+   ],
+   "emoji": "⚠️"
+  },
+  "takeaway": {
+   "big": [
+    "MARGIN CALLS",
+    "ARE REAL"
+   ],
+   "sub": "The broker can sell your shares",
+   "say": "And if it falls too far, your broker can sell your shares.",
+   "cap": "Margin calls are real"
+  },
+  "ask": {
+   "q": [
+    "WOULD YOU",
+    "EVER USE",
+    "MARGIN?"
+   ],
+   "say": "Would you ever use margin? Tell me below.",
+   "cap": "Would you ever use margin?"
+  },
+  "say_name": "buying on margin",
+  "search": "Margin trading explained",
+  "hashtag": "#margintrading"
+ },
+ {
+  "id": "sectors",
+  "tag": "SECTORS",
+  "emoji": [
+   "🗂️",
+   "💻",
+   "🛢️"
+  ],
+  "hook": {
+   "top": "WHY DO ALL CHIP STOCKS",
+   "big": "MOVE TOGETHER?",
+   "say": "Ever notice all the chip stocks move together?",
+   "cap": "Why do chip stocks move together?"
+  },
+  "define": {
+   "big": [
+    "SAME INDUSTRY,",
+    "SAME NEWS"
+   ],
+   "sub": "Stocks are grouped into sectors",
+   "say": "Stocks are grouped into sectors, and news hits a whole sector at once.",
+   "cap": "Same industry, same news"
+  },
+  "example": {
+   "title": "EXAMPLES",
+   "rows": [
+    [
+     "Tech",
+     "CHIPS, SOFTWARE",
+     "Tech has chips and software,",
+     "Tech: chips, software"
+    ],
+    [
+     "Energy",
+     "OIL, GAS",
+     "energy has oil and gas,",
+     "Energy: oil, gas"
+    ],
+    [
+     "Health care",
+     "DRUGS, DEVICES",
+     "and health care has drugs and devices.",
+     "Health care: drugs, devices"
+    ]
+   ]
+  },
+  "takeaway": {
+   "big": [
+    "SPREAD ACROSS",
+    "SECTORS"
+   ],
+   "sub": "So one industry's bad day doesn't hit everything",
+   "say": "Spread across sectors, so one bad day doesn't hit everything.",
+   "cap": "Spread across sectors"
+  },
+  "ask": {
+   "q": [
+    "WHAT'S YOUR",
+    "FAVORITE",
+    "SECTOR?"
+   ],
+   "say": "What's your favorite sector? Tell me below.",
+   "cap": "Favorite sector?"
+  },
+  "say_name": "stock sectors",
+  "search": "Stock market sectors explained",
+  "hashtag": "#sectors"
+ },
+ {
+  "id": "52-week-high",
+  "tag": "52-WEEK HIGH",
+  "emoji": [
+   "🏔️",
+   "📈",
+   "🔭"
+  ],
+  "hook": {
+   "top": "A STOCK AT ITS HIGH",
+   "big": "ISN'T ALWAYS A SELL",
+   "say": "A stock at its high isn't automatically a sell.",
+   "cap": "A stock at its high isn't always a sell"
+  },
+  "define": {
+   "big": [
+    "HIGHEST PRICE",
+    "IN A YEAR"
+   ],
+   "sub": "The 52-week high",
+   "say": "The fifty two week high is the highest price in the past year.",
+   "cap": "Highest price in the past year"
+  },
+  "example": {
+   "title": "WHAT TRADERS WATCH",
+   "rows": [
+    [
+     "Breaks above it",
+     "MOMENTUM",
+     "Some traders see a break above it as momentum,",
+     "Breakout = momentum"
+    ],
+    [
+     "Stalls below it",
+     "RESISTANCE",
+     "others see it as a ceiling.",
+     "Stall = ceiling"
+    ]
+   ],
+   "emoji": "🏔️"
+  },
+  "takeaway": {
+   "big": [
+    "IT'S A SIGNAL,",
+    "NOT A RULE"
+   ],
+   "sub": "Look at the business too",
+   "say": "It's a signal, not a rule. Look at the business too.",
+   "cap": "A signal, not a rule"
+  },
+  "ask": {
+   "q": [
+    "DO YOU BUY",
+    "HIGHS OR",
+    "DIPS?"
+   ],
+   "say": "Do you buy highs or dips? Tell me below.",
+   "cap": "Buy highs or dips?"
+  },
+  "say_name": "a fifty two week high",
+  "search": "52-week high explained",
+  "hashtag": "#technicalanalysis"
+ }
+]

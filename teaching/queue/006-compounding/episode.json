@@ -1,0 +1,140 @@
+{
+ "header": "INVESTING FOR BEGINNERS",
+ "header_right": "LESSON #6",
+ "voice": "am_puck",
+ "loop": true,
+ "ticker": [
+  "STOCKS 101",
+  "COMPOUND INTEREST EXPLAINED",
+  "NEW LESSON EVERY NIGHT",
+  "NOT FINANCIAL ADVICE"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "top": "DO YOU ACTUALLY UNDERSTAND",
+   "big": "COMPOUNDING?",
+   "accent": "gold",
+   "pill": "STOCKS 101",
+   "pill_up": true,
+   "emoji": [
+    "❄️",
+    "🚀",
+    "⛄"
+   ],
+   "lines": [
+    [
+     "Do you actually understand compounding? Give me twenty seconds.",
+     "Do you actually understand this?",
+     1.05
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "tag": "COMPOUNDING",
+   "big": [
+    "GROWTH",
+    "ON GROWTH"
+   ],
+   "sub": "Returns get added and start earning too",
+   "accent": "gold",
+   "emoji": [
+    "❄️",
+    "⛄",
+    "📈"
+   ],
+   "lines": [
+    [
+     "That's compounding. Your gains get added in, and start earning too.",
+     "Compounding = growth on growth",
+     1.05
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "title": "$1,000 AT 10% A YEAR",
+   "rows": [
+    [
+     "After 1 year",
+     "$1,100"
+    ],
+    [
+     "After 10 years",
+     "$2,594"
+    ],
+    [
+     "After 30 years",
+     "$17,449"
+    ]
+   ],
+   "emoji": null,
+   "lines": [
+    [
+     "A thousand dollars growing ten percent a year is eleven hundred after one year,",
+     "1 year: $1,100",
+     1.08
+    ],
+    [
+     "about twenty six hundred after ten,",
+     "10 years: ~$2,594",
+     1.08
+    ],
+    [
+     "and over seventeen thousand after thirty.",
+     "30 years: ~$17,449",
+     1.08
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "tag": "THE TAKEAWAY",
+   "big": [
+    "TIME IS THE",
+    "SECRET"
+   ],
+   "sub": "Returns aren't guaranteed; 10% is just an example",
+   "accent": "green",
+   "emoji": [
+    "💡",
+    "✅",
+    "🧠"
+   ],
+   "lines": [
+    [
+     "Time is the secret. And ten percent is just an example, not a promise.",
+     "Time is the secret",
+     1.05
+    ]
+   ]
+  },
+  {
+   "type": "cta",
+   "q": [
+    "HOW OLD WERE",
+    "YOU WHEN",
+    "YOU STARTED?"
+   ],
+   "emoji": [
+    "🤔",
+    "💬",
+    "👇"
+   ],
+   "follow": "FOLLOW FOR MORE",
+   "lines": [
+    [
+     "How old were you when you started investing? Tell me below.",
+     "How old were you when you started?",
+     1.12
+    ],
+    [
+     "Follow for a new lesson every night.",
+     "Follow for a new lesson every night",
+     1.2
+    ]
+   ]
+  }
+ ]
+}

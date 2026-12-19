@@ -1,0 +1,131 @@
+{
+ "header": "INVESTING FOR BEGINNERS",
+ "header_right": "LESSON #5",
+ "voice": "am_puck",
+ "loop": true,
+ "ticker": [
+  "STOCKS 101",
+  "WHAT IS AN ETF?",
+  "NEW LESSON EVERY NIGHT",
+  "NOT FINANCIAL ADVICE"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "top": "BUY 500 COMPANIES",
+   "big": "IN ONE CLICK",
+   "accent": "gold",
+   "pill": "STOCKS 101",
+   "pill_up": true,
+   "emoji": [
+    "🧺",
+    "🚀",
+    "📊"
+   ],
+   "lines": [
+    [
+     "You can buy five hundred companies in one click.",
+     "Buy 500 companies in one click",
+     1.05
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "tag": "ETFs",
+   "big": [
+    "A BASKET",
+    "OF STOCKS"
+   ],
+   "sub": "Trades like a single stock",
+   "accent": "gold",
+   "emoji": [
+    "🧺",
+    "📊",
+    "🛒"
+   ],
+   "lines": [
+    [
+     "It's called an E T F. A basket of stocks that trades like a single stock.",
+     "ETF = a basket of stocks",
+     1.05
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "title": "HOW IT WORKS",
+   "rows": [
+    [
+     "One S&P 500 ETF share",
+     "500 COMPANIES"
+    ],
+    [
+     "If one company crashes",
+     "SMALL HIT"
+    ]
+   ],
+   "emoji": "🛡️",
+   "lines": [
+    [
+     "One share of an S and P five hundred fund holds about five hundred companies.",
+     "1 share = ~500 companies",
+     1.08
+    ],
+    [
+     "If one of them crashes, it's a small hit.",
+     "One crash = small hit",
+     1.08
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "tag": "THE TAKEAWAY",
+   "big": [
+    "CHECK THE",
+    "EXPENSE RATIO"
+   ],
+   "sub": "The yearly fee the fund charges",
+   "accent": "green",
+   "emoji": [
+    "💡",
+    "✅",
+    "🧠"
+   ],
+   "lines": [
+    [
+     "Just check the expense ratio. That's the yearly fee.",
+     "Check the expense ratio",
+     1.05
+    ]
+   ]
+  },
+  {
+   "type": "cta",
+   "q": [
+    "DO YOU OWN",
+    "AN ETF",
+    "YET?"
+   ],
+   "emoji": [
+    "🤔",
+    "💬",
+    "👇"
+   ],
+   "follow": "FOLLOW FOR MORE",
+   "lines": [
+    [
+     "Do you own an E T F yet? Yes or no below.",
+     "Do you own an ETF yet?",
+     1.12
+    ],
+    [
+     "Follow for a new lesson every night.",
+     "Follow for a new lesson every night",
+     1.2
+    ]
+   ]
+  }
+ ]
+}

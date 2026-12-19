@@ -1,0 +1,140 @@
+{
+ "header": "INVESTING FOR BEGINNERS",
+ "header_right": "LESSON #2",
+ "voice": "am_puck",
+ "loop": true,
+ "ticker": [
+  "STOCKS 101",
+  "P/E RATIO EXPLAINED",
+  "NEW LESSON EVERY NIGHT",
+  "NOT FINANCIAL ADVICE"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "top": "THIS ONE NUMBER TELLS YOU",
+   "big": "IF IT'S PRICEY",
+   "accent": "gold",
+   "pill": "STOCKS 101",
+   "pill_up": true,
+   "emoji": [
+    "🏷️",
+    "🚀",
+    "💵"
+   ],
+   "lines": [
+    [
+     "This one number tells you if a stock is expensive.",
+     "This one number tells you if a stock is expensive",
+     1.05
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "tag": "P/E RATIO",
+   "big": [
+    "PRICE",
+    "÷ EARNINGS"
+   ],
+   "sub": "Price per share divided by profit per share",
+   "accent": "gold",
+   "emoji": [
+    "🏷️",
+    "💵",
+    "🤔"
+   ],
+   "lines": [
+    [
+     "It's the P E ratio. Share price, divided by earnings per share.",
+     "P/E = price ÷ earnings per share",
+     1.05
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "title": "QUICK EXAMPLE",
+   "rows": [
+    [
+     "Share price",
+     "$100"
+    ],
+    [
+     "Earnings per share",
+     "$5"
+    ],
+    [
+     "P/E ratio",
+     "20"
+    ]
+   ],
+   "emoji": null,
+   "lines": [
+    [
+     "Say a stock costs a hundred dollars,",
+     "Stock costs $100",
+     1.08
+    ],
+    [
+     "and earns five dollars a share.",
+     "earns $5 a share",
+     1.08
+    ],
+    [
+     "That's a P E of twenty.",
+     "P/E = 20",
+     1.08
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "tag": "THE TAKEAWAY",
+   "big": [
+    "YOU PAY $20",
+    "FOR $1 OF PROFIT"
+   ],
+   "sub": "Higher P/E = investors expect more growth",
+   "accent": "green",
+   "emoji": [
+    "💡",
+    "✅",
+    "🧠"
+   ],
+   "lines": [
+    [
+     "You're paying twenty dollars for every dollar of profit. A higher number means people expect more growth.",
+     "You pay $20 for every $1 of profit",
+     1.05
+    ]
+   ]
+  },
+  {
+   "type": "cta",
+   "q": [
+    "WOULD YOU PAY",
+    "50X EARNINGS",
+    "FOR GROWTH?"
+   ],
+   "emoji": [
+    "🤔",
+    "💬",
+    "👇"
+   ],
+   "follow": "FOLLOW FOR MORE",
+   "lines": [
+    [
+     "Would you pay fifty times earnings for growth? Tell me below.",
+     "Would you pay 50x earnings?",
+     1.12
+    ],
+    [
+     "Follow for a new lesson every night.",
+     "Follow for a new lesson every night",
+     1.2
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "header": "INVESTING FOR BEGINNERS",
+ "header_right": "LESSON #3",
+ "voice": "am_puck",
+ "loop": true,
+ "ticker": [
+  "STOCKS 101",
+  "MARKET CAP EXPLAINED",
+  "NEW LESSON EVERY NIGHT",
+  "NOT FINANCIAL ADVICE"
+ ],
+ "scenes": [
+  {
+   "type": "hook",
+   "top": "A $10 STOCK CAN BE",
+   "big": "BIGGER THAN A $500 ONE",
+   "accent": "gold",
+   "pill": "STOCKS 101",
+   "pill_up": true,
+   "emoji": [
+    "🏢",
+    "🚀",
+    "💰"
+   ],
+   "lines": [
+    [
+     "A ten dollar stock can be worth more than a five hundred dollar one.",
+     "A $10 stock can be bigger than a $500 one",
+     1.05
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "tag": "MARKET CAP",
+   "big": [
+    "PRICE",
+    "× SHARES"
+   ],
+   "sub": "What the whole company is worth on the market",
+   "accent": "gold",
+   "emoji": [
+    "🏢",
+    "💰",
+    "📏"
+   ],
+   "lines": [
+    [
+     "Because size is market cap. Share price times the number of shares.",
+     "Market cap = price × shares",
+     1.05
+    ]
+   ]
+  },
+  {
+   "type": "table",
+   "title": "SAME PRICE TAG?",
+   "rows": [
+    [
+     "$10 × 1 billion shares",
+     "$10 BILLION"
+    ],
+    [
+     "$500 × 10 million shares",
+     "$5 BILLION"
+    ]
+   ],
+   "emoji": "⚖️",
+   "lines": [
+    [
+     "Ten dollars times a billion shares is ten billion.",
+     "$10 × 1B shares = $10B",
+     1.08
+    ],
+    [
+     "Five hundred dollars times ten million shares is just five billion.",
+     "$500 × 10M shares = $5B",
+     1.08
+    ]
+   ]
+  },
+  {
+   "type": "card",
+   "tag": "THE TAKEAWAY",
+   "big": [
+    "SHARE PRICE ALONE",
+    "MEANS NOTHING"
+   ],
+   "sub": "Compare companies by market cap",
+   "accent": "green",
+   "emoji": [
+    "💡",
+    "✅",
+    "🧠"
+   ],
+   "lines": [
+    [
+     "So the share price alone tells you nothing. Compare market caps.",
+     "Share price alone tells you nothing",
+     1.05
+    ]
+   ]
+  },
+  {
+   "type": "cta",
+   "q": [
+    "DID YOU THINK",
+    "CHEAP STOCK",
+    "MEANT SMALL?"
+   ],
+   "emoji": [
+    "🤔",
+    "💬",
+    "👇"
+   ],
+   "follow": "FOLLOW FOR MORE",
+   "lines": [
+    [
+     "Did you think a cheap stock meant a small company? Be honest below.",
+     "Did you think cheap meant small?",
+     1.12
+    ],
+    [
+     "Follow for a new lesson every night.",
+     "Follow for a new lesson every night",
+     1.2
+    ]
+   ]
+  }
+ ]
+}
