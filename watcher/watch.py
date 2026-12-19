@@ -192,7 +192,7 @@ def build(c, sess, why, now, state_path=None):
            f"Prices from extended-hours trading, which can swing fast and reverse by the open.\n\n"
            f"Would you {'buy the dip' if not up else 'chase it'}? 👇\n\n"
            f"Not financial advice. For education and entertainment only.\n\n"
-           f"#stockmarket #stocks #{t.lower()} #afterhours #breakingnews")
+           f"#stockmarket #stockstowatch #{t.lower()} #afterhours #stocknews")
     return ep, cap, {"kind": "breaking", "hook_style": style, "ticker": t}
 
 

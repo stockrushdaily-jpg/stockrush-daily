@@ -117,7 +117,7 @@ def build(day, idx, movers, names):
     if dt.weekday() == 4:
         w1, w2 = week_change(spx["history"], day), week_change(spx["second_history"], day)
         if w1 is not None and w2 is not None and abs(w1 - w2) <= 0.05: lines.append(f"🗓️ S&P 500 this week: {w1:+.2f}%")
-    tags = ["#stockmarket", "#stocks", "#investing"]
+    tags = ["#stockmarket", "#stockstowatch", "#stocks"]
     tags.append("#" + re.sub(r"[^a-z0-9]", "", nm(star).lower()) if star else "#sp500"); tags.append("#stocknews")
     lines += ["", (f"Would you buy {nm(star)} now? Yes or no below 👇" if star else f"Bullish or bearish for {nxt}? Comment below 👇"),
               "Send this to a friend who trades, and save it for your watchlist 📲", "", "Not financial advice.", "", " ".join(tags)]

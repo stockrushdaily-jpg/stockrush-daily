@@ -42,7 +42,7 @@ def build(topic, lesson_no, seed=None):
     cap_lines = [f"{topic['search']} | Stock market basics for beginners 📚", "", f"{h['cap']} 👇", f"📌 {d['cap']}"]
     cap_lines += [f"• {r[3]}" for r in x["rows"]]
     cap_lines += [f"💡 {k['cap']}", "", f"{a['cap']} Comment below 👇", "Save this for later and send it to a friend who's new to investing 📲",
-                  "", "Educational only. Not financial advice.", "", f"#investingforbeginners #stocks #investing {topic['hashtag']} #financetips"]
+                  "", "Educational only. Not financial advice.", "", f"#investingforbeginners #stockmarketforbeginners #financeeducation {topic['hashtag']} #stocks"]
     meta = {"kind": "lesson", "hook_style": style, "topic": topic["id"], "lesson": lesson_no}
     return ep, "\n".join(cap_lines) + "\n", meta
 
