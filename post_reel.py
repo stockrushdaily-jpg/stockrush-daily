@@ -66,9 +66,14 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="check the token and account, post nothing")
     a = ap.parse_args()
 
-    token = os.environ.get("IG_ACCESS_TOKEN", "").strip()
+    raw = os.environ.get("IG_ACCESS_TOKEN", "")
+    # Tokens never hold spaces, line breaks or quotes; drop any that came along with a paste.
+    token = "".join(raw.split()).strip("\"'")
     if not token:
         sys.exit("IG_ACCESS_TOKEN is not set. Add it as a repository secret.")
+    # Shape facts only, never the value, so a bad paste can be spotted in the log.
+    print(f"Key check: {len(token)} characters, plain letters and digits only: "
+          f"{token.isascii() and token.isalnum()}, cleaned on read: {token != raw}")
 
     caption = a.caption
     if a.caption_file:
