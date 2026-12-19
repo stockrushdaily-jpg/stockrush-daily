@@ -209,16 +209,16 @@ def s_list(cx, img, d, t, sc):
             for i, ln in enumerate(sc.get("title", ["THE LIST"])[:2]):
                 tc(d, ln, W / 2, 300 + i * 125, fit(d, ln, BLK, 108, 900), WHITE, 3)
     if sc.get("sub"):
-        tc(d, sc["sub"], W / 2, 590, fit(d, sc["sub"], XB, 46, 960), GOLD, 3)
+        tc(d, sc["sub"], W / 2, 580, fit(d, sc["sub"], XB, 46, 960), GOLD, 3)
     ph = cx["tm"]["scenes"][cx["cur"]]["phrases"]; base = cx["tm"]["scenes"][cx["cur"]]["start"]
     rows = sc["rows"][:6]
     for i, (tk, label) in enumerate(rows):
         q = eo(pr(t, 0.3 + i * 0.08, 0.25))
         if q <= 0: continue
-        y = 680 + i * 175; x0 = 60 - (1 - q) * 900
+        y = 650 + i * 158; x0 = 60 - (1 - q) * 900
         appear = ph[min(i + 1, len(ph) - 1)]["start"] - base - 0.05
         shown = t >= appear
-        d.rounded_rectangle((x0, y, x0 + 960, y + 150), radius=75, fill=RED_B if not shown else PANEL,
+        d.rounded_rectangle((x0, y, x0 + 960, y + 138), radius=69, fill=RED_B if not shown else PANEL,
                             outline=GREEN if shown else RED_B, width=5)
         d.text((x0 + 40, y + 38), f"{i + 1})", font=font(BLK, 70), fill=WHITE)
         if not shown:
