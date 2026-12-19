@@ -33,6 +33,10 @@ def _url(path):
     return f"{prefix}/{path.lstrip('/')}"
 
 
+class ApiError(SystemExit):
+    pass
+
+
 def call(method, path, token, params=None):
     params = dict(params or {})
     params["access_token"] = token  # Meta accepts it as a parameter as well as the header
@@ -52,7 +56,7 @@ def call(method, path, token, params=None):
     except urllib.error.HTTPError as e:
         body = e.read().decode(errors="replace")
         # Never echo the token; the body from Meta does not contain it.
-        raise SystemExit(f"Instagram API error {e.code} on {method} {path}: {body}")
+        raise ApiError(f"Instagram API error {e.code} on {method} {path}: {body}")
 
 
 def main():
@@ -82,8 +86,19 @@ def main():
     if len(caption) > 2200:
         sys.exit(f"Caption is {len(caption)} characters; Instagram allows 2,200.")
 
-    me = call("GET", "me", token, {"fields": "user_id,username"})
-    ig_id = me.get("user_id") or me.get("id")
+    global BASE
+    try:
+        me = call("GET", "me", token, {"fields": "user_id,username"})
+        ig_id = me.get("user_id") or me.get("id")
+    except ApiError as first:
+        # A key from Meta's "API setup with Unified login" (system-user key) works on
+        # graph.facebook.com with the Instagram account's id instead of graph.instagram.com.
+        if "IG_GRAPH_BASE" in os.environ:
+            raise
+        print(f"graph.instagram.com refused the key ({first}); trying graph.facebook.com")
+        BASE = "https://graph.facebook.com"
+        ig_id = os.environ.get("IG_USER_ID", "17841453490907245")
+        me = call("GET", ig_id, token, {"fields": "username"})
     print(f"Account: @{me.get('username')} ({ig_id})")
     if a.dry_run:
         limit = call("GET", f"{ig_id}/content_publishing_limit", token, {"fields": "quota_usage,config"})
