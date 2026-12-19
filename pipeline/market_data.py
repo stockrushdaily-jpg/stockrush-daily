@@ -35,8 +35,14 @@ def _get(url, tries=3, timeout=20):
 
 # ---------- primary ----------
 def yahoo_history(symbol):
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range=1mo&interval=1d"
-    j = json.loads(_get(url))["chart"]["result"][0]
+    j = None; err = None
+    for host in ("query1", "query2"):  # GitHub's runners often get 429 from one host and not the other
+        try:
+            url = f"https://{host}.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range=1mo&interval=1d"
+            j = json.loads(_get(url, tries=2))["chart"]["result"][0]; break
+        except Exception as e:
+            err = e
+    if j is None: raise RuntimeError(f"yahoo: {err}")
     off = j["meta"].get("gmtoffset", -18000)
     closes = j["indicators"]["quote"][0]["close"]
     out = {}
@@ -67,10 +73,19 @@ def nasdaq_history(symbol, assetclass, start, end):
     return out
 
 # ---------- unified access ----------
+_PRIMARY_NASDAQ = set()  # keys whose primary data came from Nasdaq (Yahoo refused), so the check uses Stooq only
+
 def primary(key):
     if _FIX is not None: return _FIX["primary"][key]
     kind, t = key.split(":")
-    return yahoo_history(INDEXES[t][1] if kind == "idx" else t)
+    try:
+        return yahoo_history(INDEXES[t][1] if kind == "idx" else t)
+    except Exception:
+        end = datetime.now(timezone.utc).date(); start = end - timedelta(days=40)
+        h = nasdaq_history(INDEXES[t][3] if kind == "idx" else t.replace("-", "."), "index" if kind == "idx" else "stocks",
+                           start.isoformat(), end.isoformat())
+        _PRIMARY_NASDAQ.add(key)
+        return h
 
 def second(key, start, end):
     """Returns (history, source_name). Tries Stooq, then Nasdaq."""
@@ -83,10 +98,11 @@ def second(key, start, end):
         sym = INDEXES[t][2] if kind == "idx" else t.lower().replace(".", "-") + ".us"
         return stooq_history(sym, start, end), "Stooq"
     except Exception as e: errors.append(str(e))
-    try:
-        sym = INDEXES[t][3] if kind == "idx" else t.replace("-", ".")
-        return nasdaq_history(sym, "index" if kind == "idx" else "stocks", start, end), "Nasdaq.com"
-    except Exception as e: errors.append(str(e))
+    if key not in _PRIMARY_NASDAQ:
+        try:
+            sym = INDEXES[t][3] if kind == "idx" else t.replace("-", ".")
+            return nasdaq_history(sym, "index" if kind == "idx" else "stocks", start, end), "Nasdaq.com"
+        except Exception as e: errors.append(str(e))
     raise RuntimeError("; ".join(errors))
 
 def day_change(hist, day):

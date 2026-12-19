@@ -24,10 +24,22 @@ YEAR_START = "2025-12-31"   # gain is measured from the last close of 2025
 def yahoo(sym):
     p1 = int(dt.datetime(2025, 12, 24, tzinfo=dt.timezone.utc).timestamp())
     p2 = int(dt.datetime.now(dt.timezone.utc).timestamp())
-    j = json.loads(md._get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?period1={p1}&period2={p2}&interval=1d"))
-    r = j["chart"]["result"][0]; q = r["indicators"]["quote"][0]["close"]
-    return {dt.datetime.fromtimestamp(ts, dt.timezone(dt.timedelta(hours=-5))).strftime("%Y-%m-%d"): c
+    err = None
+    for host in ("query1", "query2"):
+        try:
+            j = json.loads(md._get(f"https://{host}.finance.yahoo.com/v8/finance/chart/{sym}?period1={p1}&period2={p2}&interval=1d", tries=2))
+            break
+        except Exception as e:
+            err = e
+    else:
+        raise RuntimeError(f"yahoo: {err}")
+    r = j["chart"]["result"][0]; q = r["indicators"]["quote"][0]["close"]; off = r["meta"].get("gmtoffset", -18000)
+    return {dt.datetime.fromtimestamp(ts + off, dt.timezone.utc).strftime("%Y-%m-%d"): c
             for ts, c in zip(r["timestamp"], q) if c is not None}
+
+
+def stooq(sym, end):
+    return md.stooq_history(sym.lower() + ".us", "2025-12-24", end)
 
 
 def nasdaq(sym, end):
@@ -54,15 +66,19 @@ def main():
     rows, skipped = [], []
     end = dt.date.today().isoformat()
     for t, name in L["tickers"].items():
-        try:
-            yb, yd, yl = base_and_last(yahoo(t))
-            nb, nd, nl = base_and_last(nasdaq(t, end))
-            yp, np_ = (yl / yb - 1) * 100, (nl / nb - 1) * 100
-            if yd != nd or abs(yp - np_) > 1.5:
-                skipped.append({"ticker": t, "why": f"sources disagree ({yd} {yp:.1f}% vs {nd} {np_:.1f}%)"}); continue
-            rows.append({"ticker": t, "name": name, "pct": round(yp, 1), "price": round(yl, 2), "asof": yd})
-        except Exception as e:
-            skipped.append({"ticker": t, "why": str(e)[:160]})
+        got, errs = [], []
+        for src, fn in (("Yahoo", lambda: yahoo(t)), ("Nasdaq", lambda: nasdaq(t, end)), ("Stooq", lambda: stooq(t, end))):
+            try:
+                b, d, l = base_and_last(fn()); got.append((src, d, l, (l / b - 1) * 100))
+            except Exception as e:
+                errs.append(f"{src}: {str(e)[:80]}")
+            if len(got) == 2: break
+        if len(got) < 2:
+            skipped.append({"ticker": t, "why": "; ".join(errs)}); continue
+        (s1, d1, l1, p1), (s2, d2, l2, p2) = got
+        if d1 != d2 or abs(p1 - p2) > 1.5:
+            skipped.append({"ticker": t, "why": f"{s1} {d1} {p1:.1f}% vs {s2} {d2} {p2:.1f}%"}); continue
+        rows.append({"ticker": t, "name": name, "pct": round(p1, 1), "price": round(l1, 2), "asof": d1, "checked": f"{s1}+{s2}"})
     if len(rows) < 5:
         sys.exit(f"Only {len(rows)} stocks could be checked; not making the Reel. {skipped}")
     rows.sort(key=lambda r: r["pct"], reverse=True)
