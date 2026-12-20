@@ -1,7 +1,7 @@
-Why are airplane windows rounded and not square? ✈️
+SpaceX mechanical engineering interview question: why are airplane windows round, not square? ✈️
 
-Every flight, the cabin is pressurized and the skin stretches. Sharp corners concentrate that stress, and after thousands of cycles a fatigue crack starts right at the corner. Rounded corners let the stress flow smoothly around the opening.
+Cabin pressure stretches the skin on every flight. Sharp corners concentrate that stress, and after thousands of cycles a fatigue crack starts right at the corner. Rounded corners spread the stress around the opening.
 
-Would you have nailed it? Comment your answer 👇
+Did you get it? Comment your answer 👇 Save this for your next interview.
 
-#mechanicalengineering #engineeringinterview #spacex #aerospace
+#mechanicalengineering #engineeringstudent #interviewprep #spacex

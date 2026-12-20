@@ -1,7 +1,7 @@
-How does a wing actually make lift? 🛫
+Boeing aerospace engineering interview question: how does a wing actually generate lift? 🛫
 
-The wing is tilted and curved, so it turns the airflow downward. Air over the top speeds up and its pressure drops, while the bottom sees higher pressure. Push air down, and the air pushes the wing up. (The "equal transit time" story is a myth.)
+The tilted, curved wing turns the airflow downward. Air over the top speeds up and its pressure drops, while the bottom sees higher pressure. Push air down and the air pushes the wing up. The "equal transit time" explanation is a myth.
 
-How would you explain it in an interview? 👇
+Did you get it? Comment your answer 👇 Save this for your next interview.
 
-#aerospaceengineering #engineeringinterview #boeing #aerodynamics
+#aerospaceengineering #aerodynamics #engineeringstudent #boeing
