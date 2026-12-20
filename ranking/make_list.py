@@ -42,7 +42,7 @@ def main():
         "scenes": [
             {"type": "list", "title": L["title"], "sub": L["sub"], "rows": [[r[0], r[2], r[4]] for r in rows], "lines": lines},
             {"type": "cta", "q": ["WHICH ONE", "WOULD YOU", "ADD?"], "follow": "FOLLOW FOR MORE LISTS", "emoji": ["🤔", "💬", "👇"],
-             "lines": [["Which one would you add? Comment below.", "Which one would you add? 👇", 1.18],
+             "lines": [["Which one would you add? Comment below.", "Which one would you add?", 1.18],
                        ["Follow for more.", "Follow for more", 1.25]]},
         ],
     }

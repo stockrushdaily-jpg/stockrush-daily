@@ -229,10 +229,10 @@ def s_list(cx, img, d, t, sc):
         x1, x2 = x0 - 30 * (grow - 1) * 10, x0 + 960 + 30 * (grow - 1) * 10
         d.rounded_rectangle((x1, y, x2, y + 138), radius=69, fill=PANEL, outline=GREEN, width=6)
         d.text((x0 + 40, y + 32), f"{i + 1})", font=font(BLK, 70), fill=GOLD)
-        d.text((x0 + 165, y + 34), tk, font=fit(d, tk, BLK, 72, 250), fill=WHITE)
+        d.text((x0 + 150, y + 34), tk, font=fit(d, tk, BLK, 70, 250), fill=WHITE)
         n = int(len(label) * clamp((t - appear - 0.1) / 0.4))
-        if n > 0: d.text((x0 + 435, y + 46), label[:n], font=fit(d, label, XB, 52, 350), fill=GREEN)
-        if em and k > 0.05: pe(img, em, x0 + 905, y + 69, 84 * k)
+        if n > 0: d.text((x0 + 420, y + 48), label[:n], font=fit(d, label, XB, 50, 400), fill=GREEN)
+        if em and k > 0.05: pe(img, em, x0 + 918, y + 69, 70 * k)
 
 SCENES = {"list": s_list, "hook": s_hook, "timer": s_timer, "streak": s_streak, "indices": s_indices, "mover": s_mover, "cta": s_cta, "card": s_card, "table": s_table}
 DEFAULT_BG = {"list": "blue", "hook": "gold", "timer": "blue", "streak": "green", "indices": "green", "cta": "blue", "mover": "green", "card": "blue", "table": "blue"}
