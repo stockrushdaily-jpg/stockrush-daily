@@ -1,0 +1,10 @@
+Aerospace interview question: an airliner needs about 75 m/s of airspeed to lift off. With a 10 m/s headwind straight down the runway, how fast must it go over the ground? ✈️
+
+A) 85 m/s
+B) 75 m/s
+C) 65 m/s
+D) It can't take off
+
+Drop your letter in the comments 👇 Follow @shearpoint.ai for a new engineering interview question every day.
+
+#aerospaceengineering #aviation #pilot #engineering #interviewprep
