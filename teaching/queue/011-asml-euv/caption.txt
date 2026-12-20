@@ -1,0 +1,9 @@
+ASML explained by an engineer: who makes the machines that print the most advanced chips? 🔬
+
+ASML, from the Netherlands, is the only maker of EUV lithography machines. A laser hits tiny tin droplets to make 13.5 nm extreme ultraviolet light, and mirrors (not lenses, because EUV is absorbed) project the chip pattern onto silicon wafers, all in a vacuum.
+
+Did you know it was ASML? Comment below 👇
+
+Not financial advice.
+
+#asml #semiconductors #chipmaking #engineering

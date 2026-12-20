@@ -1,0 +1,9 @@
+HBM explained by an engineer: why AI GPUs use stacked memory 💾
+
+An AI chip spends much of its time waiting for data. A GDDR graphics memory chip has a 32-bit interface; one HBM3E stack has 1,024 bits, made of DRAM dies stacked and wired with through-silicon vias, sitting right next to the GPU. Micron, SK hynix and Samsung make it.
+
+Did you get it? Comment below 👇
+
+Not financial advice.
+
+#hbm #semiconductors #ai #engineering

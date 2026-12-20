@@ -1,0 +1,9 @@
+Rule of 72 explained like an engineer: at 8% a year, money doubles in about 9 years 📈
+
+Years to double ≈ 72 ÷ growth rate. 1.08^9 ≈ 2.0, so $1,000 becomes about $2,000 in 9 years. It works because each year's growth earns its own growth.
+
+Did you get 9? Comment below 👇
+
+Not financial advice.
+
+#compoundinterest #ruleof72 #investing101 #engineering

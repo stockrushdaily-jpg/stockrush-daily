@@ -1,0 +1,9 @@
+3 nm chips explained by an engineer: nothing on a "3 nm" chip is actually 3 nm apart 🔍
+
+Node names like 7 nm, 5 nm and 3 nm are generation labels. The spacing between transistor gates on today's 3 nm chips is roughly 45 to 50 nm. What improves each generation is density: more transistors per square millimeter.
+
+Did you know? Comment below 👇
+
+Not financial advice.
+
+#semiconductors #tsmc #chipmaking #engineering
