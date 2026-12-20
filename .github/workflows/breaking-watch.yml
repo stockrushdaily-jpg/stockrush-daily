@@ -1,12 +1,14 @@
 name: Breaking after-hours watcher
 
 # Every 10 minutes during US after-hours (4-8 PM New York) and pre-market (4-9:30 AM New York),
-# look for a big move in a well-known stock, double-check it at a second source, and if it's
-# real, make a short breaking Reel and post it. GitHub may start scheduled runs a few minutes late.
+# look for a big move in a tech company from stockstyle/companies.json (watcher/watch2.py: Alpaca SIP data,
+# which the free plan serves 15 minutes late, plus an IEX second look and Finnhub's earnings calendar), and
+# if it's real, make a breaking Reel in the @techinterview.daily look and post it.
+# Needs secrets ALPACA_KEY_ID, ALPACA_SECRET_KEY and FINNHUB_KEY; without them it does nothing.
 on:
   schedule:
     - cron: "*/10 20-23 * * 1-5"   # covers 4-8 PM New York in summer and winter
-    - cron: "*/10 0 * * 2-6"
+    - cron: "*/10 0-1 * * 2-6"     # +15 min because the free data is 15 minutes old
     - cron: "*/10 8-14 * * 1-5"    # covers 4-9:30 AM New York in summer and winter
   workflow_dispatch:
     inputs:
@@ -30,8 +32,7 @@ concurrency:
 
 env:
   BREAKING_MIN_PCT: "8"        # smallest move that counts as breaking
-  BREAKING_MAX_PER_DAY: "3"    # most breaking posts per New York day (Instagram allows 100 a day)
-  VOICE: am_puck               # Voice C
+  BREAKING_MAX_PER_DAY: "2"    # most breaking posts per New York day (Instagram allows 100 a day)
 
 jobs:
   watch:
@@ -48,9 +49,12 @@ jobs:
         env:
           WATCH_FORCE: ${{ inputs.force && '1' || '' }}
           HAS_KEY: ${{ secrets.IG_ACCESS_TOKEN != '' && 'yes' || '' }}
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          FINNHUB_KEY: ${{ secrets.FINNHUB_KEY }}
         run: |
           if [ -z "$HAS_KEY" ] && [ "${{ github.event_name }}" = "schedule" ]; then echo "found=false" >> "$GITHUB_OUTPUT"; echo "No IG_ACCESS_TOKEN yet." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
-          python3 watcher/watch.py out state/state.json
+          python3 watcher/watch2.py out state/state.json
           if [ -f out/post.json ]; then
             echo "found=true" >> "$GITHUB_OUTPUT"; echo "file=breaking-${GITHUB_RUN_ID}.mp4" >> "$GITHUB_OUTPUT"
           else
@@ -65,10 +69,10 @@ jobs:
       - name: Make the breaking video
         if: steps.check.outputs.found == 'true'
         run: |
-          source pipeline/setup.sh
-          python3 pipeline/make_video.py out/episode.json out/build
-          cp out/build/video.mp4 out/video.mp4
-          mkdir -p site && cp out/video.mp4 "site/${{ steps.check.outputs.file }}"
+          source stockstyle/setup.sh
+          python3 stockstyle/stock_auto.py out/episode.json out/build
+          cp out/build/video.mp4 out/video.mp4; cp out/build/caption.txt out/caption.txt; cp out/build/cover.jpg out/cover.jpg
+          mkdir -p site && cp out/video.mp4 "site/${{ steps.check.outputs.file }}" && cp out/cover.jpg "site/cover-${{ github.run_id }}.jpg"
       - uses: actions/upload-artifact@v4
         if: steps.check.outputs.found == 'true'
         with:
@@ -79,6 +83,7 @@ jobs:
             out/post.json
             out/episode.json
             out/meta.json
+            out/cover.jpg
       - uses: actions/upload-pages-artifact@v3
         if: steps.check.outputs.found == 'true' && !inputs.dry_run
         with:
@@ -119,7 +124,7 @@ jobs:
         id: post
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-        run: python3 post_reel.py --video-url "$VIDEO_URL" --caption-file out/caption.txt --poll-seconds 20 --max-wait 600
+        run: python3 post_reel.py --video-url "$VIDEO_URL" --cover-url "${{ needs.publish-video.outputs.page_url }}cover-${{ github.run_id }}.jpg" --caption-file out/caption.txt --poll-seconds 20 --max-wait 600
       - name: Also post to Facebook
         continue-on-error: true
         env:

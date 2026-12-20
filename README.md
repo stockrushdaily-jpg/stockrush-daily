@@ -23,7 +23,16 @@ Instagram API (Instagram Login). No Facebook Page, no bots, no unofficial tools.
 - **The key:** stored as the repository secret `IG_ACCESS_TOKEN`. GitHub never shows it
   in logs, and it never goes into chat.
 
-## Breaking after-hours videos
+## @techinterview.daily stock Reels (Dec 20, 2026)
+The page now mixes engineering interview Reels with stock Reels in the same look (stockstyle/).
+- **Recap** (`daily-post.yml`, slot "news", 8:30 AM NY Mon-Fri): previous session, from `marketdata/recap_episode.py`.
+- **Lesson** (`teaching-post.yml`, slot "lesson" 8 PM NY Sun-Fri, "lesson_sat" 11 AM Sat): next folder in teaching/queue (008 onward).
+- **Breaking** (`breaking-watch.yml`): 8%+ after-hours / pre-market move in a stockstyle/companies.json company, max 2 a day.
+- **Interview** (`interview-post.yml`): set `INTERVIEW_MODE: "slot"` for one a day at the "interview" slot (12:15 PM NY).
+Data secrets: `ALPACA_KEY_ID`, `ALPACA_SECRET_KEY` (free Alpaca account, Basic market data) and `FINNHUB_KEY` (free Finnhub key).
+Index closes come from FRED with no key. Without the Alpaca secrets the recap and breaking jobs make nothing.
+
+## Breaking after-hours videos (v1, replaced by watcher/watch2.py)
 `.github/workflows/breaking-watch.yml` runs every 10 minutes during US after-hours (4-8 PM New York)
 and pre-market (4-9:30 AM New York). `watcher/watch.py`:
 - checks the 40 well-known stocks in `watcher/watchlist.csv` for a move of **8% or more** from the last close;

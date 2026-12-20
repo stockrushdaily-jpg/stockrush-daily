@@ -1,0 +1,9 @@
+Nvidia supply chain explained by an engineer: who actually manufactures Nvidia's AI chips? 🏭
+
+Nvidia designs the GPU. TSMC in Taiwan manufactures the main chip and joins it to the memory with its CoWoS packaging. The HBM memory stacks come from SK hynix, Samsung and Micron. That's why these stocks often move together: on Dec 17, Nvidia rose almost 12%, AMD 11.6% and the chip index about 8.7%.
+
+Did you know it was TSMC? Comment below 👇
+
+Not financial advice.
+
+#nvidia #tsmc #semiconductors #stockmarket

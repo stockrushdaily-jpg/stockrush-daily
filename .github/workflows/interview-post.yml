@@ -1,7 +1,8 @@
 name: Interview Reels
 
-# Posts the engineering interview Reels in interview/queue, in order, about 2 hours apart,
-# starting at INTERVIEW_START. Instagram only. Then it does nothing.
+# Posts the engineering interview Reels in interview/queue, in order. Instagram only.
+# INTERVIEW_MODE "gap": about 2 hours apart, starting at INTERVIEW_START (catch-up batch).
+# INTERVIEW_MODE "slot": one a day at the "interview" time in schedule/slots.json (mixed schedule with stock Reels).
 on:
   schedule:
     - cron: "*/15 * * * *"
@@ -22,6 +23,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  INTERVIEW_MODE: "gap"
   INTERVIEW_GAP_MIN: "110"
   INTERVIEW_START: "2026-12-20T01:20:00+00:00"
 
@@ -42,6 +44,10 @@ jobs:
         run: |
           if [ -z "$HAS_KEY" ]; then echo "IG_ACCESS_TOKEN secret not added yet; nothing to do." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
           bash scripts/load_state.sh
+          if [ "$INTERVIEW_MODE" = "slot" ]; then
+            python3 scripts/slot.py due interview state/state.json || exit 0
+            export INTERVIEW_GAP_MIN=0
+          fi
           F=$(python3 interview/next.py state/state.json)
           echo "folder=$F" >> "$GITHUB_OUTPUT"
           [ -z "$F" ] && exit 0
@@ -94,4 +100,9 @@ jobs:
       - name: Mark it as posted
         run: |
           F='${{ needs.pick.outputs.folder }}'
-          bash scripts/save_state.sh python3 interview/record.py "$(basename "$F")" state/state.json '${{ steps.post.outputs.media_id }}'
+          M='${{ steps.post.outputs.media_id }}'
+          if [ "$INTERVIEW_MODE" = "slot" ]; then
+            bash scripts/save_state.sh sh -c "python3 interview/record.py $(basename "$F") state/state.json $M && python3 scripts/slot.py done interview state/state.json $M"
+          else
+            bash scripts/save_state.sh python3 interview/record.py "$(basename "$F")" state/state.json "$M"
+          fi

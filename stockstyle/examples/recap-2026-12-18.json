@@ -1,0 +1,8 @@
+{"type": "recap", "day": "Friday", "date": "Dec 18, 2026",
+ "indexes": [{"name": "S&P 500", "close": 7301.33, "pct": 1.46}, {"name": "Nasdaq", "close": 24888.18, "pct": 1.92}, {"name": "Dow", "close": 49574.63, "pct": 1.23}],
+ "week": {"name": "S&P 500", "pct": 3.33},
+ "hook_stock": {"ticker": "MU", "pct": -6.22},
+ "movers": [{"ticker": "CRWD", "pct": 5.82}, {"ticker": "MU", "pct": -6.22}],
+ "focus": "CRWD",
+ "source": "Dec 18, 2026 closes: S&P 500 7,301.33 (+1.46%), Nasdaq 24,888.18 (+1.92%), Dow 49,574.63 (+1.23%) per Motley Fool and The Company Chronicle; S&P 500 week +3.33% (Company Chronicle, Swingfolio). CrowdStrike +5.82% (Fool) / +5.8% $255.14 (Chronicle); Micron -6.22% $806.37 (Fool, Chronicle).",
+ "url": "https://fool.com/coverage/stock-market-today/2026/12/18/stock-market-today-dec-18-stocks-surge-again-as-s-and-p-500-reclaims-7-300-can-the-rally-continue"}

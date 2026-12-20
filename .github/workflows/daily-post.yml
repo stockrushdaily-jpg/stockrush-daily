@@ -1,6 +1,7 @@
 name: Morning news post
 
-# Weekday morning news recap. The posting time comes from schedule/slots.json ("news", default 8:30 AM
+# Weekday morning market recap Reel (previous session) in the @techinterview.daily look, made by make_daily.sh
+# from Alpaca / Finnhub / FRED data (secrets ALPACA_KEY_ID, ALPACA_SECRET_KEY, FINNHUB_KEY). The posting time comes from schedule/slots.json ("news", default 8:30 AM
 # New York) and is moved by the weekly tuning job toward what performs best. This job wakes every 15
 # minutes in the morning and posts once, inside that day's 30-minute window.
 on:
@@ -32,14 +33,23 @@ jobs:
     outputs:
       has_video: ${{ steps.pick.outputs.has_video }}
       file: ${{ steps.pick.outputs.file }}
+      cover: ${{ steps.pick.outputs.cover }}
     steps:
       - uses: actions/checkout@v4
+      - name: Cache the voice model
+        uses: actions/cache@v4
+        with:
+          path: pipeline/models
+          key: kokoro-v1.0
       - name: Make or pick the video
         id: pick
         env:
           VIDEO_FOLDER: ${{ inputs.video_folder }}
           FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
           HAS_KEY: ${{ secrets.IG_ACCESS_TOKEN != '' && 'yes' || '' }}
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          FINNHUB_KEY: ${{ secrets.FINNHUB_KEY }}
         run: |
           mkdir -p site out
           if [ -z "$HAS_KEY" ]; then echo "IG_ACCESS_TOKEN secret not added yet; nothing to do." >> "$GITHUB_STEP_SUMMARY"; echo "has_video=false" >> "$GITHUB_OUTPUT"; exit 0; fi
@@ -52,12 +62,14 @@ jobs:
             cp "$VIDEO_FOLDER/video.mp4" out/video.mp4
             cp "$VIDEO_FOLDER/caption.txt" out/caption.txt
             [ -f "$VIDEO_FOLDER/meta.json" ] && cp "$VIDEO_FOLDER/meta.json" out/meta.json
+            [ -f "$VIDEO_FOLDER/cover.jpg" ] && cp "$VIDEO_FOLDER/cover.jpg" out/cover.jpg
           else
             bash ./make_daily.sh out
           fi
           if [ -f out/video.mp4 ]; then
             FILE="reel-${GITHUB_RUN_ID}.mp4"
             cp out/video.mp4 "site/$FILE"
+            [ -f out/cover.jpg ] && cp out/cover.jpg "site/cover-${GITHUB_RUN_ID}.jpg" && echo "cover=yes" >> "$GITHUB_OUTPUT"
             echo "has_video=true" >> "$GITHUB_OUTPUT"
             echo "file=$FILE" >> "$GITHUB_OUTPUT"
           else
@@ -114,6 +126,7 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         run: |
           ARGS="--video-url $VIDEO_URL --caption-file out/caption.txt"
+          if [ "${{ needs.build.outputs.cover }}" = "yes" ]; then ARGS="$ARGS --cover-url ${{ needs.publish-video.outputs.page_url }}cover-${{ github.run_id }}.jpg"; fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           python3 post_reel.py $ARGS
       - name: Also post to Facebook
