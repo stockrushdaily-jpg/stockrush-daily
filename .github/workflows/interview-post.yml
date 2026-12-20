@@ -115,8 +115,9 @@ jobs:
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-        run: python3 post_facebook.py --video-url "$VIDEO_URL" --caption-file "${{ needs.pick.outputs.folder }}/caption.txt"
+        run: |
+          if [ -z "$FB_PAGE_TOKEN" ]; then echo "Facebook parked: no Page key saved yet"; exit 0; fi
+          python3 post_facebook.py --video-url "$VIDEO_URL" --caption-file "${{ needs.pick.outputs.folder }}/caption.txt"
       - name: Mark it as posted
         run: |
           F='${{ needs.pick.outputs.folder }}'

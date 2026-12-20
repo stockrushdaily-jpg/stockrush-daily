@@ -1,0 +1,11 @@
+Robotics interview question: your delivery drone sees another drone getting closer. Which one clue tells you you're on a collision course? 🚁
+
+A) It looks bigger
+B) Bearing stays the same
+C) It's flying faster
+D) Same altitude
+
+Type A, B, C or D in the comments 👇 Send this to the engineer who thinks they'd get it.
+Follow @shearpoint.ai for one interview question a day.
+
+#robotics #drones #autonomy #engineering #interviewprep

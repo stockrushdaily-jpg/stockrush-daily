@@ -1,0 +1,3 @@
+Original question written for this page (labeled "Robotics interview", no company claim, generic drones with no branding).
+Constant bearing, decreasing range (CBDR): if the line of sight to the other aircraft keeps the same angle while the distance shrinks, the two paths meet. Pilots and sailors use the same rule for collision avoidance. Answer: B.
+Getting bigger only shows it is closer, not that the paths cross. Rendered in Blender (Cycles, CPU) with original models; voice by Kokoro af_heart.
