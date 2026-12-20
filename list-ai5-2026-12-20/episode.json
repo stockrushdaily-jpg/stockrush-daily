@@ -1,0 +1,111 @@
+{
+ "voice": "am_puck",
+ "header": "THE LIST",
+ "header_right": "AI STOCKS",
+ "loop": true,
+ "ticker": [
+  "AI STOCKS",
+  "WHAT THEY DO",
+  "NVDA",
+  "TSM",
+  "MSFT",
+  "PLTR",
+  "VRT",
+  "NOT FINANCIAL ADVICE"
+ ],
+ "scenes": [
+  {
+   "type": "list",
+   "title": [
+    "5 AI STOCKS",
+    "AND WHAT THEY DO"
+   ],
+   "sub": "#5 isn't even a chip company",
+   "rows": [
+    [
+     "NVDA",
+     "Designs AI chips",
+     "\ud83e\udde0"
+    ],
+    [
+     "TSM",
+     "Manufactures them",
+     "\ud83c\udfed"
+    ],
+    [
+     "MSFT",
+     "Rents AI cloud",
+     "\u2601\ufe0f"
+    ],
+    [
+     "PLTR",
+     "AI data software",
+     "\ud83d\udcbb"
+    ],
+    [
+     "VRT",
+     "Cools data centers",
+     "\u2744\ufe0f"
+    ]
+   ],
+   "lines": [
+    [
+     "Five A.I. stocks and what they do. Number five isn't even a chip company.",
+     "#5 isn't even a chip company",
+     1.18
+    ],
+    [
+     "Nvidia: Designs A.I. chips.",
+     "#1 Nvidia: Designs AI chips",
+     1.22
+    ],
+    [
+     "TSMC: Manufactures them.",
+     "#2 TSMC: Manufactures them",
+     1.22
+    ],
+    [
+     "Microsoft: Rents A.I. cloud.",
+     "#3 Microsoft: Rents AI cloud",
+     1.22
+    ],
+    [
+     "Palantir: A.I. data software.",
+     "#4 Palantir: AI data software",
+     1.22
+    ],
+    [
+     "Vertiv: Cools data centers.",
+     "#5 Vertiv: Cools data centers",
+     1.22
+    ]
+   ]
+  },
+  {
+   "type": "cta",
+   "q": [
+    "WHICH ONE",
+    "WOULD YOU",
+    "ADD?"
+   ],
+   "follow": "FOLLOW FOR MORE LISTS",
+   "emoji": [
+    "\ud83e\udd14",
+    "\ud83d\udcac",
+    "\ud83d\udc47"
+   ],
+   "lines": [
+    [
+     "Which one would you add? Comment below.",
+     "Which one would you add?",
+     1.18
+    ],
+    [
+     "Follow for more.",
+     "Follow for more",
+     1.25
+    ]
+   ]
+  }
+ ]
+}

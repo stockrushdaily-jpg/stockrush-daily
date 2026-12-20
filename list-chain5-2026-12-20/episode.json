@@ -1,0 +1,111 @@
+{
+ "voice": "am_puck",
+ "header": "THE LIST",
+ "header_right": "AI STOCKS",
+ "loop": true,
+ "ticker": [
+  "AI STOCKS",
+  "WHAT THEY DO",
+  "ASML",
+  "TSM",
+  "NVDA",
+  "MU",
+  "DELL",
+  "NOT FINANCIAL ADVICE"
+ ],
+ "scenes": [
+  {
+   "type": "list",
+   "title": [
+    "THE AI CHIP",
+    "CHAIN IN 5 STOCKS"
+   ],
+   "sub": "From chip machine to AI server",
+   "rows": [
+    [
+     "ASML",
+     "Builds chip machines",
+     "\u2699\ufe0f"
+    ],
+    [
+     "TSM",
+     "Makes the chips",
+     "\ud83c\udfed"
+    ],
+    [
+     "NVDA",
+     "Designs the GPUs",
+     "\ud83e\udde0"
+    ],
+    [
+     "MU",
+     "Makes AI memory",
+     "\ud83d\udcbe"
+    ],
+    [
+     "DELL",
+     "Builds AI servers",
+     "\ud83d\udda5\ufe0f"
+    ]
+   ],
+   "lines": [
+    [
+     "How an A.I. chip goes from machine to server, in five stocks.",
+     "From chip machine to AI server",
+     1.18
+    ],
+    [
+     "ASML: Builds chip machines.",
+     "#1 ASML: Builds chip machines",
+     1.22
+    ],
+    [
+     "TSMC: Makes the chips.",
+     "#2 TSMC: Makes the chips",
+     1.22
+    ],
+    [
+     "Nvidia: Designs the GPUs.",
+     "#3 Nvidia: Designs the GPUs",
+     1.22
+    ],
+    [
+     "Micron: Makes A.I. memory.",
+     "#4 Micron: Makes AI memory",
+     1.22
+    ],
+    [
+     "Dell: Builds A.I. servers.",
+     "#5 Dell: Builds AI servers",
+     1.22
+    ]
+   ]
+  },
+  {
+   "type": "cta",
+   "q": [
+    "WHICH ONE",
+    "WOULD YOU",
+    "ADD?"
+   ],
+   "follow": "FOLLOW FOR MORE LISTS",
+   "emoji": [
+    "\ud83e\udd14",
+    "\ud83d\udcac",
+    "\ud83d\udc47"
+   ],
+   "lines": [
+    [
+     "Which one would you add? Comment below.",
+     "Which one would you add?",
+     1.18
+    ],
+    [
+     "Follow for more.",
+     "Follow for more",
+     1.25
+    ]
+   ]
+  }
+ ]
+}
