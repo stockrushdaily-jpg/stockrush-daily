@@ -1,0 +1,11 @@
+Hardware interview question: a graphics card pulls 450 W, and it all starts in one chip about 6 cm² in size. Compared to a stove burner, how intense is that heat? 🔥
+
+A) About the same
+B) About 9× more
+C) About 9× less
+D) About 100× more
+
+Type A, B, C or D in the comments 👇 Send this to the engineer who thinks they'd get it.
+Follow @shearpoint.ai for one interview question a day.
+
+#gpu #pcbuild #thermalengineering #engineering #interviewprep

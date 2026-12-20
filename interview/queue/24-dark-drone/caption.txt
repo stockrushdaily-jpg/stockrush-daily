@@ -5,6 +5,6 @@ Hovering: T = mg = 19.6 N. Tilted, only T cos 30° holds it up, so T = 19.6 ÷ 0
 Did you get it? Comment your answer 👇 Save this for your next interview.
 
 Send this to the engineer who thinks they'd get it.
-Follow @shearpoint.ai for a new engineering interview question every day.
+Follow @shearpoint.ai for one interview question a day.
 
 #robotics #drones #physics #engineering #interviewprep

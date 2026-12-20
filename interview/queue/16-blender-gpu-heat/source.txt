@@ -1,0 +1,3 @@
+Original question written for this page (labeled "Hardware interview", no company claim, generic GPU with no brand).
+Chip: 450 W ÷ ~6.1 cm² (a large flagship GPU die, about 609 mm²) ≈ 74 W/cm². Stove burner: 1500 W over a 15 cm coil, ≈ 177 cm², ≈ 8.5 W/cm². Ratio ≈ 9×. Answer: B.
+Visuals rendered in Blender (Cycles, CPU) with original models; captions and voice added with Python. Voice: Kokoro af_heart.
