@@ -200,34 +200,39 @@ def s_table(cx, img, d, t, sc):
 
 def s_list(cx, img, d, t, sc):
     """Teaser list: a red banner headline in white caps, then numbered rows that start as '1) ........'
-    and reveal one by one (ticker + short green label) as each spoken phrase starts.
-    rows: [[ticker, label], ...] (up to 6); phrase 0 is the headline, phrase k reveals row k."""
-    q0 = eb(pr(t, 0.0, 0.3)); RED_B = (214, 30, 48)
-    if q0 > 0:
-        d.rounded_rectangle((60, 240, 1020, 240 + 320 * q0), radius=28, fill=RED_B)
-        if q0 > 0.9:
-            for i, ln in enumerate(sc.get("title", ["THE LIST"])[:2]):
-                tc(d, ln, W / 2, 300 + i * 125, fit(d, ln, BLK, 108, 900), WHITE, 3)
+    and reveal one by one (emoji + ticker + short green label) as each spoken phrase starts.
+    Everything is on screen from the very first frame so the scroll-stopping title is the first thing seen.
+    rows: [[ticker, label, emoji?], ...] (up to 6); phrase 0 is the headline, phrase k reveals row k."""
+    RED_B = (214, 30, 48); pulse = 1 + 0.015 * math.sin(t * 2 * math.pi * 1.2)
+    bw, bh = 960 * pulse, 320 * pulse
+    rays(img, W / 2, 400, (255, 90, 100), t, 14, 0.4, 18); d = ImageDraw.Draw(img)
+    d.rounded_rectangle((W / 2 - bw / 2 + 6, 246, W / 2 + bw / 2 + 6, 246 + bh + 10), radius=30, fill=(90, 8, 18))
+    d.rounded_rectangle((W / 2 - bw / 2, 236, W / 2 + bw / 2, 236 + bh), radius=30, fill=RED_B)
+    for i, ln in enumerate(sc.get("title", ["THE LIST"])[:2]):
+        tc(d, ln, W / 2, 292 + i * 128, fit(d, ln, BLK, 112, 900), WHITE, 4)
     if sc.get("sub"):
-        tc(d, sc["sub"], W / 2, 580, fit(d, sc["sub"], XB, 46, 960), GOLD, 3)
+        tc(d, sc["sub"], W / 2, 584, fit(d, sc["sub"], XB, 48, 960), GOLD, 3)
     ph = cx["tm"]["scenes"][cx["cur"]]["phrases"]; base = cx["tm"]["scenes"][cx["cur"]]["start"]
     rows = sc["rows"][:6]
-    for i, (tk, label) in enumerate(rows):
-        q = eo(pr(t, 0.3 + i * 0.08, 0.25))
-        if q <= 0: continue
-        y = 650 + i * 158; x0 = 60 - (1 - q) * 900
+    for i, row in enumerate(rows):
+        tk, label = row[0], row[1]; em = row[2] if len(row) > 2 else None
+        y = 652 + i * 158; x0 = 60
         appear = ph[min(i + 1, len(ph) - 1)]["start"] - base - 0.05
-        shown = t >= appear
-        d.rounded_rectangle((x0, y, x0 + 960, y + 138), radius=69, fill=RED_B if not shown else PANEL,
-                            outline=GREEN if shown else RED_B, width=5)
-        d.text((x0 + 40, y + 38), f"{i + 1})", font=font(BLK, 70), fill=WHITE)
+        shown = t >= appear; k = eb(pr(t, appear, 0.3))
         if not shown:
-            d.text((x0 + 170, y + 30), "." * 12, font=font(BLK, 70), fill=(255, 210, 215))
+            wob = 6 * math.sin(t * 6 + i)   # the hidden rows breathe a little so the eye waits for them
+            d.rounded_rectangle((x0, y, x0 + 960, y + 138), radius=69, fill=RED_B, outline=(255, 120, 130), width=3)
+            d.text((x0 + 40, y + 32), f"{i + 1})", font=font(BLK, 70), fill=WHITE)
+            d.text((x0 + 175 + wob, y + 26), "?  ?  ?  ?", font=font(BLK, 70), fill=(255, 210, 215))
             continue
-        k = eb(pr(t, appear, 0.25))
-        d.text((x0 + 170, y + 38), tk, font=fit(d, tk, BLK, int(70 * max(k, 0.3)), 270), fill=WHITE)
-        n = int(len(label) * clamp((t - appear - 0.15) / 0.45))
-        if n > 0: d.text((x0 + 460, y + 50), label[:n], font=fit(d, label, XB, 52, 470), fill=GREEN)
+        grow = 1 + 0.06 * (1 - k)
+        x1, x2 = x0 - 30 * (grow - 1) * 10, x0 + 960 + 30 * (grow - 1) * 10
+        d.rounded_rectangle((x1, y, x2, y + 138), radius=69, fill=PANEL, outline=GREEN, width=6)
+        d.text((x0 + 40, y + 32), f"{i + 1})", font=font(BLK, 70), fill=GOLD)
+        d.text((x0 + 165, y + 34), tk, font=fit(d, tk, BLK, 72, 250), fill=WHITE)
+        n = int(len(label) * clamp((t - appear - 0.1) / 0.4))
+        if n > 0: d.text((x0 + 435, y + 46), label[:n], font=fit(d, label, XB, 52, 350), fill=GREEN)
+        if em and k > 0.05: pe(img, em, x0 + 905, y + 69, 84 * k)
 
 SCENES = {"list": s_list, "hook": s_hook, "timer": s_timer, "streak": s_streak, "indices": s_indices, "mover": s_mover, "cta": s_cta, "card": s_card, "table": s_table}
 DEFAULT_BG = {"list": "blue", "hook": "gold", "timer": "blue", "streak": "green", "indices": "green", "cta": "blue", "mover": "green", "card": "blue", "table": "blue"}
