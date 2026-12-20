@@ -18,9 +18,11 @@ jobs:
       - name: Raw CNBC fields for one stock
         run: python3 scripts/cnbc_fields.py || true
       - name: Recap episode (keyless)
-        run: MD_KEYLESS=1 python3 marketdata/recap_episode.py out/recap/episode.json
+        run: |
+          MD_KEYLESS=1 MD_NOW=2026-12-23T13:30:00+00:00 python3 marketdata/recap_episode.py out/holiday-test.json || true   # must skip: Dec 22 has no data yet
+          MD_KEYLESS=1 python3 marketdata/recap_episode.py out/recap/episode.json
       - name: Breaking episode (keyless, test threshold 0.2%)
-        run: MD_KEYLESS=1 WATCH_FORCE=1 CONFIRM_WAIT_S=20 BREAKING_MIN_PCT=0.2 python3 watcher/watch2.py out/breaking out/breaking/state.json
+        run: MD_KEYLESS=1 WATCH_FORCE=1 WATCH_ANY_DATE=1 CONFIRM_WAIT_S=20 BREAKING_MIN_PCT=0.2 python3 watcher/watch2.py out/breaking out/breaking/state.json
       - uses: actions/cache@v4
         with:
           path: pipeline/models

@@ -137,8 +137,11 @@ def cnbc_quotes(symbols):
             e = q.get("ExtendedMktQuote") or {}
             ext = None
             if _num(e.get("last")) and e.get("type") in ("POST_MKT", "PRE_MKT"):
-                ext = {"last": _num(e["last"]), "pct": _num(e.get("change_pct")), "type": e["type"], "time": e.get("last_time") or e.get("last_timedate") or ""}
-            out[s] = {"last": last, "prev": prev, "pct": _num(q.get("change_pct")), "date": str(q.get("last_time", ""))[:10], "ext": ext, "raw": q}
+                ext = {"last": _num(e["last"]), "pct": _num(e.get("change_pct")), "type": e["type"],
+                       "date": str(e.get("last_time", ""))[:10], "time": str(e.get("last_timedate", ""))}
+            ev = q.get("EventData") or {}
+            out[s] = {"last": last, "prev": prev, "pct": _num(q.get("change_pct")), "date": str(q.get("last_time", ""))[:10], "ext": ext,
+                      "earnings_today": str(ev.get("next_earnings_date_today", "")).upper() == "Y", "announce": ev.get("announce_time", ""), "raw": q}
     return out
 
 def google_price(t, exch):

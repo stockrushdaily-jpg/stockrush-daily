@@ -38,34 +38,42 @@ def session_keyless(now):
     if 4 * 60 <= m < 9 * 60 + 25: return "pre"
     return None
 
-def _ext_moves_cnbc(tickers, sess):
-    want = "POST_MKT" if sess == "post" else "PRE_MKT"; out = {}
+def _ext_moves_cnbc(tickers, sess, now):
+    """Only extended-hours quotes from today (New York date); stale ones from an earlier session are ignored."""
+    want = "POST_MKT" if sess == "post" else "PRE_MKT"; out = {}; today = now.astimezone(NY).date().isoformat()
     for t, x in D.cnbc_quotes(tickers).items():
         e = x.get("ext")
         if not e or e["type"] != want or not e["last"]: continue
+        if e.get("date") != today and not os.environ.get("WATCH_ANY_DATE"): continue
         base = x["last"]   # last regular-session close
-        out[t] = {"base": base, "price": e["last"], "pct": (e["last"] / base - 1) * 100, "time": e.get("time", ""), "raw": x["raw"]}
+        out[t] = {"base": base, "price": e["last"], "pct": (e["last"] / base - 1) * 100, "time": e.get("time", ""), "date": e.get("date", ""),
+                  "earnings": x.get("earnings_today", False), "announce": x.get("announce", "")}
     return out
 
 def run_keyless(now, sess, tickers, out, today):
     """CNBC extended-hours quotes, read twice about 3 minutes apart; the move must be 8%+ in the same direction both times."""
     import time as _t
-    first = _ext_moves_cnbc(tickers, sess)
+    first = _ext_moves_cnbc(tickers, sess, now)
     big = {t: m for t, m in first.items() if abs(m["pct"]) >= MIN_PCT}
     print(f"{sess}: {len(big)} move(s) of {MIN_PCT}%+ on first read: " + ", ".join(f"{t} {m['pct']:+.1f}%" for t, m in big.items()))
     if not big: return
     if not D.FIX: _t.sleep(int(os.environ.get("CONFIRM_WAIT_S", "180")))
-    second = _ext_moves_cnbc(list(big), sess); ok = []
+    second = _ext_moves_cnbc(list(big), sess, now); ok = []
     for t, m in big.items():
         s2 = second.get(t)
         if s2 and abs(s2["pct"]) >= MIN_PCT and (s2["pct"] >= 0) == (m["pct"] >= 0): ok.append(dict(s2, ticker=t))
         else: print(f"  {t}: didn't hold on the second read; skipped")
     if not ok: print("No confirmed move."); return
     c = max(ok, key=lambda c: abs(c["pct"]))
-    try: t_et = dt.datetime.strptime(c["time"][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=NY) if c["time"] else now.astimezone(NY)
-    except Exception: t_et = now.astimezone(NY)
-    raw = json.dumps(c["raw"]).lower()
-    earn = '"is_earnings": "true"' in raw or '"earnings_today": "true"' in raw   # set once CNBC's earnings field is confirmed
+    # CNBC gives the quote's clock time as e.g. "4:52 PM EST" while trading, or only the date once it's quiet
+    t_et = now.astimezone(NY)
+    try:
+        if ":" in c["time"]:
+            hm = dt.datetime.strptime(" ".join(c["time"].split()[:2]), "%I:%M %p")
+            t_et = t_et.replace(hour=hm.hour, minute=hm.minute)
+    except Exception: pass
+    # Earnings: CNBC's event data says the company reports today (after the close for evening moves, before the open for morning ones)
+    earn = c.get("earnings") and ((sess == "post" and c.get("announce") in ("A", "")) or (sess == "pre" and c.get("announce") in ("B", "")))
     ep = {"type": "breaking", "ticker": c["ticker"], "session": "after hours" if sess == "post" else "pre-market",
           "prev_close": round(c["base"], 2), "price": round(c["price"], 2), "pct": round(c["pct"], 2),
           "time": t_et.strftime("%-I:%M %p ET"), "date": f"{t_et.strftime('%b')} {t_et.day}, {t_et.year}", "earnings": bool(earn),

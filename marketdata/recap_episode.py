@@ -13,6 +13,16 @@ import stockdata as D
 
 def pct(a, b): return (b / a - 1) * 100
 
+def stale(sess, now):
+    """The recap covers the previous weekday's session. If the newest data is older (a market holiday), skip,
+    so the same day is never recapped twice. MD_ANY_SESSION=1 turns this off for tests."""
+    if os.environ.get("MD_ANY_SESSION"): return False
+    d = now.astimezone(D.NY).date() - dt.timedelta(days=1)
+    while d.weekday() >= 5: d -= dt.timedelta(days=1)
+    if sess != d.isoformat():
+        print(f"Newest session is {sess}, not {d}; market was closed, no recap."); return True
+    return False
+
 def main_keyless(out, now, comp, tickers):
     """No keys: CNBC's quote service for index and stock closes. A stock goes in only if CNBC's own change matches
     last vs previous close, and Google Finance (when readable) agrees on the close within 0.2%."""
@@ -25,6 +35,7 @@ def main_keyless(out, now, comp, tickers):
         idx.append({"name": name, "close": x["last"], "pct": round(pct(x["prev"], x["last"]), 2), "date": x["date"]})
     sess = idx[0]["date"]
     if not sess or any(i["date"] != sess for i in idx): print("Index dates differ; no recap."); return
+    if stale(sess, now): return
     nyd = now.astimezone(D.NY)
     if nyd.weekday() < 5 and (nyd.hour, nyd.minute) < (16, 10) and sess == nyd.date().isoformat():
         print("Today's session isn't closed yet; no recap."); return
@@ -73,6 +84,7 @@ def main(out):
     spy = daily.get("SPY") or []
     if len(spy) < 2: print("No fund data from Alpaca; no recap."); return
     sess = spy[-1][0]
+    if stale(sess, now): return
     fred = D.index_closes(); indexes = []; fund_mode = False
     for name, f in funds.items():
         rows = fred.get(name) or []; fr = daily.get(f) or []
