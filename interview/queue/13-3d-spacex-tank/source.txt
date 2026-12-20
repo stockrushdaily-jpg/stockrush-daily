@@ -1,0 +1,4 @@
+Glassdoor, SpaceX Mechanical Engineer interview review, May 21, 2026: "typical Euler Bernoulli beam-bending, pressure tanks"
+https://www.glassdoor.com/Interview/SpaceX-Interview-E40371-RVW83662620.htm
+Answer A: hoop stress σh = pr/t = 0.4 MPa × 1800 mm / 4 mm = 180 MPa, and axial stress σa = pr/2t = 90 MPa. Hoop stress is double, so the crack runs lengthwise.
+Visuals are original (spacex3d.py: numpy 3D + PIL + ffmpeg, generic rocket). Voice: Kokoro af_heart.
