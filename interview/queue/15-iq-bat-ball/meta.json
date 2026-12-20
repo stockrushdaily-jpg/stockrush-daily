@@ -1,0 +1,11 @@
+{
+ "field": "iq",
+ "topic": "bat and ball",
+ "topic_kind": "trick puzzle",
+ "hook_type": "twist",
+ "company": "IQ test",
+ "length_s": 28.9,
+ "voice": "af_heart",
+ "countdown_s": 5,
+ "version": "v2"
+}

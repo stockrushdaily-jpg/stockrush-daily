@@ -1,0 +1,12 @@
+Robotics interview: your warehouse robot is lost, and GPS doesn't work indoors. How does it figure out where it is? 🤖
+
+A) GPS + compass
+B) Count wheel turns
+C) Match lidar to a map
+D) Count ceiling lights
+
+Which one would you pick? Drop your letter in the comments 👇 Save this for your next robotics interview.
+
+Follow @shearpoint.ai for a new engineering interview question every day.
+
+#robotics #autonomousrobots #lidar #engineering #interviewprep

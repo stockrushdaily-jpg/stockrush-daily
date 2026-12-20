@@ -1,0 +1,11 @@
+{
+ "field": "iq",
+ "topic": "spot the odd one out",
+ "topic_kind": "play-along",
+ "hook_type": "challenge",
+ "company": "IQ test",
+ "length_s": 15.7,
+ "voice": "af_heart",
+ "countdown_s": 5,
+ "version": "v2"
+}

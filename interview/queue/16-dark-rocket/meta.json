@@ -1,0 +1,12 @@
+{
+ "field": "aerospace",
+ "topic": "rocket equation",
+ "topic_kind": "formula",
+ "hook_type": "twist",
+ "style": "dark",
+ "company": "Interview",
+ "length_s": 32.9,
+ "voice": "af_heart",
+ "countdown_s": 5,
+ "version": "v2"
+}

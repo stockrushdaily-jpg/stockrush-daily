@@ -1,0 +1,3 @@
+Original question written for this page (no company claim, labeled "Robotics interview").
+Answer: C. GPS signals don't reach well indoors, and wheel odometry drifts more the farther the robot goes. Matching each lidar scan to a stored map, with wheel odometry filling in between scans, is a standard way mobile robots localize indoors (for example, AMCL in ROS).
+Visuals are original: rendered with fly3d.py (numpy 3D projection + PIL + ffmpeg), voice by Kokoro af_heart.

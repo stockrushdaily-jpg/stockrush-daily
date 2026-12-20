@@ -1,0 +1,11 @@
+{
+ "field": "iq",
+ "topic": "pattern matrix",
+ "topic_kind": "puzzle",
+ "hook_type": "challenge",
+ "company": "IQ test",
+ "length_s": 20.3,
+ "voice": "af_heart",
+ "countdown_s": 5,
+ "version": "v2"
+}

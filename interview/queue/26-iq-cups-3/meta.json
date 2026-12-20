@@ -1,0 +1,11 @@
+{
+ "field": "iq",
+ "topic": "shell game 3 cups",
+ "topic_kind": "puzzle",
+ "hook_type": "challenge",
+ "company": "IQ test",
+ "length_s": 19.6,
+ "voice": "af_heart",
+ "countdown_s": 5,
+ "version": "v2"
+}

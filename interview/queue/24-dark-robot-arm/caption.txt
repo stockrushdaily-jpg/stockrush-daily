@@ -1,0 +1,9 @@
+Robotics interview: a robot arm holds 5 kg at 1 m. When does the shoulder motor work hardest? 🦾
+
+Torque τ = m·g·L·cos θ (arm's own weight ignored). Straight out: 5 × 9.81 × 1.0 ≈ 49 N·m. At 45°: ≈ 34.7 N·m. Straight up: 0. The motor works hardest with the arm horizontal.
+
+Did you get it? Comment your answer 👇 Save this for your next interview.
+
+Follow @shearpoint.ai for a new engineering interview question every day.
+
+#robotics #mechanicalengineering #physics #engineering #interviewprep
