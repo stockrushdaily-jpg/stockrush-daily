@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 NY = ZoneInfo("America/New_York")
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLOTS = json.load(open(os.path.join(HERE, "..", "schedule", "slots.json")))
-WINDOW_MIN = 30
+WINDOW_MIN = int(os.environ.get("SLOT_WINDOW_MIN", "30"))
 
 
 def load(p):

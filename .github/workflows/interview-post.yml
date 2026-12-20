@@ -2,7 +2,8 @@ name: Interview Reels
 
 # Posts the engineering interview Reels in interview/queue, in order. Instagram only.
 # INTERVIEW_MODE "gap": about 2 hours apart, starting at INTERVIEW_START (catch-up batch).
-# INTERVIEW_MODE "slot": one a day at the "interview" time in schedule/slots.json (mixed schedule with stock Reels).
+# INTERVIEW_MODE "slot": one Reel at each time in INTERVIEW_SLOTS (schedule/slots.json, New York time).
+# INTERVIEW_MODE "auto": "gap" until INTERVIEW_SLOT_FROM (UTC), then "slot".
 on:
   schedule:
     - cron: "*/15 * * * *"
@@ -23,7 +24,10 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  INTERVIEW_MODE: "gap"
+  INTERVIEW_MODE: "auto"
+  INTERVIEW_SLOT_FROM: "2026-12-21T05:00:00+00:00"
+  INTERVIEW_SLOTS: "interview_am interview_mid interview_pm"
+  SLOT_WINDOW_MIN: "90"
   INTERVIEW_GAP_MIN: "110"
   INTERVIEW_START: "2026-12-20T01:20:00+00:00"
 
@@ -32,6 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       folder: ${{ steps.next.outputs.folder }}
+      slot: ${{ steps.next.outputs.slot }}
       run: ${{ steps.next.outputs.run }}
       cover: ${{ steps.next.outputs.cover }}
     steps:
@@ -44,8 +49,16 @@ jobs:
         run: |
           if [ -z "$HAS_KEY" ]; then echo "IG_ACCESS_TOKEN secret not added yet; nothing to do." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
           bash scripts/load_state.sh
+          if [ "$INTERVIEW_MODE" = "auto" ]; then
+            if [ "$(date -u +%s)" -ge "$(date -u -d "$INTERVIEW_SLOT_FROM" +%s)" ]; then INTERVIEW_MODE=slot; else INTERVIEW_MODE=gap; fi
+          fi
           if [ "$INTERVIEW_MODE" = "slot" ]; then
-            python3 scripts/slot.py due interview state/state.json || exit 0
+            SLOT=""
+            for S in $INTERVIEW_SLOTS; do
+              if python3 scripts/slot.py due "$S" state/state.json; then SLOT="$S"; break; fi
+            done
+            [ -z "$SLOT" ] && exit 0
+            echo "slot=$SLOT" >> "$GITHUB_OUTPUT"
             export INTERVIEW_GAP_MIN=0
           fi
           F=$(python3 interview/next.py state/state.json)
@@ -101,8 +114,9 @@ jobs:
         run: |
           F='${{ needs.pick.outputs.folder }}'
           M='${{ steps.post.outputs.media_id }}'
-          if [ "$INTERVIEW_MODE" = "slot" ]; then
-            bash scripts/save_state.sh sh -c "python3 interview/record.py $(basename "$F") state/state.json $M && python3 scripts/slot.py done interview state/state.json $M"
+          SLOT='${{ needs.pick.outputs.slot }}'
+          if [ -n "$SLOT" ]; then
+            bash scripts/save_state.sh sh -c "python3 interview/record.py $(basename "$F") state/state.json $M && python3 scripts/slot.py done $SLOT state/state.json $M"
           else
             bash scripts/save_state.sh python3 interview/record.py "$(basename "$F")" state/state.json "$M"
           fi

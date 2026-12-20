@@ -1,7 +1,133 @@
 {
  "_note": "Times are New York time. 'default' is used until tuning has enough data; 'candidates' are the times tuning may try. Days: 0=Mon ... 6=Sun.",
- "news":       {"days": [0,1,2,3,4], "default": "08:30", "candidates": ["07:30", "08:30", "09:30"]},
- "interview":  {"days": [0,1,2,3,4,5,6], "default": "12:15", "candidates": ["11:30", "12:15", "13:00", "17:30"]},
- "lesson":     {"days": [0,1,2,3,4,6], "default": "20:00", "candidates": ["18:30", "19:30", "20:00", "21:00"]},
- "lesson_sat": {"days": [5], "default": "11:00", "candidates": ["10:00", "11:00", "13:00"]}
+ "news": {
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "default": "08:30",
+  "candidates": [
+   "07:30",
+   "08:30",
+   "09:30"
+  ]
+ },
+ "interview": {
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "default": "12:15",
+  "candidates": [
+   "11:30",
+   "12:15",
+   "13:00",
+   "17:30"
+  ]
+ },
+ "lesson": {
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   6
+  ],
+  "default": "20:00",
+  "candidates": [
+   "18:30",
+   "19:30",
+   "20:00",
+   "21:00"
+  ]
+ },
+ "lesson_sat": {
+  "days": [
+   5
+  ],
+  "default": "11:00",
+  "candidates": [
+   "10:00",
+   "11:00",
+   "13:00"
+  ]
+ },
+ "interview_am": {
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "default": "09:30",
+  "candidates": [
+   "08:30",
+   "09:30",
+   "10:30"
+  ]
+ },
+ "interview_mid": {
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "default": "13:00",
+  "candidates": [
+   "12:00",
+   "13:00",
+   "14:00"
+  ]
+ },
+ "interview_pm": {
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "default": "18:30",
+  "candidates": [
+   "17:30",
+   "18:30",
+   "19:30",
+   "20:30"
+  ]
+ },
+ "dailytorque": {
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "default": "07:30",
+  "candidates": [
+   "07:00",
+   "07:30",
+   "08:00"
+  ]
+ }
 }
