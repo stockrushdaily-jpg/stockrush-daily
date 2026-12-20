@@ -9,7 +9,7 @@ def get(path, **p):
     try:
         with urllib.request.urlopen(f"{B}/{path}?{urllib.parse.urlencode(p)}", timeout=30) as r: return json.loads(r.read())
     except urllib.error.HTTPError as e: return {"error": e.read().decode(errors="replace")[:300]}
-acct = get(IG, fields="username,followers_count,media_count")
+acct = get(IG, fields="username,followers_count,follows_count,media_count,biography,website")
 print("ACCOUNT", json.dumps(acct))
 media = get(f"{IG}/media", fields="id,timestamp,caption,media_product_type,like_count,comments_count,permalink", limit=50).get("data", [])
 for m in media:

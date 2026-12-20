@@ -1,0 +1,111 @@
+name: Daily Torque teaser
+
+# One short Reel a day with today's first Daily Torque prompt, pointing to the game (link in bio).
+# Posts once a day at the "dailytorque" time in schedule/slots.json (New York time), Instagram only.
+# Reads the live game file from stockrushdaily-jpg/shearpoint-site so the prompt matches /play.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only render the teaser (no post)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: instagram-post
+  cancel-in-progress: false
+
+env:
+  SLOT_WINDOW_MIN: "90"
+  DT_START: "2026-12-21"
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.make.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Due today?
+        id: due
+        env:
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          HAS_KEY: ${{ secrets.IG_ACCESS_TOKEN != '' && 'yes' || '' }}
+        run: |
+          if [ -z "$HAS_KEY" ]; then echo "No Instagram key yet." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          [ "$(TZ=America/New_York date +%F)" \< "$DT_START" ] && exit 0
+          bash scripts/load_state.sh
+          python3 scripts/slot.py due dailytorque state/state.json || exit 0
+          echo "go=yes" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.due.outputs.go == 'yes'
+        with:
+          repository: stockrushdaily-jpg/shearpoint-site
+          path: site-src
+      - name: Render today's teaser
+        id: make
+        if: steps.due.outputs.go == 'yes'
+        run: |
+          source pipeline/setup.sh
+          node dailytorque/prompts.js site-src/play/index.html > /tmp/prompts.json
+          cat /tmp/prompts.json >> "$GITHUB_STEP_SUMMARY"
+          python3 dailytorque/make_teaser.py /tmp/prompts.json out
+          mkdir -p site && cp out/video.mp4 "site/torque-${GITHUB_RUN_ID}.mp4" && cp out/cover.jpg "site/torque-cover-${GITHUB_RUN_ID}.jpg"
+          echo "run=${GITHUB_RUN_ID}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: steps.make.outputs.run != ''
+        with:
+          name: teaser
+          path: out
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.make.outputs.run != '' && !inputs.dry_run
+        with:
+          path: site
+
+  publish-video:
+    needs: pick
+    if: needs.pick.outputs.run != '' && !inputs.dry_run
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  post:
+    needs: [pick, publish-video]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: teaser
+          path: out
+      - name: Wait for the video link to work
+        run: |
+          BASE="${{ needs.publish-video.outputs.page_url }}"
+          URL="${BASE}torque-${{ needs.pick.outputs.run }}.mp4"
+          echo "VIDEO_URL=$URL" >> "$GITHUB_ENV"
+          echo "COVER_URL=${BASE}torque-cover-${{ needs.pick.outputs.run }}.jpg" >> "$GITHUB_ENV"
+          for i in $(seq 1 30); do
+            [ "$(curl -s -o /dev/null -w '%{http_code}' -I "$URL")" = "200" ] && exit 0
+            sleep 10
+          done
+          echo "Video link never came up: $URL"; exit 1
+      - name: Post to Instagram
+        id: post
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python3 post_reel.py --video-url "$VIDEO_URL" --caption-file out/caption.txt --cover-url "$COVER_URL"
+      - name: Mark it as posted
+        run: bash scripts/save_state.sh python3 scripts/slot.py done dailytorque state/state.json "${{ steps.post.outputs.media_id }}" out/meta.json
