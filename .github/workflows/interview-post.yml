@@ -23,7 +23,7 @@ concurrency:
 
 env:
   INTERVIEW_GAP_MIN: "110"
-  INTERVIEW_START: "2026-12-20T02:00:00+00:00"
+  INTERVIEW_START: "2026-12-20T01:20:00+00:00"
 
 jobs:
   pick:
