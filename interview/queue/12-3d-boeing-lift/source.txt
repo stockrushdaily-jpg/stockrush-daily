@@ -1,0 +1,5 @@
+Glassdoor, Boeing Engineer interview review posted Dec 24, 2025 (interview June 2024): "Aerodynamics of an airplane, how lift is generated"
+https://www.glassdoor.com.au/Interview/Boeing-Interview-E102-RVW101961109.htm
+Answer B: the wing turns the flow downward, which leaves lower pressure above and higher pressure below. The "equal transit time" idea is wrong; air over the top actually reaches the trailing edge first.
+Numbers on screen: 70,000 kg × 9.81 = 686 kN. L = ½ρv²SC_L, with ρ ≈ 0.38 kg/m³ at 35,000 ft, v ≈ 230 m/s and S ≈ 125 m², gives C_L ≈ 0.55.
+Visuals are original (plane3d.py: numpy 3D + PIL + ffmpeg, generic livery, no airline branding). Voice: Kokoro af_heart.
