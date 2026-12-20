@@ -1,0 +1,7 @@
+Why are airplane windows rounded and not square? ✈️
+
+Every flight, the cabin is pressurized and the skin stretches. Sharp corners concentrate that stress, and after thousands of cycles a fatigue crack starts right at the corner. Rounded corners let the stress flow smoothly around the opening.
+
+Would you have nailed it? Comment your answer 👇
+
+#mechanicalengineering #engineeringinterview #spacex #aerospace

@@ -1,0 +1,2 @@
+Glassdoor, Tesla Low Voltage Engineer interview, Oct 23, 2021: "Do you know what a buck converter is?" (plus questions on current and voltage in a buck circuit)
+https://www.glassdoor.com/Interview/Tesla-Interview-E43129-RVW54395936.htm

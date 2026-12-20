@@ -1,0 +1,7 @@
+Rain falls on bars of height 4, 1, 3, 0, 2, 5, 1, 2. How much water gets trapped? 🌧️
+
+Water above each bar = min(tallest on the left, tallest on the right) minus its height. Two pointers do it in one pass: always move the side with the smaller max. Answer: 11.
+
+Drop your solution in the comments 👇
+
+#leetcode #codinginterview #softwareengineer #amazon

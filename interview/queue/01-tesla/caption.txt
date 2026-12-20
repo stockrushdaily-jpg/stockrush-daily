@@ -1,0 +1,7 @@
+How does a buck converter turn 12 V into 5 V? ⚡
+
+A switch chops the 12 V on and off. When it's on, the inductor stores energy. When it's off, the diode keeps current flowing. The LC filter averages the pulses, so Vout = D × Vin, which means a duty cycle of about 42%.
+
+Could you draw this in an interview? Comment below 👇
+
+#electricalengineering #powerelectronics #tesla #engineeringinterview
