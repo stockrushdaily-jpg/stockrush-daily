@@ -40,7 +40,7 @@ jobs:
           HAS_KEY: ${{ secrets.IG_ACCESS_TOKEN != '' && 'yes' || '' }}
         run: |
           if [ -z "$HAS_KEY" ]; then echo "No Instagram key yet." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
-          [ "$(TZ=America/New_York date +%F)" \< "$DT_START" ] && exit 0
+          [ -z "$FORCE" ] && [ "$(TZ=America/New_York date +%F)" \< "$DT_START" ] && exit 0
           bash scripts/load_state.sh
           python3 scripts/slot.py due dailytorque state/state.json || exit 0
           echo "go=yes" >> "$GITHUB_OUTPUT"
