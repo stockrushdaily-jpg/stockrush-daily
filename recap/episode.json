@@ -1,0 +1,46 @@
+{
+ "type": "recap",
+ "day": "Friday",
+ "date": "Dec 18, 2026",
+ "indexes": [
+  {
+   "name": "S&P 500",
+   "close": 7301.33,
+   "pct": 1.46
+  },
+  {
+   "name": "Nasdaq",
+   "close": 24888.179,
+   "pct": 1.92
+  },
+  {
+   "name": "Dow",
+   "close": 49574.63,
+   "pct": 1.23
+  }
+ ],
+ "movers": [
+  {
+   "ticker": "RIVN",
+   "pct": 6.35,
+   "close": 12.57
+  },
+  {
+   "ticker": "CRWD",
+   "pct": 5.82,
+   "close": 255.14
+  },
+  {
+   "ticker": "MU",
+   "pct": -6.22,
+   "close": 806.37
+  }
+ ],
+ "focus": "RIVN",
+ "source": "Index and stock closes: CNBC quotes; session 2026-12-18.",
+ "hook_stock": {
+  "ticker": "MU",
+  "pct": -6.22,
+  "close": 806.37
+ }
+}

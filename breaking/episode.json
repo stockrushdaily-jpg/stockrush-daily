@@ -1,0 +1,12 @@
+{
+ "type": "breaking",
+ "ticker": "CRWD",
+ "session": "after hours",
+ "prev_close": 255.14,
+ "price": 258.49,
+ "pct": 1.31,
+ "time": "10:43 PM ET",
+ "date": "Dec 19, 2026",
+ "earnings": false,
+ "source": "CNBC extended-hours quote, read twice 3 minutes apart"
+}
