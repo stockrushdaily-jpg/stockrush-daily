@@ -1,0 +1,36 @@
+name: Interview Reels learning
+
+# Every day, read each posted interview Reel's numbers, score them against their meta.json
+# (field, company, hook, length) and update interview/playbook.json + PLAYBOOK.md for the next render.
+# Views, saves, shares and watch time need the insights permission on the Instagram key.
+on:
+  schedule:
+    - cron: "30 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.IG_ACCESS_TOKEN != '' && 'yes' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Learn from posted Reels
+        if: env.HAS_KEY != ''
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          cp interview/playbook.json /tmp/pb.json 2>/dev/null || true
+          bash scripts/save_state.sh python3 interview/learn.py state/state.json
+          cp interview/playbook.json interview/PLAYBOOK.md /tmp/
+      - name: Save the playbook
+        if: env.HAS_KEY != ''
+        run: |
+          git fetch -q origin "${GITHUB_REF_NAME}" && git switch -q -f "${GITHUB_REF_NAME}" && git reset -q --hard "origin/${GITHUB_REF_NAME}"
+          cp /tmp/playbook.json /tmp/PLAYBOOK.md interview/
+          git config user.name "stockrush-bot"; git config user.email "actions@users.noreply.github.com"
+          git add interview/playbook.json interview/PLAYBOOK.md
+          git diff --cached --quiet || { git commit -qm "Interview playbook update $(date -u +%F)"; git push -q origin "HEAD:${GITHUB_REF_NAME}"; }

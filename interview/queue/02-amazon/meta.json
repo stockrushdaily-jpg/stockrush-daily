@@ -1,0 +1,11 @@
+{
+ "field": "cs",
+ "company": "Amazon",
+ "topic": "trapping rain water",
+ "topic_kind": "coding",
+ "hook_type": "company",
+ "length_s": 20.0,
+ "voice": "af_heart",
+ "countdown_s": 3,
+ "version": "v2"
+}

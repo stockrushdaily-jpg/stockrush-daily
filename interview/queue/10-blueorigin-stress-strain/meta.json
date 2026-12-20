@@ -1,0 +1,11 @@
+{
+ "field": "mechanical",
+ "topic": "stress-strain curve",
+ "topic_kind": "formula",
+ "hook_type": "twist",
+ "company": "Blue Origin",
+ "length_s": 18.8,
+ "voice": "af_heart",
+ "countdown_s": 3,
+ "version": "v2"
+}

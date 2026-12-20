@@ -1,0 +1,11 @@
+{
+ "field": "mechanical",
+ "topic": "pressure vessel hoop stress",
+ "topic_kind": "formula",
+ "hook_type": "twist",
+ "company": "SpaceX",
+ "length_s": 19.8,
+ "voice": "af_heart",
+ "countdown_s": 3,
+ "version": "v2"
+}

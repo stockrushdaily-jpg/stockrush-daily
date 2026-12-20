@@ -1,0 +1,43 @@
+{
+ "render": {
+  "hook_type": "twist",
+  "hook_types_to_test": [
+   "twist",
+   "company"
+  ],
+  "target_len": [
+   15,
+   20
+  ],
+  "countdown_s": 3,
+  "voice": "af_heart",
+  "speed": 1.1,
+  "loop_end": true,
+  "style_by_field": {
+   "mechanical": "formula",
+   "materials": "formula"
+  }
+ },
+ "hooks": {
+  "company": "Real {company} interview question.",
+  "twist": "A surprising fact, then the question (e.g. 'Electrons in this wire move slower than a snail. So why does the light turn on instantly?')."
+ },
+ "rules": [
+  "Open on the finished question frame: the first frame is the hook, with a quick punch-in and the challenge sticker.",
+  "Say the hook in the first 2 seconds. Name the company early; famous company names are the reference page's main hook.",
+  "Ask one clear question with one clean diagram; simple circuits, beams and bolts were the reference page's biggest posts (124K, 97.7K, 92.4K views in Jack's screenshot).",
+  "3-second countdown before the answer so people pause, guess and comment.",
+  "Explain while the diagram moves; one idea per line, casual voice with contractions.",
+  "End with 'Did you get it? Comment below!' and fade back to the first frame so it loops (rewatches count).",
+  "Keep 15 to 20 seconds; completion matters more than length.",
+  "Caption: first line = company + field + 'interview question' + the question, then a short answer, a comment and save prompt, and 3 to 5 niche hashtags.",
+  "Alternate hook types (twist vs company) so the learning loop can compare them; record each Reel's meta.json.",
+  "Mechanical and materials Reels use the formula style: the formula appears on screen and is worked through with numbers as the diagram animates (Jack, Dec 20)."
+ ],
+ "learned": {
+  "notes": [
+   "No interview Reel has numbers yet."
+  ]
+ },
+ "reels": []
+}

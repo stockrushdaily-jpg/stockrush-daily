@@ -1,0 +1,11 @@
+{
+ "field": "mechanical",
+ "company": "SpaceX",
+ "topic": "airplane windows",
+ "topic_kind": "intuition",
+ "hook_type": "company",
+ "length_s": 18.7,
+ "voice": "af_heart",
+ "countdown_s": 3,
+ "version": "v2"
+}

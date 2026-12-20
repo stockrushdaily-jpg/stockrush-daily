@@ -1,0 +1,7 @@
+SpaceX mechanical engineering interview question: does a pressure tank split along its length or around it? 🚀
+
+Hoop stress σh = pr/t. Axial stress σa = pr/2t, because the end force is carried by the whole ring of wall. Example: p = 0.4 MPa, r = 1.8 m, t = 4 mm gives σh = 180 MPa and σa = 90 MPa. Hoop stress is double, so it splits lengthwise, like a hot dog.
+
+Did you get it? Comment your answer 👇 Save this for your next interview.
+
+#mechanicalengineering #pressurevessel #engineeringstudent #spacex

@@ -1,0 +1,11 @@
+{
+ "field": "electrical",
+ "company": "Tesla",
+ "topic": "buck converter",
+ "topic_kind": "circuit",
+ "hook_type": "none",
+ "length_s": 22.4,
+ "voice": "am_puck",
+ "countdown_s": 0,
+ "version": "v1"
+}

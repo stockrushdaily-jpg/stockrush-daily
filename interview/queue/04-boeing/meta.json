@@ -1,0 +1,11 @@
+{
+ "field": "aerospace",
+ "company": "Boeing",
+ "topic": "how lift works",
+ "topic_kind": "intuition",
+ "hook_type": "company",
+ "length_s": 17.0,
+ "voice": "af_heart",
+ "countdown_s": 3,
+ "version": "v2"
+}
