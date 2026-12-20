@@ -1,0 +1,3 @@
+Original question written for this page (labeled "EV battery interview", no company claim, generic cell with no branding).
+Resistive heating P = I²R. With current doubled, (2I)²R = 4I²R, so 4× the heat (same internal resistance). Answer: C.
+46 × 80 mm is the size of the large "4680" cylindrical cell format. Rendered in Blender (Cycles, CPU) with original models; voice by Kokoro af_heart.

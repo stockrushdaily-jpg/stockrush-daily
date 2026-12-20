@@ -1,0 +1,11 @@
+EV battery interview question: you double the charging current into a cell. How much more heat does it make? 🔋
+
+A) The same heat
+B) 2× the heat
+C) 4× the heat
+D) 8× the heat
+
+Type A, B, C or D in the comments 👇 Send this to the engineer who thinks they'd get it.
+Follow @shearpoint.ai for one interview question a day.
+
+#electricvehicles #batterytech #electricalengineering #engineering #interviewprep
