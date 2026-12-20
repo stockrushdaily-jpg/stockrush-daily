@@ -1,0 +1,10 @@
+Robotics interview question: this robot keeps overshooting its target pose. Each joint runs τ = Kp·e + Kd·ė. Which change stops the wobble? 🤖
+
+A) Turn up Kp
+B) Turn up Kd
+C) Turn down Kd
+D) Add weight to the arm
+
+Drop your letter in the comments 👇 Follow @shearpoint.ai for a new engineering interview question every day.
+
+#robotics #controlsystems #mechanicalengineering #engineering #interviewprep

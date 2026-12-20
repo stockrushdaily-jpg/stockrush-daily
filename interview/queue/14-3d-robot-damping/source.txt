@@ -1,0 +1,5 @@
+Original question written for this page (labeled "Robotics interview", no company claim).
+Model: each joint is a PD-controlled second-order system, I·θ'' = Kp·e − Kd·θ'. Damping ratio ζ = Kd / (2√(Kp·I)).
+Raising Kd raises ζ (less overshoot). Raising Kp or adding inertia I lowers ζ (more overshoot); lowering Kd lowers ζ. Answer: B.
+On screen the arm follows an underdamped step response at ζ = 0.12, then ζ = 0.85 after the fix.
+Visuals are original (robot3d.py: numpy 3D + PIL + ffmpeg, stylized robot). Voice: Kokoro af_heart.
