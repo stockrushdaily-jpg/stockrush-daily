@@ -1,0 +1,30 @@
+name: Comments
+
+# list: print new comments (read only). reply: post the replies in comments/pending.json, once each.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "list or reply"
+        type: choice
+        options: [list, reply]
+        default: list
+
+permissions:
+  contents: write
+
+jobs:
+  comments:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: List comments
+        if: inputs.mode == 'list'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python3 comments/list.py
+      - name: Post replies
+        if: inputs.mode == 'reply'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: bash scripts/save_state.sh python3 comments/reply.py comments/pending.json state/state.json
