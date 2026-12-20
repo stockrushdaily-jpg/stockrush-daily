@@ -113,3 +113,37 @@ def earnings(day_from, day_to):
     if not k and not FIX: return {}
     j = _get(f"https://finnhub.io/api/v1/calendar/earnings?from={day_from}&to={day_to}&token={k}", fixture="finnhub_earnings.json")
     return {r["symbol"].upper(): (r.get("hour") or "") for r in ((j or {}).get("earningsCalendar") or []) if r.get("symbol")}
+
+# ---------- keyless: CNBC quote service (works from GitHub's runners; checked Dec 20, 2026) ----------
+CNBC = "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol"
+CNBC_INDEX = {"S&P 500": ".SPX", "Nasdaq": ".IXIC", "Dow": ".DJI"}
+def _num(s):
+    try: return float(str(s).replace(",", "").replace("%", "").replace("+", "").strip())
+    except Exception: return None
+
+def cnbc_quotes(symbols):
+    """{symbol: {"last", "prev", "pct", "date" (YYYY-MM-DD of the last regular trade), "ext": {"last","pct","type","time"} or None, "raw"}}."""
+    out = {}
+    for i in range(0, len(symbols), 40):
+        chunk = symbols[i:i + 40]
+        url = f"{CNBC}?" + urllib.parse.urlencode({"symbols": "|".join(chunk), "requestMethod": "itv", "noform": 1, "partnerId": 2,
+                                                  "fund": 1, "exthrs": 1, "output": "json", "events": 1})
+        j = _get(url, fixture=f"cnbc_{i // 40}.json")
+        qs = (((j or {}).get("FormattedQuoteResult") or {}).get("FormattedQuote")) or []
+        if isinstance(qs, dict): qs = [qs]
+        for q in qs:
+            s = q.get("symbol"); last, prev = _num(q.get("last")), _num(q.get("previous_day_closing"))
+            if not s or not last or not prev: continue
+            e = q.get("ExtendedMktQuote") or {}
+            ext = None
+            if _num(e.get("last")) and e.get("type") in ("POST_MKT", "PRE_MKT"):
+                ext = {"last": _num(e["last"]), "pct": _num(e.get("change_pct")), "type": e["type"], "time": e.get("last_time") or e.get("last_timedate") or ""}
+            out[s] = {"last": last, "prev": prev, "pct": _num(q.get("change_pct")), "date": str(q.get("last_time", ""))[:10], "ext": ext, "raw": q}
+    return out
+
+def google_price(t, exch):
+    """Second look for a regular close: Google Finance quote page (keyless). None if it can't be read."""
+    txt = _get(f"https://www.google.com/finance/quote/{t}:{exch}", fixture=f"google_{t}.html", raw=True) or ""
+    import re
+    m = re.search(r'class="YMlKec fxKbKc">\$?([0-9][0-9,]*\.?[0-9]*)<', txt) or re.search(r'data-last-price="([0-9.]+)"', txt)
+    return _num(m.group(1)) if m else None

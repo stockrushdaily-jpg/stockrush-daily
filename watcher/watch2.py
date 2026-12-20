@@ -29,12 +29,59 @@ def session(now):
     if 4 * 60 + 15 <= m < 9 * 60 + 30: return "pre"
     return None
 
+def session_keyless(now):
+    """CNBC quotes are live, so no 15-minute shift."""
+    n = now.astimezone(NY)
+    if n.weekday() >= 5: return None
+    m = n.hour * 60 + n.minute
+    if 16 * 60 + 5 <= m < 20 * 60: return "post"
+    if 4 * 60 <= m < 9 * 60 + 25: return "pre"
+    return None
+
+def _ext_moves_cnbc(tickers, sess):
+    want = "POST_MKT" if sess == "post" else "PRE_MKT"; out = {}
+    for t, x in D.cnbc_quotes(tickers).items():
+        e = x.get("ext")
+        if not e or e["type"] != want or not e["last"]: continue
+        base = x["last"]   # last regular-session close
+        out[t] = {"base": base, "price": e["last"], "pct": (e["last"] / base - 1) * 100, "time": e.get("time", ""), "raw": x["raw"]}
+    return out
+
+def run_keyless(now, sess, tickers, out, today):
+    """CNBC extended-hours quotes, read twice about 3 minutes apart; the move must be 8%+ in the same direction both times."""
+    import time as _t
+    first = _ext_moves_cnbc(tickers, sess)
+    big = {t: m for t, m in first.items() if abs(m["pct"]) >= MIN_PCT}
+    print(f"{sess}: {len(big)} move(s) of {MIN_PCT}%+ on first read: " + ", ".join(f"{t} {m['pct']:+.1f}%" for t, m in big.items()))
+    if not big: return
+    if not D.FIX: _t.sleep(int(os.environ.get("CONFIRM_WAIT_S", "180")))
+    second = _ext_moves_cnbc(list(big), sess); ok = []
+    for t, m in big.items():
+        s2 = second.get(t)
+        if s2 and abs(s2["pct"]) >= MIN_PCT and (s2["pct"] >= 0) == (m["pct"] >= 0): ok.append(dict(s2, ticker=t))
+        else: print(f"  {t}: didn't hold on the second read; skipped")
+    if not ok: print("No confirmed move."); return
+    c = max(ok, key=lambda c: abs(c["pct"]))
+    try: t_et = dt.datetime.strptime(c["time"][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=NY) if c["time"] else now.astimezone(NY)
+    except Exception: t_et = now.astimezone(NY)
+    raw = json.dumps(c["raw"]).lower()
+    earn = '"is_earnings": "true"' in raw or '"earnings_today": "true"' in raw   # set once CNBC's earnings field is confirmed
+    ep = {"type": "breaking", "ticker": c["ticker"], "session": "after hours" if sess == "post" else "pre-market",
+          "prev_close": round(c["base"], 2), "price": round(c["price"], 2), "pct": round(c["pct"], 2),
+          "time": t_et.strftime("%-I:%M %p ET"), "date": f"{t_et.strftime('%b')} {t_et.day}, {t_et.year}", "earnings": bool(earn),
+          "source": "CNBC extended-hours quote, read twice 3 minutes apart"}
+    json.dump(ep, open(os.path.join(out, "episode.json"), "w"), indent=1)
+    json.dump({"kind": "stock-breaking", "hook_style": "challenge", "ticker": c["ticker"]}, open(os.path.join(out, "meta.json"), "w"))
+    json.dump({"ticker": c["ticker"], "pct": round(c["pct"], 2), "price": c["price"], "session": sess,
+               "et_date": today, "at": now.isoformat(), "kind": "stock-breaking"}, open(os.path.join(out, "post.json"), "w"))
+    print(json.dumps(ep, indent=1))
+
 def main():
     now = dt.datetime.fromisoformat(os.environ["WATCH_NOW"]) if os.environ.get("WATCH_NOW") else dt.datetime.now(dt.timezone.utc)
     out = sys.argv[1] if len(sys.argv) > 1 else "out"; state_path = sys.argv[2] if len(sys.argv) > 2 else "state/state.json"
     os.makedirs(out, exist_ok=True)
-    if not D.have_keys() and not D.FIX: print("No Alpaca key yet; watcher does nothing."); return
-    sess = session(now) or ("post" if os.environ.get("WATCH_FORCE") else None)
+    keyless = not D.have_keys() or bool(os.environ.get("MD_KEYLESS"))
+    sess = (session_keyless(now) if keyless else session(now)) or ("post" if os.environ.get("WATCH_FORCE") else None)
     if not sess: print("Not after-hours or pre-market; nothing to do."); return
     state = json.load(open(state_path)) if os.path.exists(state_path) else {"posts": []}
     today = now.astimezone(NY).date().isoformat()
@@ -43,6 +90,7 @@ def main():
     recent = {p["ticker"] for p in state.get("posts", []) if now - dt.datetime.fromisoformat(p["at"]) < dt.timedelta(hours=18)}
     comp = json.load(open(os.path.join(HERE, "..", "stockstyle", "companies.json")))
     tickers = [t for t in comp if not t.startswith("_") and t not in recent]
+    if keyless: return run_keyless(now, sess, tickers, out, today)
     moves = D.ext_moves(tickers, now); cands = []
     for t, m in moves.items():
         if now.timestamp() - m["time"] > 45 * 60: continue           # latest bar must be recent

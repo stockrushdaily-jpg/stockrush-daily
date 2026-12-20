@@ -13,12 +13,61 @@ import stockdata as D
 
 def pct(a, b): return (b / a - 1) * 100
 
+def main_keyless(out, now, comp, tickers):
+    """No keys: CNBC's quote service for index and stock closes. A stock goes in only if CNBC's own change matches
+    last vs previous close, and Google Finance (when readable) agrees on the close within 0.2%."""
+    q = D.cnbc_quotes(list(D.CNBC_INDEX.values()) + tickers)
+    idx = []
+    for name, sym in D.CNBC_INDEX.items():
+        x = q.get(sym)
+        if not x: print(f"No CNBC quote for {name}; no recap."); return
+        if abs(pct(x["prev"], x["last"]) - x["pct"]) > 0.03: print(f"{name}: change doesn't add up; no recap."); return
+        idx.append({"name": name, "close": x["last"], "pct": round(pct(x["prev"], x["last"]), 2), "date": x["date"]})
+    sess = idx[0]["date"]
+    if not sess or any(i["date"] != sess for i in idx): print("Index dates differ; no recap."); return
+    nyd = now.astimezone(D.NY)
+    if nyd.weekday() < 5 and (nyd.hour, nyd.minute) < (16, 10) and sess == nyd.date().isoformat():
+        print("Today's session isn't closed yet; no recap."); return
+    movers = []
+    for t in tickers:
+        x = q.get(t)
+        if not x or x["date"] != sess: continue
+        p = pct(x["prev"], x["last"])
+        if abs(p) < 1.0 or abs(p - x["pct"]) > 0.03: continue
+        movers.append({"ticker": t, "pct": round(p, 2), "close": x["last"]})
+    movers.sort(key=lambda m: -abs(m["pct"])); checked = []
+    exch = {"TSM": "NYSE", "BA": "NYSE", "ORCL": "NYSE", "CRM": "NYSE", "UBER": "NYSE", "SHOP": "NYSE", "SNOW": "NYSE", "PLTR": "NASDAQ",
+            "LMT": "NYSE", "RTX": "NYSE", "GE": "NYSE", "ANET": "NYSE", "DELL": "NYSE", "ARM": "NASDAQ", "RKLB": "NASDAQ"}
+    for m in movers[:8]:
+        g = D.google_price(m["ticker"], exch.get(m["ticker"], "NASDAQ"))
+        if g is not None and abs(g / m["close"] - 1) > 0.002:
+            print(f"  {m['ticker']}: CNBC {m['close']} vs Google {g}; left out"); continue
+        m["google"] = g; checked.append(m)
+    ups = [m for m in checked if m["pct"] > 0][:2]; downs = [m for m in checked if m["pct"] < 0][:2]
+    pick = sorted(ups, key=lambda m: -m["pct"]) + sorted(downs, key=lambda m: m["pct"])
+    if not pick: print("No tech stock moved 1% or more; no recap."); return
+    return finish(out, sess, [{k: v for k, v in i.items() if k != "date"} for i in idx], pick,
+                  "Index and stock closes: CNBC quotes" + ("; checked against Google Finance" if any(m.get("google") for m in pick) else ""), None)
+
+def finish(out, sess, indexes, pick, source, sp_rows):
+    for m in pick: m.pop("google", None)
+    nas = next(i for i in indexes if i["name"] == "Nasdaq")
+    opp = [m for m in pick if (m["pct"] >= 0) != (nas["pct"] >= 0) and abs(m["pct"]) >= 3]
+    d = dt.date.fromisoformat(sess)
+    ep = {"type": "recap", "day": d.strftime("%A"), "date": f"{d.strftime('%b')} {d.day}, {d.year}", "indexes": indexes,
+          "movers": pick, "focus": max(pick, key=lambda m: abs(m["pct"]))["ticker"], "source": source + f"; session {sess}."}
+    if opp: ep["hook_stock"] = max(opp, key=lambda m: abs(m["pct"]))
+    if sp_rows and d.weekday() == 4 and len(sp_rows) >= 6 and sp_rows[-1][0] == sess:
+        ep["week"] = {"name": "S&P 500", "pct": round(pct(sp_rows[-6][1], sp_rows[-1][1]), 2)}
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    json.dump(ep, open(out, "w"), indent=1); print(json.dumps(ep, indent=1)); return ep
+
 def main(out):
-    if not D.have_keys() and not D.FIX:
-        print("No Alpaca key (ALPACA_KEY_ID / ALPACA_SECRET_KEY); no recap today."); return
     now = dt.datetime.fromisoformat(os.environ["MD_NOW"]) if os.environ.get("MD_NOW") else dt.datetime.now(dt.timezone.utc)
     comp = json.load(open(os.path.join(HERE, "..", "stockstyle", "companies.json")))
     tickers = [t for t in comp if not t.startswith("_")]
+    if not D.have_keys() or os.environ.get("MD_KEYLESS"):
+        return main_keyless(out, now, comp, tickers)
     funds = {"S&P 500": "SPY", "Nasdaq": "QQQ", "Dow": "DIA"}
     daily = D.daily_closes(tickers + list(funds.values()), now)
     spy = daily.get("SPY") or []

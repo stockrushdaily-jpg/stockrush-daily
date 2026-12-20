@@ -1,6 +1,7 @@
 name: Data source check
 
-# Manual only. Prints which keyless price sources answer from GitHub's runners. Posts nothing.
+# Manual only. Checks the keyless price sources from GitHub's runners and builds a recap and a breaking
+# Reel from them as downloadable files (artifact "stock-test"). Posts nothing.
 on:
   workflow_dispatch:
 
@@ -12,4 +13,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/data_probe.py
+      - name: Which sources answer
+        run: python3 scripts/data_probe.py
+      - name: Raw CNBC fields for one stock
+        run: |
+          curl -s "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=MU&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1" | python3 -m json.tool | head -120
+      - name: Recap episode (keyless)
+        run: MD_KEYLESS=1 python3 marketdata/recap_episode.py out/recap/episode.json
+      - name: Breaking episode (keyless, test threshold 0.2%)
+        run: MD_KEYLESS=1 WATCH_FORCE=1 CONFIRM_WAIT_S=20 BREAKING_MIN_PCT=0.2 python3 watcher/watch2.py out/breaking out/breaking/state.json
+      - uses: actions/cache@v4
+        with:
+          path: pipeline/models
+          key: kokoro-v1.0
+      - name: Render both Reels
+        run: |
+          source stockstyle/setup.sh
+          [ -f out/recap/episode.json ] && python3 stockstyle/stock_auto.py out/recap/episode.json out/recap
+          [ -f out/breaking/episode.json ] && python3 stockstyle/stock_auto.py out/breaking/episode.json out/breaking
+          ls -la out/recap out/breaking
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stock-test
+          path: out
