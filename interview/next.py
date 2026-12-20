@@ -13,6 +13,6 @@ todo = [n for n in sorted(os.listdir(q)) if os.path.isfile(os.path.join(q, n, "v
 if not todo: print("All interview Reels posted.", file=sys.stderr); sys.exit(0)
 if now < START: print(f"Waiting until {START:%H:%M} UTC.", file=sys.stderr); sys.exit(0)
 last = state.get("interview_last")
-if last and now - dt.datetime.fromisoformat(last) < dt.timedelta(minutes=GAP):
+if last and now - dt.datetime.fromisoformat(last) < dt.timedelta(minutes=GAP) and not os.environ.get("FORCE"):
     print(f"Last interview post at {last}; waiting {GAP} min.", file=sys.stderr); sys.exit(0)
 print(os.path.join(q, todo[0]))
