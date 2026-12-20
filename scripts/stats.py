@@ -14,6 +14,8 @@ print("ACCOUNT", json.dumps(acct))
 media = get(f"{IG}/media", fields="id,timestamp,caption,media_product_type,like_count,comments_count,permalink", limit=50).get("data", [])
 for m in media:
     ins = get(f"{m['id']}/insights", metric="views,reach,saved,shares,total_interactions,ig_reels_avg_watch_time,ig_reels_video_view_total_time")
+    cm = get(f"{m['id']}/comments", fields="id,timestamp", limit=50)
+    ncm = len(cm.get("data", [])) if "data" in cm else ("comments error: " + str(cm.get("error", ""))[:120])
     vals = {d["name"]: d["values"][0]["value"] for d in ins.get("data", [])} if "data" in ins else ins
     print("POST", json.dumps({"time": m["timestamp"], "first_line": (m.get("caption") or "").split("\n")[0][:70],
-                              "likes": m.get("like_count"), "comments": m.get("comments_count"), "link": m.get("permalink"), **vals}))
+                              "likes": m.get("like_count"), "comments": m.get("comments_count"), "link": m.get("permalink"), "comments_read": ncm, **vals}))
