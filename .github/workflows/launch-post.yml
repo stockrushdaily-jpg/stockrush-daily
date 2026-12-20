@@ -22,7 +22,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  LAUNCH_GAP_MIN: "60"
+  LAUNCH_GAP_MIN: "50"
 
 jobs:
   pick:
