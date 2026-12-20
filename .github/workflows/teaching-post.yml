@@ -31,6 +31,7 @@ jobs:
       folder: ${{ steps.next.outputs.folder }}
       file: ${{ steps.next.outputs.file }}
       slot: ${{ steps.next.outputs.slot }}
+      cover: ${{ steps.next.outputs.cover }}
     steps:
       - uses: actions/checkout@v4
       - name: Pick the lesson
@@ -53,6 +54,7 @@ jobs:
             echo "Lesson: $F ($SLOT)" >> "$GITHUB_STEP_SUMMARY"
             FILE="lesson-${GITHUB_RUN_ID}.mp4"; echo "file=$FILE" >> "$GITHUB_OUTPUT"
             mkdir -p site && cp "$F/video.mp4" "site/$FILE"
+            if [ -f "$F/cover.jpg" ]; then cp "$F/cover.jpg" "site/cover-${GITHUB_RUN_ID}.jpg"; echo "cover=yes" >> "$GITHUB_OUTPUT"; fi
           fi
       - uses: actions/upload-pages-artifact@v3
         if: steps.next.outputs.folder != '' && !inputs.dry_run
@@ -90,7 +92,10 @@ jobs:
         id: post
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-        run: python3 post_reel.py --video-url "$VIDEO_URL" --caption-file "${{ needs.pick.outputs.folder }}/caption.txt"
+        run: |
+          ARGS=(--video-url "$VIDEO_URL" --caption-file "${{ needs.pick.outputs.folder }}/caption.txt")
+          if [ "${{ needs.pick.outputs.cover }}" = "yes" ]; then ARGS+=(--cover-url "${{ needs.publish-video.outputs.page_url }}cover-${{ github.run_id }}.jpg"); fi
+          python3 post_reel.py "${ARGS[@]}"
       - name: Also post to Facebook
         continue-on-error: true
         env:
