@@ -1,1 +1,6 @@
-[]
+[
+ {
+  "comment_id": "17920556487491328",
+  "reply": "Great question! In continuous mode the duty cycle only sets the voltage ratio, D = Vout/Vin, from volt-second balance on the inductor. More power just means more load current, so the whole inductor current shifts up while the ripple stays the same: ΔI = (Vin − Vout)·D/(L·f). The extra energy comes from that higher current, not a longer on-time. In a real converter D creeps up a little with load to cover resistive losses, and in discontinuous mode it does depend on load."
+ }
+]
