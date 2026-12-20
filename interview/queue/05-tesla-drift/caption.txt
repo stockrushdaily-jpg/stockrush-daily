@@ -1,0 +1,7 @@
+Tesla electrical engineering interview question: how fast do electrons move in a wire? ⚡
+
+Slower than a snail. In a 1 mm² copper wire carrying 1 A, electrons drift about 0.07 mm/s (v = I / nAq). The light still turns on instantly because the electric field, the push, travels down the wire at close to light speed.
+
+Did you get it? Comment your answer 👇 Save this for your next interview.
+
+#electricalengineering #physics #engineeringstudent #tesla

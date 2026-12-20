@@ -1,0 +1,7 @@
+Amazon coding interview question (LeetCode-style): how many islands are in this grid? 🏝️
+
+Scan every cell. When you hit unvisited land, count one island and flood-fill it with DFS or BFS so it's never counted again. Answer: 5. Every cell is visited once, so it's O(rows × cols) time.
+
+Did you get 5? Drop your solution in the comments 👇 Save this for your next interview.
+
+#leetcode #codinginterview #softwareengineer #dsa
