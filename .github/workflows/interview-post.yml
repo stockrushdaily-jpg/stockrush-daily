@@ -110,6 +110,13 @@ jobs:
           ARGS=(--video-url "$VIDEO_URL" --caption-file "${{ needs.pick.outputs.folder }}/caption.txt")
           [ -n "${COVER_URL:-}" ] && ARGS+=(--cover-url "$COVER_URL")
           python3 post_reel.py "${ARGS[@]}"
+      - name: Also post to Facebook
+        continue-on-error: true
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python3 post_facebook.py --video-url "$VIDEO_URL" --caption-file "${{ needs.pick.outputs.folder }}/caption.txt"
       - name: Mark it as posted
         run: |
           F='${{ needs.pick.outputs.folder }}'
