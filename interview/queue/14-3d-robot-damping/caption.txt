@@ -5,6 +5,7 @@ B) Turn up Kd
 C) Turn down Kd
 D) Add weight to the arm
 
-Drop your letter in the comments 👇 Follow @shearpoint.ai for a new engineering interview question every day.
+Drop your letter in the comments 👇 Send this to the engineer who thinks they'd get it.
+Follow @shearpoint.ai for a new engineering interview question every day.
 
 #robotics #controlsystems #mechanicalengineering #engineering #interviewprep

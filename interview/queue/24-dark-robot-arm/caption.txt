@@ -4,6 +4,7 @@ Torque τ = m·g·L·cos θ (arm's own weight ignored). Straight out: 5 × 9.81 
 
 Did you get it? Comment your answer 👇 Save this for your next interview.
 
+Send this to the engineer who thinks they'd get it.
 Follow @shearpoint.ai for a new engineering interview question every day.
 
 #robotics #mechanicalengineering #physics #engineering #interviewprep

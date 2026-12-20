@@ -4,6 +4,7 @@ Scan every cell. When you hit unvisited land, count one island and flood-fill it
 
 Did you get 5? Drop your solution in the comments 👇 Save this for your next interview.
 
+Send this to the engineer who thinks they'd get it.
 Follow @shearpoint.ai for a new engineering interview question every day.
 
 #leetcode #codinginterview #softwareengineer #dsa #amazon
