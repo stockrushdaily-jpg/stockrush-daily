@@ -1,0 +1,3 @@
+Tesla-style: an original question written for this page, not a reported Tesla interview question.
+Physics: 108 km/h = 30 m/s. Reaction distance = 30 × 0.1 = 3 m. Braking distance = v²/2a = 900/16 = 56.25 m. Total = 59.25 m, so it stops 0.75 m short of the 60 m gap. Answer: B.
+Visuals are original (tesla3d.py: numpy 3D projection + PIL + ffmpeg). Voice: Kokoro af_heart.

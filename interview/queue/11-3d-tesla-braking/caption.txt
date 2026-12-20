@@ -1,0 +1,10 @@
+Tesla-style interview question: your car is doing 108 km/h and there's a stopped car 60 m ahead. Autopilot reacts in 0.1 s, then brakes at 8 m/s². Does it stop in time? 🚗
+
+A) Crashes at about 10 km/h
+B) Stops about 0.75 m short
+C) Stops about 10 m short
+D) Needs about 120 m
+
+Drop your letter in the comments 👇 Follow @shearpoint.ai for a new engineering interview question every day.
+
+#tesla #selfdrivingcars #engineering #physics #interviewprep
