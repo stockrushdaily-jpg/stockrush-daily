@@ -1,0 +1,11 @@
+{
+ "field": "iq",
+ "topic": "shell game",
+ "topic_kind": "puzzle",
+ "hook_type": "challenge",
+ "company": "IQ test",
+ "length_s": 21.2,
+ "voice": "af_heart",
+ "countdown_s": 10,
+ "version": "v2"
+}
