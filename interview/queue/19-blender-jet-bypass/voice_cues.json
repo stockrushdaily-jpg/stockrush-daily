@@ -1,0 +1,40 @@
+{
+ "cues": [
+  {
+   "t": 0.25,
+   "text": "You're the engineer. Most of the air in this jet engine never gets burned.",
+   "len": 93304
+  },
+  {
+   "t": 4.437666666666666,
+   "text": "Fan, compressor, combustor, turbine.",
+   "len": 52156
+  },
+  {
+   "t": 7.0376666666666665,
+   "text": "Blue air goes around the core. Orange goes through it.",
+   "len": 70493
+  },
+  {
+   "t": 10.274875000000002,
+   "text": "Bypass ratio is ten to one. What share goes through the core?",
+   "len": 83563
+  },
+  {
+   "t": 14.056666666666668,
+   "text": "Which one?",
+   "len": 14799
+  },
+  {
+   "t": 15.273291666666667,
+   "text": "Five seconds.",
+   "len": 20460
+  },
+  {
+   "t": 20.223291666666668,
+   "text": "It's B, about nine percent. That's one part in eleven, not ten. Follow for one interview question a day.",
+   "len": 153750
+  }
+ ],
+ "dur": 27.52954166666667
+}

@@ -1,0 +1,3 @@
+Original question written for this page (labeled "Aerospace interview", no company claim, plain unbranded booster).
+If the lowest thrust is more than the booster's weight, thrust-to-weight is above 1 and it can't hover. So it waits and lights the engine late enough that the deceleration brings its speed to zero exactly at the pad (often called a hoverslam or suicide burn). Answer: B.
+Rendered in Blender (Cycles, CPU) with original models.
