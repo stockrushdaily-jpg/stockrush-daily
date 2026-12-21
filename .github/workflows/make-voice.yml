@@ -1,0 +1,26 @@
+name: Make voice
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: request file name in voice/requests (without .json)
+        required: true
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Speak the lines with Gemini (Aoede)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 voice/gen_voice.py "${{ inputs.name }}"
+      - name: Save clips to the voice-out branch
+        run: |
+          git config user.name "voice-bot"; git config user.email "actions@users.noreply.github.com"
+          mkdir -p /tmp/out && cp voice/out/*.wav /tmp/out/
+          git fetch origin voice-out || true
+          if git rev-parse --verify origin/voice-out >/dev/null 2>&1; then git checkout -B voice-out origin/voice-out; else git checkout --orphan voice-out; git rm -rqf .; fi
+          mkdir -p out && cp /tmp/out/*.wav out/ && git add out && git commit -qm "voice clips for ${{ inputs.name }}" || true
+          git push -q origin voice-out
