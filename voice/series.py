@@ -3,8 +3,8 @@ Part 1 asks and ends with "Comment your letter. The answer's in the next Reel." 
 Part 2 opens with "Here's the answer to yesterday's question." and shows the reveal.
 A folder is split when it has series.json, its voice is done (or it has no voice pack), and both fixed lines exist in voice/out.
 The two parts become <folder>-p1 and <folder>-p2 (posted in that order) and the original folder is removed."""
-import glob, hashlib, json, os
-POSTED = set(os.environ.get("POSTED", "").split(",")), shutil, subprocess, tempfile
+import glob, hashlib, json, os, shutil, subprocess, tempfile
+POSTED = set(os.environ.get("POSTED", "").split(","))
 import numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
 SR = 24000; W, H = 1080, 1920
