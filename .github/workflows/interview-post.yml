@@ -25,7 +25,7 @@ concurrency:
 
 env:
   INTERVIEW_MODE: "auto"
-  INTERVIEW_SLOT_FROM: "2026-12-21T05:00:00+00:00"
+  INTERVIEW_SLOT_FROM: "2026-12-21T03:00:00+00:00"
   INTERVIEW_SLOTS: "interview_am interview_mid interview_pm"
   SLOT_WINDOW_MIN: "90"
   INTERVIEW_GAP_MIN: "110"
@@ -59,7 +59,7 @@ jobs:
             done
             [ -z "$SLOT" ] && exit 0
             echo "slot=$SLOT" >> "$GITHUB_OUTPUT"
-            export INTERVIEW_GAP_MIN=0
+            export INTERVIEW_GAP_MIN=180  # never two Reels within 3 hours
           fi
           F=$(python3 interview/next.py state/state.json)
           echo "folder=$F" >> "$GITHUB_OUTPUT"
