@@ -1,0 +1,8 @@
+Interview question: why do engineers tighten bolts in a star pattern instead of going around in a circle? 🔩
+
+Go round in order and the first side clamps down while the far side lifts, so the flange closes crooked and the gasket leaks. Tighten one bolt, then the one across from it, in stages, and the clamping load spreads evenly so the gasket seals all the way round. Same reason for your car's wheel nuts.
+
+Did you know this one? Comment 🔩 if you did, and save it for later.
+Follow @shearpoint.ai and like for daily interview questions.
+
+#mechanicalengineering #engineering #automotive #maintenance #interviewquestion

@@ -1,0 +1,30 @@
+{
+ "cues": [
+  {
+   "t": 0.25,
+   "text": "Don't tighten bolts in a circle. Here's why.",
+   "len": 57982
+  },
+  {
+   "t": 3.25,
+   "text": "Go round in order, and the first side clamps down while the far side lifts. The joint goes on crooked.",
+   "len": 138004
+  },
+  {
+   "t": 9.250166666666667,
+   "text": "So engineers use a star pattern. Tighten one, then the one across from it.",
+   "len": 103523
+  },
+  {
+   "t": 13.850166666666667,
+   "text": "The load spreads evenly, so the gasket seals all the way round.",
+   "len": 86055
+  },
+  {
+   "t": 17.685791666666667,
+   "text": "Same trick on your car's wheel nuts. Follow and like for daily interview questions.",
+   "len": 111771
+  }
+ ],
+ "dur": 23.092916666666667
+}

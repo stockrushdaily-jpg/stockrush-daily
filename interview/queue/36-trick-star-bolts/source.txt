@@ -1,0 +1,1 @@
+Original explainer written for this page (no company claim). Cross (star) tightening patterns for bolted flanges and wheel nuts spread clamping load evenly; flange assembly guidance (for example ASME PCC-1) uses cross patterns tightened in several passes.
