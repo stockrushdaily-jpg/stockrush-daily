@@ -7,7 +7,7 @@ import glob, hashlib, json, os, shutil, subprocess, tempfile
 import numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
 SR = 24000; W, H = 1080, 1920
-L1 = "Comment your letter. The answer's in the next Reel."; L2 = "Here's the answer to yesterday's question."
+L1 = "Comment your letter. The answer's in the next Reel. Follow and like for daily interview questions."; L2 = "Here's the answer to yesterday's question."
 def clip(t): return f"voice/out/{hashlib.sha1(t.strip().encode()).hexdigest()[:16]}.wav"
 def trim(s):
     idx = np.where(np.abs(s) > 0.01)[0]; return s[max(idx[0] - 120, 0): idx[-1] + 1200] if len(idx) else s
@@ -36,8 +36,8 @@ for sj in sorted(glob.glob("interview/queue/*/series.json")):
     v = f"{F}/video.mp4"; cd1, rv, dur = S["cd1"], S["reveal"], S["dur"]
     with tempfile.TemporaryDirectory() as td:
         # part 1: question up to the end of the countdown, then a held frame asking for comments
-        _, ln = voiced(bed, 1.0, 4.2, L1); hold = max(3.4, ln + 0.9); b_aud, _ = voiced(bed, 1.0, hold, L1)
-        sf.write(f"{td}/b.wav", b_aud, SR); card(["Comment your letter", "Answer in the next Reel"], 0, f"{td}/c1.png")
+        _, ln = voiced(bed, 1.0, 4.2, L1); hold = max(3.4, ln + 0.7); b_aud, _ = voiced(bed, 1.0, hold, L1)
+        sf.write(f"{td}/b.wav", b_aud, SR); card(["Comment your letter", "Answer in the next Reel", "Follow + like for daily questions"], 0, f"{td}/c1.png")
         run("-ss", f"{cd1 - 0.05:.3f}", "-i", v, "-frames:v", "1", f"{td}/f.png")
         if S.get("hook"):
             card(S["hook"], 1, f"{td}/h.png", y=700, shade=120)

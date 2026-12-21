@@ -1,0 +1,11 @@
+Aerospace interview question: a modern turbofan has a bypass ratio of 10 : 1. What share of the air actually goes through the core? ✈️
+
+A) 10%
+B) About 9%
+C) 50%
+D) 90%
+
+Type A, B, C or D in the comments 👇 Send this to the engineer who thinks they'd get it.
+Follow @shearpoint.ai and like for daily interview questions.
+
+#aerospaceengineering #jetengine #aviation #engineering #interviewprep

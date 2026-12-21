@@ -1,6 +1,0 @@
-Drone controls interview: a 2 kg drone tilts 30° to fly forward. How much thrust does it need to stay level? 🚁
-
-Work it out before the answer shows, then comment your number 👇
-Follow @shearpoint.ai for one interview question a day.
-
-#robotics #drones #controlsystems #engineering #interviewquestion

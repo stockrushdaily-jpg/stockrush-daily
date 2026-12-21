@@ -1,0 +1,30 @@
+{
+ "cues": [
+  {
+   "t": 0.25,
+   "text": "You're in an F1-style interview. This engine revs to fifteen thousand RPM.",
+   "len": 118057
+  },
+  {
+   "t": 5.469041666666667,
+   "text": "Each piston goes up and down once per turn of the crank.",
+   "len": 69288
+  },
+  {
+   "t": 9.469041666666667,
+   "text": "So how many times a second is that?",
+   "len": 41632
+  },
+  {
+   "t": 11.803708333333335,
+   "text": "Five seconds.",
+   "len": 20460
+  },
+  {
+   "t": 16.753708333333336,
+   "text": "It's C, two hundred fifty. Fifteen thousand a minute, divided by sixty. Follow and like for daily interview questions.",
+   "len": 167610
+  }
+ ],
+ "dur": 24.637458333333335
+}

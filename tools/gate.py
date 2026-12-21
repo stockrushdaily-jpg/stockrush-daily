@@ -27,9 +27,9 @@ for F in folders:
     if not hook: fails.append("no hook line")
     elif len(hook.split()) > 8: fails.append(f"hook {len(hook.split())} words (max 8)")
     if not m.get("hook_style"): fails.append("no hook_style in meta")
-    if "iq" not in kind and "dark" not in F and not re.search(r"\bA\)", cap): fails.append("caption has no A-D")
+    if "iq" not in kind and "dark" not in F and "flat" not in F and not re.search(r"\bA\)", cap): fails.append("caption has no A-D")
     if "comment" not in cap.lower(): fails.append("caption has no comment prompt")
-    if "follow @shearpoint.ai" not in cap.lower() and not s: fails.append("caption has no follow line")
+    if "like for daily interview questions" not in cap.lower() and not s: fails.append("caption has no follow + like line")
     ans = re.search(r"Answer: ([A-D])", open(f"{F}/source.txt").read()) if os.path.exists(f"{F}/source.txt") else None
     if ans and hook and re.search(rf"\b{ans.group(1)}\b", hook): fails.append("hook gives the answer letter")
     print(("PASS " if not fails else "FAIL ") + os.path.basename(F) + ("" if not fails else ": " + "; ".join(fails))); bad += bool(fails)
