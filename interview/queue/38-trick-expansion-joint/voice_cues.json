@@ -1,0 +1,30 @@
+{
+ "cues": [
+  {
+   "t": 0.25,
+   "text": "Don't build a bridge without a gap. Here's why.",
+   "len": 59318
+  },
+  {
+   "t": 3.25,
+   "text": "On a hot day, a hundred meters of steel deck grows about four centimeters.",
+   "len": 96136
+  },
+  {
+   "t": 7.65,
+   "text": "With nowhere to go, it shoves on the ends and buckles.",
+   "len": 71121
+  },
+  {
+   "t": 11.25,
+   "text": "So engineers leave an expansion joint. These teeth slide apart in winter and together in summer.",
+   "len": 136976
+  },
+  {
+   "t": 17.207333333333334,
+   "text": "That's the clunk your car makes on a bridge. Follow and like for daily interview questions.",
+   "len": 113534
+  }
+ ],
+ "dur": 22.687916666666666
+}

@@ -1,0 +1,8 @@
+Interview question: why do bridges have metal teeth across the road? 🌉
+
+Steel grows about 12 millionths of its length per °C, so a 100 m steel deck grows about 4 cm on a day 35 °C hotter. With nowhere to go it pushes on the ends and can buckle. A finger expansion joint lets the deck slide: the teeth open in winter and close in summer. That's the clunk your car makes crossing it.
+
+Did you know this one? Comment 🌉 if you did, and send it to a civil engineer.
+Follow @shearpoint.ai and like for daily interview questions.
+
+#civilengineering #engineering #bridges #structuralengineering #interviewquestion

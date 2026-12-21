@@ -1,0 +1,1 @@
+Original explainer written for this page (no company claim). Steel's thermal expansion coefficient is about 12 × 10⁻⁶ per °C: 100 m × 12e-6 × 35 °C ≈ 4.2 cm. Expansion joints (finger/tooth joints are a common type) let bridge decks expand and contract.
