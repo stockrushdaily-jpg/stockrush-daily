@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q numpy soundfile
+      - run: pip install -q numpy soundfile pillow
       - name: Speak the lines with Gemini (Aoede)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -42,5 +42,6 @@ jobs:
         if: always()
         run: |
           python3 voice/remix.py
+          python3 voice/series.py
           git add interview/queue
           if ! git diff --cached --quiet; then git commit -qm "Aoede voice for queued Reels"; git pull -q --rebase origin main; git push -q origin HEAD:main; fi
