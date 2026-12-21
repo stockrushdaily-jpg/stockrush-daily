@@ -1,32 +1,46 @@
 name: Make voice
 on:
+  schedule:
+    - cron: "20 8 * * *"     # just after Gemini's free daily limit resets (midnight Pacific)
   workflow_dispatch:
     inputs:
       name:
-        description: request file name in voice/requests (without .json)
-        required: true
+        description: request file name in voice/requests (without .json), or --all
+        required: false
+        default: --all
       model:
         description: Gemini TTS model
         required: false
         default: gemini-2.5-flash-preview-tts
 permissions:
   contents: write
+concurrency: voice
 jobs:
   voice:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: pip install -q numpy soundfile
       - name: Speak the lines with Gemini (Aoede)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TTS_MODEL: ${{ inputs.model }}
-        run: python3 voice/gen_voice.py "${{ inputs.name }}"
+        run: python3 voice/gen_voice.py "${{ inputs.name || '--all' }}"
       - name: Save clips to the voice-out branch
         if: always()
         run: |
           git config user.name "voice-bot"; git config user.email "actions@users.noreply.github.com"
           mkdir -p /tmp/out && cp voice/out/*.wav /tmp/out/ 2>/dev/null || { echo no clips; exit 0; }
-          git fetch origin voice-out || true
-          if git rev-parse --verify origin/voice-out >/dev/null 2>&1; then git checkout -B voice-out origin/voice-out; else git checkout --orphan voice-out; git rm -rqf .; fi
-          mkdir -p out && cp /tmp/out/*.wav out/ && git add out && git commit -qm "voice clips for ${{ inputs.name }}" || true
+          git stash -u -q || true
+          git fetch -q origin voice-out || true
+          if git rev-parse --verify FETCH_HEAD >/dev/null 2>&1 && git ls-remote --exit-code origin voice-out >/dev/null; then git checkout -q -B voice-out FETCH_HEAD; else git checkout -q --orphan voice-out; git rm -rqf . || true; fi
+          mkdir -p out && cp /tmp/out/*.wav out/ && git add out && git commit -qm "voice clips" || true
           git push -q origin voice-out
+          git checkout -q main && git stash pop -q || true
+          mkdir -p voice/out && cp /tmp/out/*.wav voice/out/
+      - name: Put the new voice into queued Reels
+        if: always()
+        run: |
+          python3 voice/remix.py
+          git add interview/queue
+          if ! git diff --cached --quiet; then git commit -qm "Aoede voice for queued Reels"; git pull -q --rebase origin main; git push -q origin HEAD:main; fi
