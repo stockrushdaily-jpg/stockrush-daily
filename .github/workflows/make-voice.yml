@@ -46,6 +46,8 @@ jobs:
       - name: Put the new voice into queued Reels
         if: always()
         run: |
+          export POSTED=$(git fetch -q origin watcher-state && git show FETCH_HEAD:state.json | python3 -c "import json,sys; print(','.join(json.load(sys.stdin).get('interview', [])))")
+          echo "posted: $POSTED"
           python3 voice/remix.py
           python3 voice/series.py
           git add interview/queue

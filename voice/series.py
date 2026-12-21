@@ -3,7 +3,8 @@ Part 1 asks and ends with "Comment your letter. The answer's in the next Reel." 
 Part 2 opens with "Here's the answer to yesterday's question." and shows the reveal.
 A folder is split when it has series.json, its voice is done (or it has no voice pack), and both fixed lines exist in voice/out.
 The two parts become <folder>-p1 and <folder>-p2 (posted in that order) and the original folder is removed."""
-import glob, hashlib, json, os, shutil, subprocess, tempfile
+import glob, hashlib, json, os
+POSTED = set(os.environ.get("POSTED", "").split(",")), shutil, subprocess, tempfile
 import numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
 SR = 24000; W, H = 1080, 1920
@@ -30,6 +31,7 @@ def voiced(bed, t0, n_s, line, at=0.25, gain=0.6):
 made = 0
 for sj in sorted(glob.glob("interview/queue/*/series.json")):
     F = os.path.dirname(sj); S = json.load(open(sj))
+    if os.path.basename(F) in POSTED: continue
     if os.path.exists(f"{F}/voice_cues.json") and not os.path.exists(f"{F}/voice.done"): print("waiting on voice:", F); continue
     if not (os.path.exists(clip(L1)) and os.path.exists(clip(L2))): print("waiting on series lines"); break
     bed = sf.read(f"{F}/bed.wav", dtype="float32")[0] if os.path.exists(f"{F}/bed.wav") else np.zeros(SR * 60, np.float32)

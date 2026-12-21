@@ -2,7 +2,8 @@
 A folder is ready when it has voice_cues.json + bed.wav and every line's clip exists in voice/out.
 Each clip is stretched to the old line's length, run through the same voice polish, laid over the
 music/effects bed, loudness-normalised and muxed back into video.mp4 (video stream untouched)."""
-import glob, hashlib, json, os, subprocess, sys, tempfile
+import glob, hashlib, json, os
+POSTED = set(os.environ.get("POSTED", "").split(",")), subprocess, sys, tempfile
 import numpy as np, soundfile as sf
 SR = 24000
 def clip(t): return f"voice/out/{hashlib.sha1(t.strip().encode()).hexdigest()[:16]}.wav"
@@ -25,7 +26,7 @@ def fit(s, n, td):
 done = 0
 for d in sorted(glob.glob("interview/queue/*/voice_cues.json")):
     F = os.path.dirname(d)
-    if os.path.exists(f"{F}/voice.done"): continue
+    if os.path.basename(F) in POSTED or os.path.exists(f"{F}/voice.done"): continue
     cues = json.load(open(d))
     if not all(os.path.exists(clip(c["text"])) for c in cues["cues"]): print("waiting on clips:", F); continue
     with tempfile.TemporaryDirectory() as td:
