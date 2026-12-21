@@ -8,6 +8,10 @@ on:
         description: request file name in voice/requests (without .json), or --all
         required: false
         default: --all
+      max:
+        description: most Gemini requests to use
+        required: false
+        default: "10"
       model:
         description: Gemini TTS model
         required: false
@@ -20,11 +24,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q numpy soundfile pillow
+      - run: sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy soundfile pillow
       - name: Speak the lines with Gemini (Aoede)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TTS_MODEL: ${{ inputs.model }}
+          TTS_MAX: ${{ inputs.max || '10' }}
         run: python3 voice/gen_voice.py "${{ inputs.name || '--all' }}"
       - name: Save clips to the voice-out branch
         if: always()

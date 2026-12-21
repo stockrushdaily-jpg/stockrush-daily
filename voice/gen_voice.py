@@ -44,21 +44,21 @@ def split(s, n):
     if len(gaps) < n - 1 or (n > 1 and gaps[-1][0] < 25): return None   # pauses under 0.25 s: not a line break
     cuts = [0] + sorted(c for _, c in gaps) + [len(s)]
     return [s[a:b] for a, b in zip(cuts, cuts[1:])]
-STYLE = ("Read these lines like a friendly engineer talking to a friend, relaxed and natural, not like an announcer. "
-         "Leave a clear one-second pause after each line:\n\n")
+PROMPT = "Say this like a friendly engineer talking to a friend, relaxed and natural: "
+# One line per request: asking for several lines at once made the model read the instructions aloud and the
+# pauses did not mark the line breaks, so lines came out cut in the wrong places.
 names = [os.path.basename(p)[:-5] for p in sorted(glob.glob("voice/requests/*.json"))] if sys.argv[1] == "--all" else [sys.argv[1]]
+budget = int(os.environ.get("TTS_MAX", "10")); used = 0; stop = False
 for name in names:
-    lines = [t for t in json.load(open(f"voice/requests/{name}.json")) if not os.path.exists(out(t))]
-    if not lines: continue
-    print("request", name, len(lines), "lines")
-    s = speak(STYLE + "\n\n".join(lines))
-    if s is None: break
-    parts = split(s, len(lines))
-    if parts is None:
-        print("could not split", name, "- speaking line by line")
-        for t in lines:
-            s1 = speak("Say this like a friendly engineer talking to a friend, relaxed and natural: " + t)
-            if s1 is None: break
-            save(out(t), s1)
-        continue
-    for t, p in zip(lines, parts): save(out(t), p); print("made", out(t), round(len(p) / SR, 2))
+    for t in json.load(open(f"voice/requests/{name}.json")):
+        if os.path.exists(out(t)) or stop: continue
+        if used >= budget: stop = True; break
+        s1 = speak(PROMPT + t); used += 1
+        if s1 is None: stop = True; break
+        idx = np.where(np.abs(s1) > 0.01)[0]
+        if len(idx): s1 = s1[max(idx[0] - 120, 0): idx[-1] + 1200]
+        rate = len(s1) / SR / max(1, len(t.split()))
+        if rate > 0.9 and len(t.split()) > 3: print("suspect length, not saved:", round(len(s1) / SR, 2), t); continue
+        save(out(t), s1); print("made", out(t), round(len(s1) / SR, 2), t[:50])
+    if stop: break
+print("requests used", used)
