@@ -1,11 +1,1 @@
-{
- "field": "iq",
- "topic": "shell game hard",
- "topic_kind": "puzzle",
- "hook_type": "challenge",
- "company": "IQ test",
- "length_s": 20.3,
- "voice": "af_heart",
- "countdown_s": 5,
- "version": "v2"
-}
+{"field": "iq", "topic": "shell game hard", "topic_kind": "puzzle", "hook_type": "challenge", "company": "IQ test", "length_s": 20.3, "voice": "af_heart", "countdown_s": 5, "version": "v2", "hook_text": ["12 swaps.", "Track the ball."], "hook_style": "tension"}

@@ -1,1 +1,1 @@
-{"field": "electrical", "topic": "heat flux", "topic_kind": "formula", "hook_type": "problem", "style": "blender-3d", "length_s": 33.6, "voice": "af_heart", "countdown_s": 5, "version": "v2-short"}
+{"field": "electrical", "topic": "heat flux", "topic_kind": "formula", "hook_type": "problem", "style": "blender-3d", "length_s": 33.6, "voice": "af_heart", "countdown_s": 5, "version": "v2-short", "hook_text": ["450 watts", "from one tiny chip"], "hook_style": "mastery"}
