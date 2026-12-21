@@ -1,0 +1,86 @@
+name: Carousel post
+
+# One carousel a day at the "carousel" time in schedule/slots.json (New York time), next folder in carousel/queue.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only show which carousel would go out"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: instagram-post
+  cancel-in-progress: false
+
+env:
+  SLOT_WINDOW_MIN: "90"
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    outputs:
+      folder: ${{ steps.next.outputs.folder }}
+      count: ${{ steps.next.outputs.count }}
+      run: ${{ steps.next.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: next
+        env:
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          HAS_KEY: ${{ secrets.IG_ACCESS_TOKEN != '' && 'yes' || '' }}
+        run: |
+          [ -z "$HAS_KEY" ] && exit 0
+          bash scripts/load_state.sh
+          python3 scripts/slot.py due carousel state/state.json || exit 0
+          F=$(python3 carousel/next.py state/state.json)
+          [ -z "$F" ] && { echo "Carousel queue empty" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          N=$(ls "$F"/slides/*.jpg | wc -l)
+          echo "folder=$F" >> "$GITHUB_OUTPUT"; echo "count=$N" >> "$GITHUB_OUTPUT"; echo "run=${GITHUB_RUN_ID}" >> "$GITHUB_OUTPUT"
+          echo "Carousel: $F ($N slides)" >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p "site/carousel-${GITHUB_RUN_ID}" && cp "$F"/slides/*.jpg "site/carousel-${GITHUB_RUN_ID}/"
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.next.outputs.folder != '' && !inputs.dry_run
+        with:
+          path: site
+
+  publish-images:
+    needs: pick
+    if: needs.pick.outputs.folder != '' && !inputs.dry_run
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  post:
+    needs: [pick, publish-images]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the images
+        run: |
+          BASE="${{ needs.publish-images.outputs.page_url }}carousel-${{ needs.pick.outputs.run }}/"
+          echo "BASE=$BASE" >> "$GITHUB_ENV"
+          for i in $(seq 1 30); do [ "$(curl -s -o /dev/null -w '%{http_code}' -I "${BASE}01.jpg")" = "200" ] && exit 0; sleep 10; done
+          echo "Images never came up"; exit 1
+      - name: Post carousel
+        id: post
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python3 carousel/post_carousel.py --base-url "$BASE" --count ${{ needs.pick.outputs.count }} --caption-file "${{ needs.pick.outputs.folder }}/caption.txt"
+      - name: Mark it as posted
+        run: |
+          F='${{ needs.pick.outputs.folder }}'; M='${{ steps.post.outputs.media_id }}'
+          bash scripts/save_state.sh sh -c "python3 carousel/record.py $(basename "$F") state/state.json $M && python3 scripts/slot.py done carousel state/state.json $M"

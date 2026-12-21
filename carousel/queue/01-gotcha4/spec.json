@@ -1,0 +1,52 @@
+{
+ "cover": {
+  "kicker": "ENGINEERING INTERVIEW",
+  "lines": [
+   "4 interview",
+   "questions most",
+   "engineers",
+   "get wrong"
+  ],
+  "accent": "get wrong",
+  "sub": "Answer each before you swipe."
+ },
+ "cards": [
+  {
+   "field": "MECH",
+   "q": "Why are airplane windows round, not square?",
+   "a": "Corners concentrate stress.",
+   "why": "Sharp corners multiply the local stress several times. Under repeated cabin pressure that starts fatigue cracks; the de Havilland Comet crashes in 1954 were traced to cracking at corners of its square cut-outs. A round edge spreads the load.",
+   "formula": "σ_max = Kt · σ_nominal"
+  },
+  {
+   "field": "MATERIALS",
+   "q": "Same weight. Aluminum, titanium or steel: which is stiffest?",
+   "a": "About the same.",
+   "why": "Stiffness per weight is E/ρ, and it's nearly equal for all three: steel 200/7.85, aluminum 69/2.70, titanium 114/4.5, each about 25 MPa·m³/kg. You pick between them for strength, cost and fatigue, not stiffness.",
+   "formula": "E/ρ ≈ 25 MPa·m³/kg"
+  },
+  {
+   "field": "ELECTRICAL",
+   "q": "1 A flows in a 1 mm² copper wire. How fast do the electrons move?",
+   "a": "About 0.07 mm per second.",
+   "why": "Drift speed is v = I/(nAq). Copper has about 8.5×10²⁸ free electrons per m³, so v ≈ 7×10⁻⁵ m/s. The signal is fast because the field travels near light speed, not the electrons.",
+   "formula": "v = I / (n·A·q)"
+  },
+  {
+   "field": "MECH",
+   "q": "A pressurized tank bursts. Does it split lengthwise or around?",
+   "a": "Lengthwise.",
+   "why": "Hoop stress pr/t pulls around the circumference and is twice the axial stress pr/2t. So the wall tears along the length first. Overcooked hot dogs split the same way.",
+   "formula": "σ_hoop = pr/t = 2·σ_axial"
+  }
+ ],
+ "end": {
+  "lines": [
+   "How many did",
+   "you get right?"
+  ],
+  "sub": "Comment your score out of 4",
+  "follow": "Follow @shearpoint.ai for one interview question a day"
+ },
+ "caption": "4 engineering interview questions most people get wrong 😳 Answer each one before you swipe.\n\nAirplane windows, stiffness per weight, electron drift speed and pressure tanks. All worked out with the formula.\n\nHow many did you get right? Comment your score out of 4 👇 Save this for your next interview and send it to an engineer friend.\nFollow @shearpoint.ai for one interview question a day.\n\n#engineering #mechanicalengineering #electricalengineering #engineeringstudent #interviewquestion"
+}
