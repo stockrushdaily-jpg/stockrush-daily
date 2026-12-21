@@ -8,6 +8,13 @@ SR = 24000
 def clip(t): return f"voice/out/{hashlib.sha1(t.strip().encode()).hexdigest()[:16]}.wav"
 def trim(s):
     idx = np.where(np.abs(s) > 0.01)[0]; return s[max(idx[0] - 120, 0): idx[-1] + 1200] if len(idx) else s
+def squeeze(s, keep=0.18):
+    """Shorten pauses inside a line to at most `keep` seconds."""
+    hop = 240; q = [np.abs(s[i:i + hop]).max() < 0.015 for i in range(0, len(s), hop)]; outp = []; run = 0
+    for k, quiet in enumerate(q):
+        run = run + 1 if quiet else 0
+        if not quiet or run * hop <= keep * SR: outp.append(s[k * hop:(k + 1) * hop])
+    return np.concatenate(outp) if outp else s
 def fit(s, n, td):
     r = len(s) / n; chain = []
     while r > 2.0: chain.append("atempo=2.0"); r /= 2.0
@@ -23,9 +30,13 @@ for d in sorted(glob.glob("interview/queue/*/voice_cues.json")):
     if not all(os.path.exists(clip(c["text"])) for c in cues["cues"]): print("waiting on clips:", F); continue
     with tempfile.TemporaryDirectory() as td:
         bed, _ = sf.read(f"{F}/bed.wav", dtype="float32"); n = len(bed); v = np.zeros(n, np.float32)
-        for c in cues["cues"]:
+        cl = cues["cues"]
+        for k, c in enumerate(cl):
             s, sr = sf.read(clip(c["text"]), dtype="float32"); assert sr == SR
-            s = fit(trim(s), c["len"], td); i = int(c["t"] * SR); j = min(n, i + len(s)); v[i:j] += s[:j - i]
+            s = squeeze(trim(s)); end = cl[k + 1]["t"] if k + 1 < len(cl) else cues["dur"] - 0.4
+            room = int((end - c["t"] - 0.1) * SR)            # space before the next line starts
+            tgt = min(len(s), room); tgt = max(tgt, int(len(s) / 1.3))   # never faster than 1.3x
+            s = fit(s, tgt, td) if tgt != len(s) else s; i = int(c["t"] * SR); j = min(n, i + len(s)); v[i:j] += s[:j - i]
         v /= max(1e-6, np.abs(v).max()) / 0.9; sf.write(f"{td}/v.wav", v, SR)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{td}/v.wav", "-af",
                         "highpass=f=70,equalizer=f=180:t=q:w=1:g=1.5,equalizer=f=3000:t=q:w=1.5:g=1,deesser=i=0.4,"
