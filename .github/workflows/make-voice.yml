@@ -5,6 +5,10 @@ on:
       name:
         description: request file name in voice/requests (without .json)
         required: true
+      model:
+        description: Gemini TTS model
+        required: false
+        default: gemini-2.5-flash-preview-tts
 permissions:
   contents: write
 jobs:
@@ -15,6 +19,7 @@ jobs:
       - name: Speak the lines with Gemini (Aoede)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TTS_MODEL: ${{ inputs.model }}
         run: python3 voice/gen_voice.py "${{ inputs.name }}"
       - name: Save clips to the voice-out branch
         if: always()

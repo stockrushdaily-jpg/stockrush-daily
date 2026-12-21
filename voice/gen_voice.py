@@ -6,6 +6,8 @@ if not key: sys.exit("GEMINI_API_KEY secret is not set yet")
 model = os.environ.get("TTS_MODEL", "gemini-2.5-flash-preview-tts"); voice = os.environ.get("TTS_VOICE", "Aoede")
 style = "Read this like a friendly engineer talking to a friend, relaxed and natural, not like an announcer: "
 lines = json.load(open(f"voice/requests/{name}.json")); os.makedirs("voice/out", exist_ok=True)
+import subprocess  # keep clips made by earlier runs so no request is spent twice
+subprocess.run("git fetch -q origin voice-out && git archive origin/voice-out out | tar -x -C voice", shell=True)
 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 for t in lines:
     out = f"voice/out/{hashlib.sha1(t.strip().encode()).hexdigest()[:16]}.wav"
