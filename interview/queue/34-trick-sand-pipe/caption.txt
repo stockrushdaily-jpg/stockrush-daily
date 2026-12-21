@@ -1,0 +1,8 @@
+Interview question: why do engineers fill a steel pipe with sand before bending it? 🔧
+
+Bent empty, the outside of the bend stretches, the inside squashes, and the wall folds flat into a kink. Packed with dry sand and plugged at both ends, the sand pushes back on the wall so the pipe stays round. It has to be dry: any water turns to steam if the pipe is heated for the bend.
+
+Did you know this one? Comment 🔧 if you did, and save it for the shop.
+Follow @shearpoint.ai and like for daily interview questions.
+
+#mechanicalengineering #engineering #fabrication #manufacturing #interviewquestion
