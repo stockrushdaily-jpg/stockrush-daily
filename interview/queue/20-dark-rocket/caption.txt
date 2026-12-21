@@ -1,10 +1,6 @@
-Rocket engineering interview: a rocket burns 90% of its mass as fuel. How fast does it end up? 🚀
+Rocket engineering interview: a rocket burns 90% of its mass as fuel, and its exhaust leaves at 3,000 m/s. How fast does it end up? 🚀
 
-Tsiolkovsky's rocket equation: Δv = vₑ ln(m₀/m_f). With vₑ = 3,000 m/s and a mass ratio of 10, Δv = 3,000 × ln 10 ≈ 6.9 km/s. Reaching low orbit takes about 9.4 km/s once gravity and drag losses are counted, which is why rockets use stages.
-
-Did you get it? Comment your answer 👇 Save this for your next interview.
-
-Send this to the engineer who thinks they'd get it.
+Work it out before the answer shows, then comment your number 👇
 Follow @shearpoint.ai for one interview question a day.
 
-#aerospaceengineering #rocketscience #physics #engineering #interviewprep
+#aerospaceengineering #rocketscience #spaceflight #engineering #interviewquestion

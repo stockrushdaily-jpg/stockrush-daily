@@ -1,12 +1,1 @@
-{
- "field": "aerospace",
- "topic": "rocket equation",
- "topic_kind": "formula",
- "hook_type": "twist",
- "style": "dark",
- "company": "Interview",
- "length_s": 32.9,
- "voice": "af_heart",
- "countdown_s": 5,
- "version": "v2"
-}
+{"field": "aerospace", "topic": "rocket equation", "topic_kind": "formula", "hook_type": "twist", "style": "dark", "company": "Interview", "length_s": 26.0, "voice": "af_heart", "countdown_s": 5, "version": "short-gate", "hook_text": ["This rocket burns 90% of its mass."], "hook_style": "curiosity"}

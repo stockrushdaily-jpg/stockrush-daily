@@ -1,10 +1,6 @@
 Drone controls interview: a 2 kg drone tilts 30° to fly forward. How much thrust does it need to stay level? 🚁
 
-Hovering: T = mg = 19.6 N. Tilted, only T cos 30° holds it up, so T = 19.6 ÷ 0.866 ≈ 22.6 N, about 15% more (5.7 N per motor instead of 4.9 N).
-
-Did you get it? Comment your answer 👇 Save this for your next interview.
-
-Send this to the engineer who thinks they'd get it.
+Work it out before the answer shows, then comment your number 👇
 Follow @shearpoint.ai for one interview question a day.
 
-#robotics #drones #physics #engineering #interviewprep
+#robotics #drones #controlsystems #engineering #interviewquestion

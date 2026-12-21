@@ -1,12 +1,1 @@
-{
- "field": "robotics",
- "topic": "drone thrust when tilted",
- "topic_kind": "formula",
- "hook_type": "twist",
- "style": "dark",
- "company": "Interview",
- "length_s": 29.5,
- "voice": "af_heart",
- "countdown_s": 5,
- "version": "v2"
-}
+{"field": "robotics", "topic": "drone thrust when tilted", "topic_kind": "formula", "hook_type": "twist", "style": "dark", "company": "Interview", "length_s": 22.7, "voice": "af_heart", "countdown_s": 5, "version": "short-gate", "hook_text": ["Tilt a hovering drone 30\u00b0."], "hook_style": "tension"}
