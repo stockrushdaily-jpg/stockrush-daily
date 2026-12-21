@@ -17,9 +17,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 voice/gen_voice.py "${{ inputs.name }}"
       - name: Save clips to the voice-out branch
+        if: always()
         run: |
           git config user.name "voice-bot"; git config user.email "actions@users.noreply.github.com"
-          mkdir -p /tmp/out && cp voice/out/*.wav /tmp/out/
+          mkdir -p /tmp/out && cp voice/out/*.wav /tmp/out/ 2>/dev/null || { echo no clips; exit 0; }
           git fetch origin voice-out || true
           if git rev-parse --verify origin/voice-out >/dev/null 2>&1; then git checkout -B voice-out origin/voice-out; else git checkout --orphan voice-out; git rm -rqf .; fi
           mkdir -p out && cp /tmp/out/*.wav out/ && git add out && git commit -qm "voice clips for ${{ inputs.name }}" || true

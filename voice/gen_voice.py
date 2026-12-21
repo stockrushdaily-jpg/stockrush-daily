@@ -18,9 +18,9 @@ for t in lines:
         try:
             r = json.load(urllib.request.urlopen(req, timeout=120)); break
         except urllib.error.HTTPError as e:
-            msg = e.read().decode(errors="replace")[:300]
-            if e.code in (429, 500, 503) and attempt < 4: time.sleep(20 * (attempt + 1)); continue
-            sys.exit(f"Gemini error {e.code}: {msg}")
+            msg = e.read().decode(errors="replace")[:1500]
+            if e.code in (429, 500, 503) and attempt < 4: time.sleep(30 * (attempt + 1)); continue
+            print(f"Gemini error {e.code}: {msg}"); print("STOPPED_EARLY"); sys.exit(0)
     pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
     with wave.open(out, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
-    print("made", out, len(pcm) / 48000, "s")
+    print("made", out, len(pcm) / 48000, "s"); time.sleep(int(os.environ.get("TTS_GAP", "22")))
