@@ -1,0 +1,11 @@
+Can you solve this robotics interview question? 🚁 Your delivery drone sees another drone closing in. Which one clue tells you you're on a collision course?
+
+A) It looks bigger
+B) Bearing stays the same
+C) It's flying faster
+D) Same altitude
+
+Drop your letter and your reasoning in the comments 👇 Answer in the next Reel.
+Follow @shearpoint.ai and like for daily interview questions.
+
+#robotics #drones #engineering #interviewquestion #roboticsengineering
