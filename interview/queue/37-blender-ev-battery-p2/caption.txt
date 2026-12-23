@@ -1,0 +1,8 @@
+The answer to yesterday's battery question: C, four times the heat. 🔋
+
+Resistive heat is P = I²R, so doubling the current gives 2² = 4× the heat. That's why fast charging has to manage cell temperature so carefully.
+
+Did you get it? Tell me in the comments 👇
+Follow @shearpoint.ai and like for daily interview questions.
+
+#electricvehicles #battery #electricalengineering #engineering #interviewquestion
