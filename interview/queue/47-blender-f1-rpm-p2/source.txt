@@ -1,0 +1,3 @@
+Original question written for this page, labeled "F1-style interview" (no team or company claim, plain unbranded V6 with no logos).
+Current F1 power units are limited to 15,000 rpm. 15,000 rev/min ÷ 60 = 250 rev/s, and each piston goes up and down once per crank revolution, so 250 times a second. Answer: C.
+Rendered in Blender (Cycles, CPU) with original models; the animation is shown slowed down.
