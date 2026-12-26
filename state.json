@@ -1,0 +1,259 @@
+{
+ "posts": [],
+ "launch": [
+  "01-00-recap-2026-12-18",
+  "02-001-what-is-a-stock",
+  "03-002-pe-ratio",
+  "04-003-market-cap",
+  "05-004-dividend"
+ ],
+ "launch_last": "2026-12-19T23:52:44.606963+00:00",
+ "slot_posts": [
+  {
+   "slot": "launch",
+   "et_date": "2026-12-19",
+   "time": "13:21",
+   "media_id": "18441314977151417",
+   "at": "2026-12-19T18:21:59.323640+00:00"
+  },
+  {
+   "slot": "launch",
+   "et_date": "2026-12-19",
+   "time": "14:28",
+   "media_id": "18227693269357497",
+   "at": "2026-12-19T19:28:54.713340+00:00",
+   "kind": "lesson",
+   "hook_style": "mistake"
+  },
+  {
+   "slot": "launch",
+   "et_date": "2026-12-19",
+   "time": "15:59",
+   "media_id": "17987387355155338",
+   "at": "2026-12-19T20:59:58.421176+00:00",
+   "kind": "lesson",
+   "hook_style": "claim"
+  },
+  {
+   "slot": "launch",
+   "et_date": "2026-12-19",
+   "time": "17:25",
+   "media_id": "17970599762979464",
+   "at": "2026-12-19T22:25:21.991587+00:00",
+   "kind": "lesson",
+   "hook_style": "claim"
+  },
+  {
+   "slot": "launch",
+   "et_date": "2026-12-19",
+   "time": "18:52",
+   "media_id": "17947837320392725",
+   "at": "2026-12-19T23:52:44.631369+00:00",
+   "kind": "lesson",
+   "hook_style": "question"
+  },
+  {
+   "slot": "interview_am",
+   "et_date": "2026-12-20",
+   "time": "09:30",
+   "media_id": "18092677832710591",
+   "at": "2026-12-21T04:40:39.009327+00:00"
+  },
+  {
+   "slot": "interview_am",
+   "et_date": "2026-12-21",
+   "time": "09:30",
+   "media_id": "17924319459550725",
+   "at": "2026-12-21T14:34:15.812369+00:00"
+  },
+  {
+   "slot": "interview_mid",
+   "et_date": "2026-12-21",
+   "time": "13:00",
+   "media_id": "18130585702933048",
+   "at": "2026-12-21T18:50:05.126120+00:00"
+  },
+  {
+   "slot": "interview_pm",
+   "et_date": "2026-12-21",
+   "time": "18:30",
+   "media_id": "18123339427995089",
+   "at": "2026-12-22T00:03:44.249442+00:00"
+  },
+  {
+   "slot": "carousel",
+   "et_date": "2026-12-21",
+   "time": "21:45",
+   "media_id": "18162767377519589",
+   "at": "2026-12-22T03:31:38.406735+00:00"
+  },
+  {
+   "slot": "interview_am",
+   "et_date": "2026-12-22",
+   "time": "09:30",
+   "media_id": "18025597661954055",
+   "at": "2026-12-22T15:20:14.650652+00:00"
+  },
+  {
+   "slot": "interview_mid",
+   "et_date": "2026-12-22",
+   "time": "13:00",
+   "media_id": "18236122630331131",
+   "at": "2026-12-22T19:11:39.027570+00:00"
+  },
+  {
+   "slot": "interview_pm",
+   "et_date": "2026-12-22",
+   "time": "18:30",
+   "media_id": "18405593140203758",
+   "at": "2026-12-22T23:33:11.723801+00:00"
+  },
+  {
+   "slot": "interview_am",
+   "et_date": "2026-12-23",
+   "time": "09:30",
+   "media_id": "18105939194404503",
+   "at": "2026-12-23T15:21:47.891103+00:00"
+  },
+  {
+   "slot": "interview_mid",
+   "et_date": "2026-12-23",
+   "time": "13:00",
+   "media_id": "18187973695434573",
+   "at": "2026-12-23T19:12:44.228658+00:00"
+  },
+  {
+   "slot": "interview_pm",
+   "et_date": "2026-12-23",
+   "time": "18:30",
+   "media_id": "18294376960292926",
+   "at": "2026-12-23T23:34:56.375845+00:00"
+  },
+  {
+   "slot": "interview_am",
+   "et_date": "2026-12-24",
+   "time": "09:30",
+   "media_id": "18119231306136912",
+   "at": "2026-12-24T14:31:46.059065+00:00"
+  },
+  {
+   "slot": "interview_mid",
+   "et_date": "2026-12-24",
+   "time": "13:00",
+   "media_id": "18021442805994271",
+   "at": "2026-12-24T18:47:41.302939+00:00"
+  },
+  {
+   "slot": "interview_pm",
+   "et_date": "2026-12-24",
+   "time": "18:30",
+   "media_id": "18159553792537098",
+   "at": "2026-12-25T00:03:59.973279+00:00"
+  },
+  {
+   "slot": "interview_am",
+   "et_date": "2026-12-25",
+   "time": "09:30",
+   "media_id": "18049741544831799",
+   "at": "2026-12-25T14:44:32.053587+00:00"
+  },
+  {
+   "slot": "interview_mid",
+   "et_date": "2026-12-25",
+   "time": "13:00",
+   "media_id": "18111834869370602",
+   "at": "2026-12-25T18:22:38.317456+00:00"
+  },
+  {
+   "slot": "interview_pm",
+   "et_date": "2026-12-25",
+   "time": "18:30",
+   "media_id": "18116643848226562",
+   "at": "2026-12-25T23:46:14.731142+00:00"
+  },
+  {
+   "slot": "interview_am",
+   "et_date": "2026-12-26",
+   "time": "09:30",
+   "media_id": "17920354518487906",
+   "at": "2026-12-26T15:06:41.029249+00:00"
+  },
+  {
+   "slot": "interview_mid",
+   "et_date": "2026-12-26",
+   "time": "13:00",
+   "media_id": "18054681737819041",
+   "at": "2026-12-26T18:37:27.016461+00:00"
+  }
+ ],
+ "interview": [
+  "01-tesla",
+  "02-amazon",
+  "03-spacex",
+  "03b-iq-cups",
+  "04-boeing",
+  "11-3d-tesla-braking",
+  "12-3d-boeing-lift",
+  "13-3d-spacex-tank",
+  "14-3d-robot-damping",
+  "15-iq-bat-ball",
+  "16-blender-gpu-heat",
+  "30-flat-tesla-drift",
+  "31-blender-jet-bypass",
+  "32-iq-cups-hard",
+  "33-flat-spacex-bolt",
+  "34-trick-sand-pipe",
+  "35-blender-drone-bearing-p1",
+  "35-blender-drone-bearing-p2",
+  "36-trick-star-bolts",
+  "37-blender-ev-battery-p1",
+  "37-blender-ev-battery-p2",
+  "38-trick-expansion-joint",
+  "39-iq-matrix",
+  "40-flat-dark-rocket",
+  "42-blender-booster-landing-p1",
+  "42-blender-booster-landing-p2",
+  "44-iq-widgets",
+  "45-flat-blueorigin-stiffness"
+ ],
+ "interview_media": {
+  "01-tesla": "18030096500940693",
+  "02-amazon": "18137423659685967",
+  "03-spacex": "18166019872513465",
+  "03b-iq-cups": "17883333075564886",
+  "04-boeing": "18136273201838462",
+  "11-3d-tesla-braking": "18173710078479055",
+  "12-3d-boeing-lift": "18244775053321106",
+  "13-3d-spacex-tank": "18121922017825850",
+  "14-3d-robot-damping": "18130465898289744",
+  "15-iq-bat-ball": "18004909125046523",
+  "16-blender-gpu-heat": "18092677832710591",
+  "30-flat-tesla-drift": "17924319459550725",
+  "31-blender-jet-bypass": "18130585702933048",
+  "32-iq-cups-hard": "18123339427995089",
+  "33-flat-spacex-bolt": "18025597661954055",
+  "34-trick-sand-pipe": "18236122630331131",
+  "35-blender-drone-bearing-p1": "18405593140203758",
+  "35-blender-drone-bearing-p2": "18105939194404503",
+  "36-trick-star-bolts": "18187973695434573",
+  "37-blender-ev-battery-p1": "18294376960292926",
+  "37-blender-ev-battery-p2": "18119231306136912",
+  "38-trick-expansion-joint": "18021442805994271",
+  "39-iq-matrix": "18159553792537098",
+  "40-flat-dark-rocket": "18049741544831799",
+  "42-blender-booster-landing-p1": "18111834869370602",
+  "42-blender-booster-landing-p2": "18116643848226562",
+  "44-iq-widgets": "17920354518487906",
+  "45-flat-blueorigin-stiffness": "18054681737819041"
+ },
+ "interview_last": "2026-12-26T18:37:26.991487+00:00",
+ "comment_replies": [
+  "17920556487491328"
+ ],
+ "carousels": [
+  "01-gotcha4"
+ ],
+ "carousel_media": {
+  "01-gotcha4": "18162767377519589"
+ }
+}
